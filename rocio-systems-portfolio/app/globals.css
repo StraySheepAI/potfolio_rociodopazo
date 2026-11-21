@@ -250,3 +250,4 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 @media(min-width:901px){.communication-visual-pair{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.communication-visual-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.communication-art-visual,.communication-visual-pair .communication-art-visual{aspect-ratio:1.35}}
 @media(max-width:560px){.communication-method-visual{align-items:flex-start}.communication-method-visual img{width:112px;height:94px}.communication-method-visual p{font-size:1.15rem}.communication-visual-pair{grid-template-columns:1fr}.communication-art-visual,.communication-visual-pair .communication-art-visual{aspect-ratio:1.25}}
+.communication-visual-pair .communication-art-visual:nth-child(3) img{object-fit:contain;object-position:center;background:#10051d}
