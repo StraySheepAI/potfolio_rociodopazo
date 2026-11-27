@@ -16,6 +16,8 @@ const stages = [
 const cases = [
   {
     id:"delivery", number:"01", organization:"GRUPO OMINT", year:"2019–2026",
+    image:"/dashboard-transformacion-v16.png",
+    imageAlt:{es:"Panel de seguimiento y gobernanza del delivery",en:"Delivery governance and tracking dashboard"},
     title:{es:"Hacer visible y gobernable el delivery",en:"Making delivery visible and governable"},
     teaser:{es:"Cuando la complejidad crece, el problema no siempre es trabajar más: puede ser que nadie vea el sistema completo.",en:"When complexity grows, working harder is not always the answer: sometimes no one can see the whole system."},
     stages:[
@@ -28,6 +30,8 @@ const cases = [
   },
   {
     id:"change", number:"02", organization:"GRUPO OMINT · DYNAMICS 365", year:"2019–2026",
+    image:"/proceso-operativo-v16.png",
+    imageAlt:{es:"Flujo operativo rediseñado",en:"Redesigned operating flow"},
     title:{es:"Simplificar sin romper el sistema",en:"Simplifying without breaking the system"},
     teaser:{es:"Un flujo de CRM no cambia de verdad si se rediseña la pantalla pero no sus relaciones con personas, datos y operación.",en:"A CRM flow does not truly change if the screen is redesigned but its relationships with people, data and operations are not."},
     stages:[
@@ -40,6 +44,8 @@ const cases = [
   },
   {
     id:"people", number:"03", organization:"ARBUSTA", year:"2018–2019",
+    image:"/portal-experiencias-anonimo-v16.png",
+    imageAlt:{es:"Experiencia digital para desarrollar capacidades",en:"Digital experience for capability building"},
     title:{es:"Recuperar flujo desarrollando autonomía",en:"Restoring flow by building autonomy"},
     teaser:{es:"Escalar una unidad no era sumar control. Era redistribuir capacidad para que más personas pudieran decidir y responder.",en:"Scaling a unit was not about adding control. It meant distributing capability so more people could decide and respond."},
     stages:[
@@ -52,6 +58,8 @@ const cases = [
   },
   {
     id:"architecture", number:"04", organization:"MPA FLOW · THE KNOWING AGENCY", year:"2026",
+    image:"/system-atlas-v16.png",
+    imageAlt:{es:"Mapa de arquitectura sistémica",en:"Systems architecture map"},
     title:{es:"Convertir una reorganización en un sistema operable",en:"Turning reorganization into an operating system"},
     teaser:{es:"Una nueva estructura solo se vuelve real cuando las personas pueden trabajar dentro de ella.",en:"A new structure becomes real only when people can work within it."},
     stages:[
@@ -83,7 +91,14 @@ export default function PortfolioPage(){
     <header className="portfolio-intro"><div className="portfolio-intro-copy"><p className="section-kicker">{lang==="es"?"Portfolio · Sistemas en acción":"Portfolio · Systems in action"}</p><h1>{lang==="es"?<>No muestro solo <em>qué</em> hice. Muestro <em>qué cambió</em>.</>:<>Not just <em>what</em> I made. <em>What changed</em>.</>}</h1><p>{lang==="es"?"Cada proyecto es una configuración de personas, procesos, decisiones y tecnología. Explorá cómo leo esas relaciones y qué ocurre cuando una intervención encuentra su lugar.":"Every project is a configuration of people, processes, decisions and technology. Explore how I read those relationships and what happens when an intervention finds its place."}</p></div><a href="#cases" className="portfolio-scroll">{lang==="es"?"Entrar a los casos":"Enter the cases"} <span>↓</span></a></header>
     <section id="cases" className="portfolio-explorer"><div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"01 · Explorar decisiones":"01 · Explore decisions"}</p><h2>{lang==="es"?"Elegí un sistema. Seguí el cambio.":"Choose a system. Follow the change."}</h2><p>{lang==="es"?"Cuatro contextos distintos. Una misma forma de observar relaciones, diseñar una intervención y dejar capacidad instalada.":"Four different contexts. One way of reading relationships, designing an intervention and building lasting capability."}</p></div>
       <div className="portfolio-case-tabs" role="group" aria-label={lang==="es"?"Seleccionar caso":"Select case"}>{cases.map((item,index)=><button key={item.id} type="button" aria-pressed={activeCase===index} className={activeCase===index?"active":""} onClick={()=>chooseCase(index)}><span>{item.number} / {item.organization}</span><strong>{say(item.title,lang)}</strong></button>)}</div>
-      <div className="portfolio-case-story" key={current.id}><div className="portfolio-case-context"><span>{current.organization} · {current.year}</span><h3>{say(current.title,lang)}</h3><p>{say(current.teaser,lang)}</p></div><div className="portfolio-system" aria-label={lang==="es"?"Mapa interactivo de la transformación":"Interactive transformation map"}><div className="portfolio-system-axis" aria-hidden="true"/><div className="portfolio-system-nodes">{stages.map((stage,index)=><button key={stage.en} type="button" aria-pressed={activeStage===index} className={activeStage===index?"active":""} onClick={()=>setActiveStage(index)}><i>0{index+1}</i><span>{say(stage,lang)}</span></button>)}</div><div className="portfolio-system-detail" aria-live="polite"><span>{lang==="es"?"LO QUE HIZO VISIBLE ESTA ETAPA":"WHAT THIS STAGE REVEALED"}</span><p>{say(current.stages[activeStage],lang)}</p></div></div><div className="portfolio-case-next"><p>{say(current.question,lang)}</p><a href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Me gustaría contártelo":"I'd like to tell you"} ↗</a></div></div>
+      <div className="portfolio-case-story" key={current.id}>
+        <div className="portfolio-case-main">
+          <div className="portfolio-case-context"><span>{current.organization} · {current.year}</span><h3>{say(current.title,lang)}</h3><p>{say(current.teaser,lang)}</p></div>
+          <figure className="portfolio-case-visual"><img src={current.image} alt={say(current.imageAlt,lang)} /><figcaption>{lang==="es"?"La intervención hecha visible":"The intervention made visible"}</figcaption></figure>
+        </div>
+        <div className="portfolio-system" aria-label={lang==="es"?"Mapa interactivo de la transformación":"Interactive transformation map"}><div className="portfolio-system-axis" aria-hidden="true"/><div className="portfolio-system-nodes">{stages.map((stage,index)=><button key={stage.en} type="button" aria-pressed={activeStage===index} className={activeStage===index?"active":""} onClick={()=>setActiveStage(index)}><i>0{index+1}</i><span>{say(stage,lang)}</span></button>)}</div><div className="portfolio-system-detail" aria-live="polite"><span>{lang==="es"?"LO QUE HIZO VISIBLE ESTA ETAPA":"WHAT THIS STAGE REVEALED"}</span><p>{say(current.stages[activeStage],lang)}</p></div></div>
+        <div className="portfolio-case-next"><p>{say(current.question,lang)}</p><a href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Me gustaría contártelo":"I'd like to tell you"} ↗</a></div>
+      </div>
     </section>
     <section className="portfolio-products"><div className="portfolio-products-head"><p className="section-kicker">{lang==="es"?"02 · Lo que construyo":"02 · What I build"}</p><h2>{lang==="es"?"De la arquitectura a la experiencia.":"From architecture to experience."}</h2><p>{lang==="es"?"Algunas soluciones materializan esa forma de pensar. Son una muestra, no un inventario completo.":"Some solutions make that way of thinking tangible. A selection, not a complete inventory."}</p></div><div className="portfolio-product-grid">{selectedProducts.map(product=><article key={product.name}><img src={product.image} alt={product.name}/><div><h3>{product.name}</h3><p>{say(product.text,lang)}</p></div></article>)}</div><a className="portfolio-more" href="https://mpaflow.com/" target="_blank" rel="noreferrer">{lang==="es"?"Conocer la práctica MPA Flow":"Explore the MPA Flow practice"} ↗</a></section>
     <section className="portfolio-invitation"><p className="section-kicker">{lang==="es"?"03 · Abrir conversación":"03 · Start a conversation"}</p><h2>{lang==="es"?"Tu sistema también tiene una historia que todavía no se ve completa.":"Your system has a story that is not fully visible yet."}</h2><p>{lang==="es"?"Si algo de estos casos te hizo pensar en un desafío propio, contame qué está pasando. Podemos empezar por una buena pregunta.":"If one of these cases made you think of your own challenge, tell me what's happening. We can start with a good question."}</p><div><a className="button primary" href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Conversemos":"Let's talk"}</a><a className="button secondary" href="/cv">{lang==="es"?"Ver mi trayectoria":"View my career"}</a></div></section>
