@@ -40,8 +40,8 @@ const groups: { id: string; title: { es: string; en: string }; courses: Course[]
 
 export default function TrainingCourses({ lang }: { lang: Lang }) {
   return (
-    <section className="training-credentials" aria-label={lang === "es" ? "Cursos y credenciales" : "Courses and credentials"}>
-      <h3>{lang === "es" ? "Formación continua en innovación, diseño, tecnología e IA" : "Continuing education in innovation, design, technology and AI"}</h3>
+    <section className="training-credentials" aria-label={lang === "es" ? "Cursos y formaciones complementarias" : "Courses and additional training"}>
+      <h3>{lang === "es" ? "Cursos y formaciones complementarias" : "Courses and additional training"}</h3>
       <p>{lang === "es" ? "Un recorrido que conecta diseño, experiencia de usuario y transformación digital con datos, inteligencia artificial, agentes y flujos de trabajo." : "A learning journey connecting design, user experience and digital transformation with data, artificial intelligence, agents and workflows."}</p>
       <div className="credential-groups">
         {groups.map(group => (

@@ -17,16 +17,16 @@ const education = [
       es: "Especialización en Gestión de la Tecnología y la Innovación · UNSAM.",
       en: "Specialization studies in Technology and Innovation Management · UNSAM.",
     },
-    detail: { es: "Cursada · no finalizada.", en: "Coursework undertaken · not completed." },
+    detail: { es: "Estudios de posgrado.", en: "Postgraduate studies." },
   },
   {
     id: "government",
     title: { es: "Gobierno y gestión", en: "Government and management" },
     body: {
-      es: "Maestría en Gobierno Local · UVQ. Beca para cursar la formación.",
-      en: "Master’s studies in Local Government · UVQ. Scholarship to undertake the program.",
+      es: "Maestría en Gobierno Local · UVQ.",
+      en: "Master’s studies in Local Government · UVQ.",
     },
-    detail: { es: "Cursada · no finalizada.", en: "Coursework undertaken · not completed." },
+    detail: { es: "Estudios de posgrado.", en: "Postgraduate studies." },
   },
   {
     id: "research",
