@@ -504,9 +504,9 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 @media(max-width:600px){.education-overview{grid-template-columns:1fr}.education-overview .education-card{padding:22px}}
 
 .education-continuing-note{margin:22px 0;font-size:1rem;line-height:1.65;color:#ded2df}
-.training-credentials{margin-top:32px;padding-top:28px;border-top:1px solid rgba(201,163,110,.3)}
-.training-credentials>h3{margin:0 0 14px;color:#e3c08c;font:500 clamp(1.7rem,3vw,2.35rem)/1.15 'Cormorant Garamond',serif}
-.training-credentials>p{max-width:850px;margin:0 0 24px;color:#ded2df;font-size:1rem;line-height:1.65}
+.course-catalog{margin-top:32px;padding-top:28px;border-top:1px solid rgba(201,163,110,.3)}
+.course-catalog>h3{margin:0 0 14px;color:#e3c08c;font:500 clamp(1.7rem,3vw,2.35rem)/1.15 'Cormorant Garamond',serif}
+.course-catalog>p{max-width:850px;margin:0 0 24px;color:#ded2df;font-size:1rem;line-height:1.65}
 .credential-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .credential-group{min-width:0;padding:24px;border:1px solid rgba(201,163,110,.3);border-radius:18px;background:rgba(19,6,27,.4)}
 .credential-group:last-child{grid-column:1/-1}
@@ -517,11 +517,91 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 .credential-group strong{display:block;color:#eadfea;font-size:1rem;line-height:1.45}
 .credential-group span,.credential-group time{display:block;margin-top:6px;color:#c6b7ca;font-size:.9rem;line-height:1.5}
 .credential-group .credential-expiry{font-size:.875rem;color:#cba873}
-.cv-page .training-credentials{padding:30px;border:1px solid #e6dbe7;border-radius:24px;background:#fff}
-.cv-page .training-credentials>h3,.cv-page .credential-group h4{color:#684a72}
-.cv-page .training-credentials>p,.cv-page .credential-group strong{color:#49354f}
+.cv-page .course-catalog{padding:30px;border:1px solid #e6dbe7;border-radius:24px;background:#fff}
+.cv-page .course-catalog>h3,.cv-page .credential-group h4{color:#684a72}
+.cv-page .course-catalog>p,.cv-page .credential-group strong{color:#49354f}
 .cv-page .credential-group{background:#fbf7fc;border-color:#e6dbe7}
 .cv-page .credential-group li{border-color:#e6dbe7}
 .cv-page .credential-group span,.cv-page .credential-group time{color:#6a586f}
 .cv-page .credential-group .credential-expiry{color:#8b6033}
-@media(max-width:600px){.credential-groups,.credential-group:last-child ul{grid-template-columns:1fr}.credential-group:last-child{grid-column:auto}.cv-page .training-credentials{padding:24px 20px}}
+@media(max-width:600px){.credential-groups,.credential-group:last-child ul{grid-template-columns:1fr}.credential-group:last-child{grid-column:auto}.cv-page .course-catalog{padding:24px 20px}}
+
+/* Keep documentary images complete and their captions in normal flow. */
+.portfolio-case-visual{align-self:start;min-width:0;min-height:0;display:flex;flex-direction:column}
+.portfolio-case-visual::after{display:none}
+.portfolio-case-visual img,.portfolio-case-visual.archive-case-visual img{width:100%;height:auto;min-height:0;max-height:440px;object-fit:contain;background:#0d0615}
+.portfolio-case-visual:hover img{transform:none}
+.portfolio-case-visual svg{flex:none;max-width:100%;height:auto}
+.portfolio-case-visual figcaption,.portfolio-case-visual.archive-case-visual figcaption{position:static;inset:auto;padding:14px 18px;margin:0;font-size:.875rem;line-height:1.5;letter-spacing:.035em;overflow-wrap:anywhere;background:#13091c}
+#origin .portfolio-case-visual img{max-height:360px}
+#origin .portfolio-case-tabs{grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 28px;gap:12px}
+#origin .portfolio-case-tabs button{min-height:92px;padding:16px;border-radius:18px}
+#origin .portfolio-case-tabs button span{margin-bottom:9px;font-size:.75rem}
+#origin .portfolio-case-tabs button strong{font-size:1.35rem;line-height:1.15;overflow-wrap:break-word}
+.portfolio-case-main>*,.portfolio-case-context,.portfolio-system-detail,.cv-grid>*,.training-nav>*,.portfolio-nav>*{min-width:0}
+.portfolio-case-context p,.portfolio-system-detail p,.cv-contact a,.cv-top a,.training-contact a,.course-catalog strong{overflow-wrap:anywhere}
+.training-photo-strip{align-items:start}
+.training-photo-strip figure,.training-photo-strip figure:first-child{height:auto}
+.training-photo-strip img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;background:#180d20}
+.training-photo-strip figure::after{display:none}
+.training-photo-strip figcaption{position:static;inset:auto;padding:14px 16px;font-size:.875rem;line-height:1.4;letter-spacing:.04em;text-shadow:none;color:#fff8f5;background:#39213f}
+.training-brand-name{display:flex;flex-direction:column;gap:3px}
+.training-brand-name small{font:500 .72rem/1.2 'Rajdhani',sans-serif;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
+.mobile-navigation{display:none;position:relative;z-index:50;margin-left:auto;flex-shrink:0}
+.mobile-navigation summary{list-style:none;padding:9px 12px;border:1px solid var(--gold-dim);border-radius:14px;color:var(--silver);font-size:.875rem;line-height:1.2;cursor:pointer}
+.mobile-navigation summary::-webkit-details-marker{display:none}
+.mobile-navigation summary:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.mobile-navigation[open] summary{border-color:var(--gold)}
+.mobile-navigation nav{position:absolute;top:calc(100% + 12px);right:0;width:min(280px,calc(100vw - 40px));max-height:70vh;overflow-y:auto;display:grid;gap:4px;padding:14px;border:1px solid var(--gold-dim);border-radius:18px;background:#170b21;box-shadow:0 18px 45px rgba(0,0,0,.5)}
+.mobile-navigation nav a{padding:10px 12px;border-radius:9px;color:#eee2ed;text-decoration:none;font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.mobile-navigation nav a:hover,.mobile-navigation nav a:focus-visible{background:#34203e;color:white}
+@media(max-width:900px){
+ .mobile-navigation{display:block}
+ .training-nav-links{display:none}
+ .nav-inner,.training-nav{gap:12px}
+ #origin .portfolio-case-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .portfolio-case-visual img,.portfolio-case-visual.archive-case-visual img{max-height:340px}
+ #origin .portfolio-case-visual img{max-height:280px}
+ #origin .portfolio-case-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:24px}
+ #origin .portfolio-case-tabs button{min-height:82px;padding:14px}
+ #origin .portfolio-case-tabs button:last-child{grid-column:1/-1}
+ #origin .portfolio-case-tabs button strong{font-size:1.25rem}
+ .training-photo-strip img{max-height:300px}
+ .nav-inner{gap:10px}
+ .nav-inner .brand span{font-size:1.1rem}
+ .nav-inner .language a{min-width:30px;padding:7px 6px}
+ .mobile-navigation summary{padding:9px 10px}
+ .training-brand{font-size:1.2rem}
+}
+
+.system-map-layout>*,.system-map-choices,.system-map-case,.system-map-sequence>*{min-width:0}
+.system-map-choices button{min-width:0;overflow-wrap:anywhere}
+.portfolio-nav{flex-wrap:wrap}
+.portfolio-nav>div{min-width:0;flex-wrap:wrap}
+@media(max-width:900px){
+ .mobile-navigation nav{position:fixed;top:92px;left:20px;right:20px;width:auto;max-height:calc(100dvh - 112px)}
+ .system-map-layout{grid-template-columns:minmax(0,1fr)}
+ .portfolio-nav{gap:12px}
+ .portfolio-nav>div{gap:12px 18px}
+}
+@media(max-width:600px){
+ .system-map-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .system-map-choices button{gap:8px;padding:14px 12px;font-size:1.2rem}
+ .system-map-choices button b{flex-shrink:0}
+ .portfolio-nav>div{flex:1 1 100%}
+ .portfolio-nav a{line-height:1.4;overflow-wrap:anywhere}
+}
+
+/* Page shells must not become hidden scroll containers when a case opens. */
+.portfolio-page,.training-page{overflow-x:clip;overflow-y:visible}
+.cv-wrap{overflow:clip}
+.training-nav{z-index:60}
+@media(max-width:600px){.portfolio-page .portfolio-explorer[id],.portfolio-page button[id]{scroll-margin-top:140px!important}}
+@media(max-width:1100px){
+ .nav-links,.training-nav-links{display:none}
+ .mobile-navigation{display:block}
+ .nav-inner,.training-nav{gap:12px}
+ .mobile-navigation nav{position:fixed;top:92px;left:20px;right:20px;width:auto;max-height:calc(100dvh - 112px)}
+}
