@@ -605,3 +605,4 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
  .nav-inner,.training-nav{gap:12px}
  .mobile-navigation nav{position:fixed;top:92px;left:20px;right:20px;width:auto;max-height:calc(100dvh - 112px)}
 }
+.flow-brand small{max-width:100%;width:max-content;white-space:normal;justify-content:center;text-align:center;line-height:1.4}
