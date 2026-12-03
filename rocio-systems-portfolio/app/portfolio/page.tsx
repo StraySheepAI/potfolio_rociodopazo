@@ -28,7 +28,33 @@ const cases = [
     question:{es:"¿Qué estructura necesita tu proyecto para funcionar?",en:"What structure does your project need to operate?"},
   },
   {
-    id:"delivery", number:"01", organization:"GRUPO OMINT", year:"2019–2026",
+    id:"municipal", number:"01", organization:"MUNICIPALIDAD · TRANSFORMACIÓN DIGITAL", year:"",
+    image:"", imageAlt:{es:"Esquema de reingeniería de procesos",en:"Process reengineering illustration"},
+    title:{es:"Comprender antes de digitalizar",en:"Understanding before digitizing"},
+    teaser:{es:"Digitalizar no es trasladar el problema del papel a una pantalla.",en:"Digitizing is not about moving a problem from paper to a screen."},
+    stages:[
+      {es:"Una iniciativa de transformación digital abarcaba alrededor de 700 trámites.",en:"A digital transformation initiative covered around 700 administrative procedures."},
+      {es:"El relevamiento necesitaba una comprensión real del trabajo y rapport con las personas que lo realizaban.",en:"Process discovery required understanding how work actually happened and building rapport with the people doing it."},
+      {es:"Participé del equipo que lideró la reingeniería, mejoré el relevamiento y dicté capacitaciones.",en:"I was part of the team leading the reengineering effort. I improved process discovery and delivered training."},
+      {es:"Procesos relevados para su transformación digital, con capacitación integrada.",en:"Processes assessed for digital transformation, with training integrated into the work."}
+    ],
+    question:{es:"¿Qué necesitás comprender antes de digitalizar un proceso?",en:"What do you need to understand before digitizing a process?"}
+  },
+  {
+    id:"support", number:"02", organization:"GCBA · TRAMITACIÓN A DISTANCIA", year:"",
+    image:"", imageAlt:{es:"Esquema de niveles de soporte",en:"Support levels illustration"},
+    title:{es:"Resolver la fricción en su origen",en:"Resolving friction at its source"},
+    teaser:{es:"Resolver una incidencia no es lo mismo que evitar que se repita innecesariamente.",en:"Resolving an issue is not the same as preventing unnecessary recurrence."},
+    stages:[
+      {es:"Incidencias escaladas entre los niveles de soporte, con filtrado insuficiente en el primer nivel.",en:"Issues escalated across support levels, with insufficient filtering at the first level."},
+      {es:"Investigué qué no podía resolver la mesa de ayuda y por qué.",en:"I investigated what the help desk could not resolve and why."},
+      {es:"Reorganicé la conexión entre los niveles 1, 2 y 3 y diseñé herramientas básicas de filtrado.",en:"I reorganized the connections between levels 1, 2 and 3 and designed basic triage tools."},
+      {es:"Un flujo diseñado para resolver cada incidencia en el nivel correspondiente.",en:"A workflow designed to resolve each issue at the appropriate support level."}
+    ],
+    question:{es:"¿Qué problemas llegan a tu equipo que podrían resolverse antes?",en:"Which issues reaching your team could be resolved earlier?"}
+  },
+  {
+    id:"delivery", number:"03", organization:"GRUPO OMINT", year:"2019–2026",
     image:"/dashboard-transformacion-v16.png",
     imageAlt:{es:"Panel de seguimiento y gobernanza del delivery",en:"Delivery governance and tracking dashboard"},
     title:{es:"Hacer visible y gobernable el delivery",en:"Making delivery visible and governable"},
@@ -36,13 +62,13 @@ const cases = [
     stages:[
       {es:"Seguimiento manual, múltiples iniciativas y dependencias que cruzaban equipos y proveedores.",en:"Manual tracking, multiple initiatives and dependencies spanning teams and vendors."},
       {es:"Leí el flujo de extremo a extremo: demanda, prioridades, ownership, riesgos y puntos de espera.",en:"I mapped the end-to-end flow: demand, priorities, ownership, risks and waiting points."},
-      {es:"Diseñé el lifecycle y su gobernanza en Jira, con recorridos distintos para iniciativas y soporte.",en:"I designed the lifecycle and its governance in Jira, with distinct paths for initiatives and support."},
+      {es:"Diseñé el lifecycle y su gobernanza en Jira, y capacité a stakeholders para distribuir responsabilidades sin perder la accountability.",en:"I designed the lifecycle and its governance in Jira, and trained stakeholders to distribute responsibilities while retaining accountability."},
       {es:"Una operación capaz de coordinar 25+ iniciativas, 5 proveedores y 40+ stakeholders.",en:"An operation able to coordinate 25+ initiatives, 5 vendors and 40+ stakeholders."},
     ],
     question:{es:"¿Qué parte de tu delivery hoy no se puede ver con claridad?",en:"Which part of your delivery is hard to see clearly today?"},
   },
   {
-    id:"change", number:"02", organization:"GRUPO OMINT · DYNAMICS 365", year:"2019–2026",
+    id:"change", number:"04", organization:"GRUPO OMINT · DYNAMICS 365", year:"2019–2026",
     image:"/proceso-operativo-v16.png",
     imageAlt:{es:"Flujo operativo rediseñado",en:"Redesigned operating flow"},
     title:{es:"Simplificar sin romper el sistema",en:"Simplifying without breaking the system"},
@@ -56,7 +82,7 @@ const cases = [
     question:{es:"¿Qué proceso de tu organización parece simple hasta que mirás sus dependencias?",en:"Which process seems simple until you look at its dependencies?"},
   },
   {
-    id:"people", number:"03", organization:"ARBUSTA", year:"2018–2019",
+    id:"people", number:"05", organization:"ARBUSTA", year:"2018–2019",
     image:"/portal-experiencias-anonimo-v16.png",
     imageAlt:{es:"Experiencia digital para desarrollar capacidades",en:"Digital experience for capability building"},
     title:{es:"Recuperar flujo desarrollando autonomía",en:"Restoring flow by building autonomy"},
@@ -70,7 +96,7 @@ const cases = [
     question:{es:"¿Dónde se concentra hoy la capacidad de decidir en tu equipo?",en:"Where is the ability to decide concentrated in your team today?"},
   },
   {
-    id:"architecture", number:"04", organization:"MPA FLOW · THE KNOWING AGENCY", year:"2026",
+    id:"architecture", number:"06", organization:"MPA FLOW · THE KNOWING AGENCY", year:"2026",
     image:"/system-atlas-v16.png",
     imageAlt:{es:"Mapa de arquitectura sistémica",en:"Systems architecture map"},
     title:{es:"Convertir una reorganización en un sistema operable",en:"Turning reorganization into an operating system"},
@@ -121,7 +147,7 @@ export default function PortfolioPage(){
       <div className="portfolio-case-story" key={current.id}>
         <div className="portfolio-case-main">
           <div className="portfolio-case-context"><span>{current.organization}{current.year?" · "+current.year:""}</span><h3>{say(current.title,lang)}</h3><p>{say(current.teaser,lang)}</p></div>
-          <figure className="portfolio-case-visual">{current.image?<img src={current.image} alt={say(current.imageAlt,lang)} />:<svg viewBox="0 0 400 240" style={{width:"100%",height:"auto",display:"block",background:"#190c25"}} role="img" aria-label={say(current.imageAlt,lang)}><path d="M200 70 V118 M80 118 H320 M80 118 V158 M200 118 V158 M320 118 V158" fill="none" stroke="#c9a36e" strokeWidth="2"/><rect x="125" y="25" width="150" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x="200" y="53" fontSize="14" textAnchor="middle" fill="#f0dfed">Quilmes Emplea</text>{(lang==="es"?["Oficina","Programa","Flujos"]:["Office","Program","Workflows"]).map((label,i)=><g key={label}><rect x={27+i*120} y="158" width="106" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x={80+i*120} y="185" fontSize="13" fill="#f0dfed" textAnchor="middle">{label}</text></g>)}</svg>}<figcaption>{lang==="es"?"Visual de referencia · no documentación original del caso":"Reference visual · not original case documentation"}</figcaption></figure>
+          <figure className="portfolio-case-visual">{current.image?<img src={current.image} alt={say(current.imageAlt,lang)} />:<svg viewBox="0 0 400 240" style={{width:"100%",height:"auto",display:"block",background:"#190c25"}} role="img" aria-label={say(current.imageAlt,lang)}><path d="M200 70 V118 M80 118 H320 M80 118 V158 M200 118 V158 M320 118 V158" fill="none" stroke="#c9a36e" strokeWidth="2"/><rect x="125" y="25" width="150" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x="200" y="53" fontSize="14" textAnchor="middle" fill="#f0dfed">{current.id==="support"?"TAD · Support":current.id==="municipal"?(lang==="es"?"Reingeniería":"Reengineering"):"Quilmes Emplea"}</text>{(current.id==="support"?["Level 1","Level 2","Level 3"]:current.id==="municipal"?(lang==="es"?["Relevar","Diseñar","Capacitar"]:["Discover","Design","Train"]):(lang==="es"?["Oficina","Programa","Flujos"]:["Office","Program","Workflows"])).map((label,i)=><g key={label}><rect x={27+i*120} y="158" width="106" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x={80+i*120} y="185" fontSize="13" fill="#f0dfed" textAnchor="middle">{label}</text></g>)}</svg>}<figcaption>{lang==="es"?"Visual de referencia · no documentación original del caso":"Reference visual · not original case documentation"}</figcaption></figure>
         </div>
         <div className="portfolio-system" aria-label={lang==="es"?"Mapa interactivo de la transformación":"Interactive transformation map"}><div className="portfolio-system-axis" aria-hidden="true"/><div className="portfolio-system-nodes">{stages.map((stage,index)=><button key={stage.en} type="button" aria-pressed={activeStage===index} className={activeStage===index?"active":""} onClick={()=>setActiveStage(index)}><i>0{index+1}</i><span>{say(stage,lang)}</span></button>)}</div><div className="portfolio-system-detail" aria-live="polite"><span>{lang==="es"?"LO QUE HIZO VISIBLE ESTA ETAPA":"WHAT THIS STAGE REVEALED"}</span><p>{say(current.stages[activeStage],lang)}</p></div></div>
         <div className="portfolio-case-next"><p>{say(current.question,lang)}</p><a href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Me gustaría contártelo":"I'd like to tell you"} ↗</a></div>
