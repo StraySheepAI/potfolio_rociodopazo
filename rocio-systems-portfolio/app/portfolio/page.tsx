@@ -431,10 +431,57 @@ export default function PortfolioPage(){
   const [activeCase,setActiveCase]=useState(0);
   const [originStep,setOriginStep]=useState(0);
   const origin=[
-    {title:{es:"La fricción",en:"The friction"},body:{es:"Antes de iniciar mis estudios, en Licencias de Conducir usábamos talonarios de rifa para organizar la atención. Las licencias todavía se expedían localmente en papel plastificado.",en:"Before starting university, I worked at the municipal driving licence office. We used raffle tickets to organize queues. At the time, licences were issued locally on laminated paper."}},
-    {title:{es:"Los recursos",en:"The resources"},body:{es:"Tenía una computadora, papel y un sello municipal. Incorporé al sistema de turnos la plastificadora que ya se utilizaba para las licencias: una nueva relación entre recursos existentes.",en:"I had a computer, paper and a municipal stamp. I brought the laminator already used to issue licences into the ticket system: a new relationship between existing resources."}},
-    {title:{es:"El sistema",en:"The system"},body:{es:"Creé cien números plastificados reutilizables. Cada persona devolvía su número después de ser atendida. No necesité tecnología nueva: reconfiguré los recursos que ya teníamos.",en:"I created one hundred laminated, reusable tickets. Each person returned their number after being served. I did not need new technology: I reconfigured existing resources."}}
-  ];
+  {
+    "title": {
+      "es": "El problema",
+      "en": "The problem"
+    },
+    "body": {
+      "es": "Antes de iniciar mis estudios universitarios, trabajaba en informes de Licencias de Conducir de Quilmes. Los turnos se organizaban con talonarios de rifa.",
+      "en": "Before starting university, I worked at the Quilmes driving licence information desk. Queues were organized using raffle ticket booklets."
+    }
+  },
+  {
+    "title": {
+      "es": "La fricción",
+      "en": "The friction"
+    },
+    "body": {
+      "es": "Los talonarios se compraban repetidamente. Llegaban personas incluso pocos minutos antes del cierre para trámites que requerían media hora. Yo recibía los reclamos, pero el sistema no me daba una solución.",
+      "en": "Ticket booklets had to be purchased repeatedly. People arrived even minutes before closing for procedures that took half an hour. I received complaints, but the system gave me no solution."
+    }
+  },
+  {
+    "title": {
+      "es": "Los recursos",
+      "en": "The resources"
+    },
+    "body": {
+      "es": "Tenía computadora, papel y sello municipal. Las licencias todavía eran documentos de papel plastificado, emitidos por el municipio. Por eso también había una plastificadora, aunque no pertenecía al sistema de turnos.",
+      "en": "I had a computer, paper and a municipal stamp. At the time, driving licences were laminated paper documents issued by the municipality. A laminator was available, although it was not part of the queue system."
+    }
+  },
+  {
+    "title": {
+      "es": "El análisis",
+      "en": "The analysis"
+    },
+    "body": {
+      "es": "¿Qué pasaría si incorporaba esa plastificadora a la configuración de recursos que ya usábamos para organizar la atención? La solución podía surgir de una nueva relación entre elementos existentes, sin adquirir tecnología.",
+      "en": "What if I added that laminator to the resources already used to organize public service? The solution could emerge from a new relationship between existing elements, without acquiring new technology."
+    }
+  },
+  {
+    "title": {
+      "es": "El sistema",
+      "en": "The system"
+    },
+    "body": {
+      "es": "Creé cien números plastificados reutilizables. Cada persona devolvía el suyo al terminar la atención. El sistema resultó de analizar el problema, los recursos y una configuración alternativa.",
+      "en": "I created one hundred reusable laminated tickets. Each person returned their ticket after being served. The system emerged from analyzing the problem, the resources and an alternative configuration."
+    }
+  }
+];
   const [activeStage,setActiveStage]=useState(0);
   const current=cases[activeCase];
   const chooseCase=(index:number)=>{setActiveCase(index);setActiveStage(0)};
@@ -443,11 +490,11 @@ export default function PortfolioPage(){
     <header className="portfolio-intro"><div className="portfolio-intro-copy"><p className="section-kicker">{lang==="es"?"Portfolio · Sistemas en acción":"Portfolio · Systems in action"}</p><h1>{lang==="es"?<>Construyo sistemas. <em>No dependencias.</em></>:<>I build systems. <em>Not dependencies.</em></>}</h1><p>{lang==="es"?"Me apasiona mejorar la forma en que funcionan las organizaciones. Integro personas, comunicación, procesos y tecnología para diseñar configuraciones que respondan a desafíos reales.":"I love improving the way organizations work. I integrate people, communication, processes and technology to design configurations that address real challenges."}</p></div><a href="#origin" className="portfolio-scroll">{lang==="es"?"Descubrir mi historia":"Discover my story"} <span>↓</span></a></header>
     <section id="origin" className="portfolio-explorer">
       <div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"00 · El origen":"00 · The origin"}</p><h2>{lang==="es"?"Antes de tener la teoría, tenía la práctica.":"Before I had the theory, I had the practice."}</h2><p>{lang==="es"?"Todo empezó con cien números.":"It all started with a hundred numbers."}</p></div>
-      <figure className="portfolio-case-visual" style={{margin:"0 0 24px",maxWidth:770}}><img src="https://www.elclubdelmanejo.com.ar/wp-content/uploads/2018/09/Sin-t%C3%ADtulo-1-copia-1-770x430.jpg" alt={lang==="es"?"Edificio de Licencias de Conducir de Quilmes":"Quilmes driving licence office building"} loading="lazy" onError={(e)=>{e.currentTarget.style.display="none"}}/><figcaption>{lang==="es"?"Fotografía de referencia del edificio · publicación de 2018 · ":"Reference photograph of the building · 2018 publication · "}<a href="https://www.elclubdelmanejo.com.ar/noticias/como-tramitar-la-licencia-para-conducir-en-quilmes/" target="_blank" rel="noreferrer">El Club del Manejo ↗</a></figcaption></figure><div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context" aria-live="polite"><span>0{originStep+1} / 03</span><h3>{say(origin[originStep].title,lang)}</h3><p>{say(origin[originStep].body,lang)}</p></div>
+      <figure className="portfolio-case-visual" style={{margin:"0 0 24px",maxWidth:770}}><img src="https://www.elclubdelmanejo.com.ar/wp-content/uploads/2018/09/Sin-t%C3%ADtulo-1-copia-1-770x430.jpg" alt={lang==="es"?"Edificio de Licencias de Conducir de Quilmes":"Quilmes driving licence office building"} loading="lazy" onError={(e)=>{e.currentTarget.style.display="none"}}/><figcaption>{lang==="es"?"Fotografía de referencia del edificio · publicación de 2018 · ":"Reference photograph of the building · 2018 publication · "}<a href="https://www.elclubdelmanejo.com.ar/noticias/como-tramitar-la-licencia-para-conducir-en-quilmes/" target="_blank" rel="noreferrer">El Club del Manejo ↗</a></figcaption></figure><div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context" aria-live="polite"><span>0{originStep+1} / 0{origin.length}</span><h3>{say(origin[originStep].title,lang)}</h3><p>{say(origin[originStep].body,lang)}</p></div>
         <figure className="portfolio-case-visual"><svg viewBox="0 0 420 260" role="img" aria-label={lang==="es"?"Reconstrucción de los números":"Illustrative reconstruction of tickets"} style={{width:"100%",height:"auto",display:"block",background:"#1c0e29"}}>
-        {originStep===0?<g transform="translate(80 26) rotate(-5 130 100)">{Array.from({length:5},(_,i)=><g key={i} transform={"translate(0 "+(i*40)+")"}><rect width="260" height="40" fill="#e9d6c5" stroke="#997c6b"/><path d="M68 0 V40" stroke="#77616d" strokeDasharray="3 3"/><text x="34" y="25" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#39273d">{String(i+1).padStart(3,"0")}</text><text x="164" y="25" textAnchor="middle" fontSize="18" fill="#39273d">{String(i+1).padStart(3,"0")}</text></g>)}</g>:originStep===1?<g><rect x="50" y="38" width="155" height="90" rx="8" fill="#37254b" stroke="#c9a36e"/><path d="M80 145 H175 M127 128 V145" stroke="#c9a36e" strokeWidth="4"/><rect x="230" y="99" width="140" height="53" rx="8" fill="#c3a879"/><path d="M244 121 H356" stroke="#30203a" strokeWidth="5"/><rect x="260" y="48" width="80" height="73" fill="#eee0cd" stroke="#bca58a"/><text x="300" y="91" textAnchor="middle" fill="#39273d" fontSize="24">001</text><text x="210" y="205" textAnchor="middle" fill="#e9d6c5" fontSize="13">{lang==="es"?"Recursos disponibles":"Available resources"}</text></g>:Array.from({length:8},(_,i)=><g key={i} transform={"translate("+(30+(i%4)*93)+","+(28+Math.floor(i/4)*108)+")"}><rect width="74" height="88" rx="8" fill="#e8d7b5" stroke="#c9a36e"/><rect x="5" y="5" width="64" height="78" rx="5" fill="none" stroke="#b89c79"/><text x="37" y="23" textAnchor="middle" fontSize="10" fill="#59445f">{lang==="es"?"TURNO":"TICKET"}</text><text x="37" y="59" textAnchor="middle" fontSize="27" fontWeight="bold" fill="#30203a">{String(i+1).padStart(3,"0")}</text></g>)}</svg><figcaption>{lang==="es"?"Reconstrucción ilustrativa · no es una fotografía de época":"Illustrative reconstruction · not an archival photograph"}</figcaption></figure></div>
+        {originStep<=1?<g transform="translate(80 26) rotate(-5 130 100)">{Array.from({length:5},(_,i)=><g key={i} transform={"translate(0 "+(i*40)+")"}><rect width="260" height="40" fill="#e9d6c5" stroke="#997c6b"/><path d="M68 0 V40" stroke="#77616d" strokeDasharray="3 3"/><text x="34" y="25" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#39273d">{String(i+1).padStart(3,"0")}</text><text x="164" y="25" textAnchor="middle" fontSize="18" fill="#39273d">{String(i+1).padStart(3,"0")}</text></g>)}</g>:originStep<=3?<g><rect x="50" y="38" width="155" height="90" rx="8" fill="#37254b" stroke="#c9a36e"/><path d="M80 145 H175 M127 128 V145" stroke="#c9a36e" strokeWidth="4"/><rect x="230" y="99" width="140" height="53" rx="8" fill="#c3a879"/><path d="M244 121 H356" stroke="#30203a" strokeWidth="5"/><rect x="260" y="48" width="80" height="73" fill="#eee0cd" stroke="#bca58a"/><text x="300" y="91" textAnchor="middle" fill="#39273d" fontSize="24">001</text><text x="210" y="205" textAnchor="middle" fill="#e9d6c5" fontSize="13">{lang==="es"?"Recursos disponibles":"Available resources"}</text></g>:Array.from({length:8},(_,i)=><g key={i} transform={"translate("+(30+(i%4)*93)+","+(28+Math.floor(i/4)*108)+")"}><rect width="74" height="88" rx="8" fill="#e8d7b5" stroke="#c9a36e"/><rect x="5" y="5" width="64" height="78" rx="5" fill="none" stroke="#b89c79"/><text x="37" y="23" textAnchor="middle" fontSize="10" fill="#59445f">{lang==="es"?"TURNO":"TICKET"}</text><text x="37" y="59" textAnchor="middle" fontSize="27" fontWeight="bold" fill="#30203a">{String(i+1).padStart(3,"0")}</text></g>)}</svg><figcaption>{lang==="es"?"Reconstrucción ilustrativa · no es una fotografía de época":"Illustrative reconstruction · not an archival photograph"}</figcaption></figure></div>
       <div className="portfolio-case-tabs" role="group" aria-label={lang==="es"?"Etapas de la historia":"Story stages"}>{origin.map((step,i)=><button key={i} type="button" className={originStep===i?"active":""} aria-pressed={originStep===i} onClick={()=>setOriginStep(i)}><span>0{i+1}</span><strong>{say(step.title,lang)}</strong></button>)}</div>
-      <div className="portfolio-case-next"><p>{lang==="es"?"Las herramientas cambiaron. Mi pensamiento evolucionó, pero el criterio permaneció.":"The tools changed. My thinking evolved, but the underlying approach remained."}</p><a href="#cases">{lang==="es"?"Seguir la historia":"Follow the story"} ↓</a></div></div>
+      <div className="portfolio-case-next"><p>{lang==="es"?"Mi criterio permaneció: analizar el problema, reconocer los recursos y diseñar una nueva configuración. El sistema es el resultado de ese trabajo.":"My approach remained consistent: analyze the problem, recognize available resources and design a new configuration. The system is the result of that work."}</p><a href="#cases">{lang==="es"?"Seguir la historia":"Follow the story"} ↓</a></div></div>
     </section>
     <section id="cases" className="portfolio-explorer"><div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"01 · Explorar decisiones":"01 · Explore decisions"}</p><h2>{lang==="es"?"Elegí un sistema. Seguí el cambio.":"Choose a system. Follow the change."}</h2><p>{lang==="es"?"Diferentes desafíos. Un mismo criterio: observar, diseñar y desarrollar capacidades que permanezcan.":"Different challenges. One consistent approach: observe, design and build lasting capabilities."}</p></div>
       <div className="portfolio-case-tabs" role="group" aria-label={lang==="es"?"Seleccionar caso":"Select case"}>{cases.map((item,index)=><button key={item.id} type="button" aria-pressed={activeCase===index} className={activeCase===index?"active":""} onClick={()=>chooseCase(index)}><span>{item.number} / {item.organization}</span><strong>{say(item.title,lang)}</strong></button>)}</div>
