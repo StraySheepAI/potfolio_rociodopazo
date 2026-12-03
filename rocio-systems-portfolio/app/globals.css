@@ -606,3 +606,6 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
  .mobile-navigation nav{position:fixed;top:92px;left:20px;right:20px;width:auto;max-height:calc(100dvh - 112px)}
 }
 .flow-brand small{max-width:100%;width:max-content;white-space:normal;justify-content:center;text-align:center;line-height:1.4}
+
+/* Keep the original RD symbol beside the portfolio identity on narrow screens. */
+@media(max-width:600px){.nav-inner .brand{gap:8px;flex-shrink:0}.nav-inner .brand img{width:30px;height:30px;flex-shrink:0}}

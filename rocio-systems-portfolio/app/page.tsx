@@ -215,7 +215,7 @@ export default function Home(){
   return <main>
     <div className="cosmos" aria-hidden="true"><span className="nebula n1"/><span className="nebula n2"/><span className="stars"/></div>
     <nav className="nav-shell" aria-label={lang==="es"?"Navegación principal":"Main navigation"}><div className="nav-inner">
-      <a className="brand" href="#top"><span style={{display:"flex",flexDirection:"column",gap:2}}>Rocío Dopazo<small style={{fontSize:".65em",letterSpacing:".16em",color:"#c9a36e"}}>PORTFOLIO</small></span></a>
+      <a className="brand" href="#top"><img src="/rd-consulting-symbol.png" alt="RD — Rocío Dopazo"/><span style={{display:"flex",flexDirection:"column",gap:2}}>Rocío Dopazo<small style={{fontSize:".65em",letterSpacing:".16em",color:"#c9a36e"}}>PORTFOLIO</small></span></a>
       <div className="nav-links"><a href="/portfolio">Portfolio</a><a href="/capacitacion">{lang==="es"?"Capacitación":"Training"}</a><a href="/comunicacion">{lang==="es"?"Estrategia y comunicación":"Strategy & communication"}</a><a href="/cv">CV</a><a href="https://mpaflow.com/" target="_blank" rel="noreferrer">RD Consulting ↗</a><a href="#profile">{lang==="es"?"Sobre mí":"About"}</a><a href="#contact">{lang==="es"?"Contacto":"Contact"}</a></div>
       <MobileNavigation lang={lang}/>
       <div className="language"><a className={lang==="es"?"active":""} href="/?lang=es" onClick={()=>changeLanguage("es")} aria-current={lang==="es"?"true":undefined}>ES</a><a className={lang==="en"?"active":""} href="/?lang=en" onClick={()=>changeLanguage("en")} aria-current={lang==="en"?"true":undefined}>EN</a></div>
