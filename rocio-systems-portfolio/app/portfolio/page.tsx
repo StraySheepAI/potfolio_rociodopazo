@@ -15,8 +15,57 @@ const stages = [
 
 const cases = [
   {
-    "id": "quilmes",
+    "id": "licences",
     "number": "01",
+    "organization": "LICENCIAS DE CONDUCIR · MUNICIPALIDAD DE QUILMES",
+    "year": "",
+    "image": "",
+    "imageAlt": {
+      "es": "Esquema ilustrativo de seguimiento y comunicación de expedientes",
+      "en": "Illustrative case tracking and communication workflow"
+    },
+    "title": {
+      "es": "De expedientes sin seguimiento a un servicio de información comprensible",
+      "en": "From untracked case files to an accessible information service"
+    },
+    "teaser": {
+      "es": "Una decisión judicial no es información útil para el ciudadano si no puede comprender qué significa y qué debe hacer.",
+      "en": "A judicial decision is not useful information to citizens if they cannot understand what it means or what they need to do."
+    },
+    "context": {
+      "es": "En el área de Licencias de Conducir también existían expedientes de licencias retenidas y fallos judiciales que establecían las condiciones para recuperarlas.",
+      "en": "The driving licence office also handled retained licences and judicial rulings specifying the conditions for their recovery."
+    },
+    "challenge": {
+      "es": "Organizar el seguimiento de expedientes y comunicar a cada persona, de manera comprensible, por qué se había retenido su licencia y cuáles eran las condiciones establecidas para recuperarla.",
+      "en": "Organize case tracking and communicate to each person, in understandable terms, why their licence had been retained and what conditions had been established for its recovery."
+    },
+    "stages": [
+      {
+        "es": "No había una persona encargada específicamente de ese seguimiento. Los expedientes existían, pero muchas personas no comprendían el lenguaje jurídico de las decisiones que las afectaban.",
+        "en": "No one was specifically responsible for this follow-up. Case files existed, but many people did not understand the legal language of the decisions affecting them."
+      },
+      {
+        "es": "Identifiqué la necesidad de conectar la información de los expedientes y los fallos con las necesidades de información de cada ciudadano. Investigué los casos y las condiciones establecidas por los jueces para encontrar una manera clara de comunicarlas.",
+        "en": "I identified the need to connect case information and judicial rulings with each citizen's information needs. I investigated the cases and the conditions established by judges to find a clear way to communicate them."
+      },
+      {
+        "es": "Organicé una oficina de seguimiento, registré los casos y expedientes en una base de Microsoft Access y me comuniqué individualmente con las personas para explicarles los fallos y las condiciones de recuperación, sin modificar las decisiones judiciales.",
+        "en": "I organized a case follow-up office, registered cases and files in a Microsoft Access database, and contacted people individually to explain the rulings and recovery conditions, without changing the judicial decisions."
+      },
+      {
+        "es": "Un sistema que articulaba tecnología, gestión de expedientes y comunicación personalizada. La información jurídica se convirtió en información comprensible para orientar al ciudadano. No se han cuantificado resultados de recuperación ni tiempos.",
+        "en": "A system integrating technology, case management and personalized communication. Legal information became understandable information to guide citizens. Recovery outcomes and processing times have not been quantified."
+      }
+    ],
+    "question": {
+      "es": "¿La información de tu organización realmente permite actuar a quien la recibe?",
+      "en": "Does your organization's information actually enable the recipient to act?"
+    }
+  },
+  {
+    "id": "quilmes",
+    "number": "02",
     "organization": "QUILMES EMPLEA · MUNICIPALIDAD DE QUILMES",
     "year": "",
     "image": "",
@@ -75,7 +124,7 @@ const cases = [
   },
   {
     "id": "municipal",
-    "number": "02",
+    "number": "03",
     "organization": "EXPEDIENTES ELECTRÓNICOS · MUNICIPALIDAD DE QUILMES",
     "year": "",
     "image": "",
@@ -124,7 +173,7 @@ const cases = [
   },
   {
     "id": "support",
-    "number": "03",
+    "number": "04",
     "organization": "GCBA · TRAMITACIÓN A DISTANCIA (TAD)",
     "year": "",
     "image": "",
@@ -173,7 +222,7 @@ const cases = [
   },
   {
     "id": "utn",
-    "number": "04",
+    "number": "05",
     "organization": "UTN · ADMISIÓN",
     "year": "",
     "image": "",
@@ -222,7 +271,7 @@ const cases = [
   },
   {
     "id": "people",
-    "number": "05",
+    "number": "06",
     "organization": "ARBUSTA",
     "year": "2018–2019",
     "image": "/portal-experiencias-anonimo-v16.png",
@@ -271,7 +320,7 @@ const cases = [
   },
   {
     "id": "delivery",
-    "number": "06",
+    "number": "07",
     "organization": "GRUPO OMINT",
     "year": "2019–2026",
     "image": "/dashboard-transformacion-v16.png",
@@ -320,7 +369,7 @@ const cases = [
   },
   {
     "id": "change",
-    "number": "07",
+    "number": "08",
     "organization": "GRUPO OMINT · DYNAMICS 365",
     "year": "2019–2026",
     "image": "/proceso-operativo-v16.png",
@@ -369,7 +418,7 @@ const cases = [
   },
   {
     "id": "architecture",
-    "number": "08",
+    "number": "09",
     "organization": "MPA FLOW · THE KNOWING AGENCY",
     "year": "2026",
     "image": "/system-atlas-v16.png",
@@ -447,8 +496,8 @@ export default function PortfolioPage(){
       "en": "The friction"
     },
     "body": {
-      "es": "Los talonarios se compraban repetidamente. Un mismo número podía aparecer en distintos colores o en talonarios viejos y nuevos; algunas personas conservaban los números. No había una identificación inequívoca ni un límite claro de admisión. Llegaban personas incluso minutos antes del cierre para trámites de media hora. Yo recibía los reclamos, pero el sistema no me daba una solución.",
-      "en": "Ticket booklets had to be purchased repeatedly. The same number could appear in different colors or in old and new booklets; some people kept their tickets. There was no unambiguous identification or clear admission limit. People arrived even minutes before closing for procedures that took half an hour. I received complaints, but the system gave me no solution."
+      "es": "Los talonarios se compraban repetidamente. Un mismo número podía aparecer en distintos colores o en talonarios viejos y nuevos; algunas personas conservaban los números. No había una identificación inequívoca ni un límite claro de admisión. Llegaban personas incluso minutos antes del cierre para trámites de media hora. Yo recibía los reclamos, pero el sistema no me daba una solución. Los equipos trabajaban turnos de seis horas, pero la admisión continuaba hasta cerca del cierre y se extendían las jornadas. Los cruces de turno también dificultaban la coordinación.",
+      "en": "Ticket booklets had to be purchased repeatedly. The same number could appear in different colors or in old and new booklets; some people kept their tickets. There was no unambiguous identification or clear admission limit. People arrived even minutes before closing for procedures that took half an hour. I received complaints, but the system gave me no solution. Teams worked six-hour shifts, but admission continued close to closing time and work extended beyond scheduled hours. Overlapping shifts also complicated coordination."
     }
   },
   {
@@ -467,8 +516,8 @@ export default function PortfolioPage(){
       "en": "The analysis"
     },
     "body": {
-      "es": "¿Qué pasaría si incorporaba la plastificadora al sistema de turnos? Podía darle una segunda función sin perder la original, crear una identificación institucional inequívoca y establecer un conjunto limitado de números reutilizables. No necesitaba adquirir tecnología: necesitaba establecer nuevas relaciones entre recursos existentes.",
-      "en": "What if I brought the laminator into the queue system? It could serve a second function without losing its original one, create unambiguous institutional identification and establish a limited set of reusable tickets. I did not need new technology: I needed to establish new relationships between existing resources."
+      "es": "Medí la capacidad de atención teniendo en cuenta los turnos de seis horas, la duración de los trámites y el ingreso de personas. ¿Qué pasaría si incorporaba la plastificadora al sistema de turnos? Podía darle una segunda función sin perder la original, crear una identificación inequívoca y establecer un límite de admisión acorde con la capacidad observada. No necesitaba adquirir tecnología: necesitaba establecer nuevas relaciones entre recursos existentes.",
+      "en": "I measured service capacity, considering six-hour shifts, the duration of procedures and incoming visitors. What if I brought the laminator into the queue system? It could serve a second function without losing its original one, create unambiguous identification and establish an admission limit based on observed capacity. I did not need new technology: I needed to establish new relationships between existing resources."
     }
   },
   {
@@ -501,7 +550,7 @@ export default function PortfolioPage(){
       <div className="portfolio-case-story" key={current.id}>
         <div className="portfolio-case-main">
           <div className="portfolio-case-context"><span>{current.organization}{current.year?" · "+current.year:""}</span><h3>{say(current.title,lang)}</h3><p>{say(current.teaser,lang)}</p><div style={{display:"grid",gap:12,marginTop:20}}><div><small style={{display:"block",color:"#c9a36e",letterSpacing:".1em",fontSize:11}}>{lang==="es"?"CONTEXTO":"CONTEXT"}</small><p style={{margin:"4px 0 0"}}>{say(current.context,lang)}</p></div><div><small style={{display:"block",color:"#c9a36e",letterSpacing:".1em",fontSize:11}}>{lang==="es"?"DESAFÍO":"CHALLENGE"}</small><p style={{margin:"4px 0 0"}}>{say(current.challenge,lang)}</p></div></div></div>
-          <figure className="portfolio-case-visual">{current.image?<img src={current.image} alt={say(current.imageAlt,lang)} />:<svg viewBox="0 0 400 240" style={{width:"100%",height:"auto",display:"block",background:"#190c25"}} role="img" aria-label={say(current.imageAlt,lang)}><path d="M200 70 V118 M80 118 H320 M80 118 V158 M200 118 V158 M320 118 V158" fill="none" stroke="#c9a36e" strokeWidth="2"/><rect x="125" y="25" width="150" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x="200" y="53" fontSize="14" textAnchor="middle" fill="#f0dfed">{current.id==="support"?"TAD · Support":current.id==="municipal"?(lang==="es"?"Reingeniería":"Reengineering"):"Quilmes Emplea"}</text>{(current.id==="support"?["Level 1","Level 2","Level 3"]:current.id==="municipal"?(lang==="es"?["Relevar","Diseñar","Capacitar"]:["Discover","Design","Train"]):(lang==="es"?["Oficina","Programa","Flujos"]:["Office","Program","Workflows"])).map((label,i)=><g key={label}><rect x={27+i*120} y="158" width="106" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x={80+i*120} y="185" fontSize="13" fill="#f0dfed" textAnchor="middle">{label}</text></g>)}</svg>}<figcaption>{lang==="es"?"Visual de referencia · no documentación original del caso":"Reference visual · not original case documentation"}</figcaption></figure>
+          <figure className="portfolio-case-visual">{current.image?<img src={current.image} alt={say(current.imageAlt,lang)} />:<svg viewBox="0 0 400 240" style={{width:"100%",height:"auto",display:"block",background:"#190c25"}} role="img" aria-label={say(current.imageAlt,lang)}><path d="M200 70 V118 M80 118 H320 M80 118 V158 M200 118 V158 M320 118 V158" fill="none" stroke="#c9a36e" strokeWidth="2"/><rect x="125" y="25" width="150" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x="200" y="53" fontSize="14" textAnchor="middle" fill="#f0dfed">{current.id==="licences"?"Microsoft Access":current.id==="utn"?(lang==="es"?"Admisión":"Admissions"):current.id==="support"?"TAD · Support":current.id==="municipal"?(lang==="es"?"Reingeniería":"Reengineering"):"Quilmes Emplea"}</text>{(current.id==="licences"?(lang==="es"?["Expedientes","Fallos","Ciudadanos"]:["Case files","Rulings","Citizens"]):current.id==="utn"?(lang==="es"?["Perfil","Información","Admisión"]:["Profile","Information","Admissions"]):current.id==="support"?["Level 1","Level 2","Level 3"]:current.id==="municipal"?(lang==="es"?["Relevar","Diseñar","Capacitar"]:["Discover","Design","Train"]):(lang==="es"?["Oficina","Programa","Flujos"]:["Office","Program","Workflows"])).map((label,i)=><g key={label}><rect x={27+i*120} y="158" width="106" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x={80+i*120} y="185" fontSize="13" fill="#f0dfed" textAnchor="middle">{label}</text></g>)}</svg>}<figcaption>{lang==="es"?"Visual de referencia · no documentación original del caso":"Reference visual · not original case documentation"}</figcaption></figure>
         </div>
         <div className="portfolio-system" aria-label={lang==="es"?"Mapa interactivo de la transformación":"Interactive transformation map"}><div className="portfolio-system-axis" aria-hidden="true"/><div className="portfolio-system-nodes">{stages.map((stage,index)=><button key={stage.en} type="button" aria-pressed={activeStage===index} className={activeStage===index?"active":""} onClick={()=>setActiveStage(index)}><i>0{index+1}</i><span>{say(stage,lang)}</span></button>)}</div><div className="portfolio-system-detail" aria-live="polite"><span>{say(stages[activeStage],lang)}</span><p>{say(current.stages[activeStage],lang)}</p></div></div>
         {"evidence" in current && current.evidence && <div className="portfolio-system-detail"><span>{lang==="es"?"EVIDENCIA Y DOCUMENTACIÓN":"EVIDENCE & DOCUMENTATION"}</span>{current.evidence.map(item=><p key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a></p>)}</div>}<div className="portfolio-case-next"><p>{say(current.question,lang)}</p><a href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Me gustaría contártelo":"I'd like to tell you"} ↗</a></div>
