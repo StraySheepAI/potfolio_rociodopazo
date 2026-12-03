@@ -159,10 +159,10 @@ export default function Home(){
       "es": "En Arbusta, como PM de una unidad de testing, trasladé prácticas ágiles desde GCBA, diseñé herramientas, facilité a más de 30 profesionales y recuperé dos cuentas estratégicas.",
       "en": "At Arbusta, as PM of a testing unit, I transferred Agile practices from GCBA, designed tools, facilitated learning for 30+ professionals and recovered two strategic accounts."
     },
-    "image": "",
+    "image": "/portfolio-arbusta-equipo.webp",
     "caption": {
-      "es": "Ilustración conceptual · relaciones sistémicas",
-      "en": "Conceptual illustration · systemic relationships"
+      "es": "Arbusta · equipo de uno de los turnos · archivo personal",
+      "en": "Arbusta · one of the shift teams · personal archive"
     },
     "href": "/portfolio#case-heading-people"
   },
