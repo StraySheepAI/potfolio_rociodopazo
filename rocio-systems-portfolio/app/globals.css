@@ -502,3 +502,26 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 .education-overview .education-card .education-card-detail{margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,163,110,.2);color:#bfb1c4;font-size:.9rem}
 @media(max-width:900px){.education-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.education-overview{grid-template-columns:1fr}.education-overview .education-card{padding:22px}}
+
+.education-continuing-note{margin:22px 0;font-size:1rem;line-height:1.65;color:#ded2df}
+.training-credentials{margin-top:32px;padding-top:28px;border-top:1px solid rgba(201,163,110,.3)}
+.training-credentials>h3{margin:0 0 14px;color:#e3c08c;font:500 clamp(1.7rem,3vw,2.35rem)/1.15 'Cormorant Garamond',serif}
+.training-credentials>p{max-width:850px;margin:0 0 24px;color:#ded2df;font-size:1rem;line-height:1.65}
+.credential-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.credential-group{min-width:0;padding:24px;border:1px solid rgba(201,163,110,.3);border-radius:18px;background:rgba(19,6,27,.4)}
+.credential-group:last-child{grid-column:1/-1}
+.credential-group h4{margin:0 0 18px;color:#f0def0;font:500 1.55rem/1.15 'Cormorant Garamond',serif}
+.credential-group ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.credential-group:last-child ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.credential-group li{min-width:0;padding-top:16px;border-top:1px solid rgba(201,163,110,.2)}
+.credential-group strong{display:block;color:#eadfea;font-size:1rem;line-height:1.45}
+.credential-group span,.credential-group time{display:block;margin-top:6px;color:#c6b7ca;font-size:.9rem;line-height:1.5}
+.credential-group .credential-expiry{font-size:.875rem;color:#cba873}
+.cv-page .training-credentials{padding:30px;border:1px solid #e6dbe7;border-radius:24px;background:#fff}
+.cv-page .training-credentials>h3,.cv-page .credential-group h4{color:#684a72}
+.cv-page .training-credentials>p,.cv-page .credential-group strong{color:#49354f}
+.cv-page .credential-group{background:#fbf7fc;border-color:#e6dbe7}
+.cv-page .credential-group li{border-color:#e6dbe7}
+.cv-page .credential-group span,.cv-page .credential-group time{color:#6a586f}
+.cv-page .credential-group .credential-expiry{color:#8b6033}
+@media(max-width:600px){.credential-groups,.credential-group:last-child ul{grid-template-columns:1fr}.credential-group:last-child{grid-column:auto}.cv-page .training-credentials{padding:24px 20px}}
