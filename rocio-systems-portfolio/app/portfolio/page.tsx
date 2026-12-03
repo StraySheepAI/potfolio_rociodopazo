@@ -15,57 +15,57 @@ const stages = [
 
 const cases = [
   {
-    id:"quilmes", number:"00", organization:"QUILMES EMPLEA", year:"",
+    id:"quilmes", number:"00", organization:"MUNICIPALIDAD DE QUILMES · QUILMES EMPLEA", year:"",
     image:"", imageAlt:{es:"Esquema ilustrativo de estructura organizacional",en:"Illustrative organizational structure"},
-    title:{es:"Construir desde cero",en:"Building from scratch"},
-    teaser:{es:"No era solo un programa de empleo. Era diseñar la estructura que pudiera sostenerlo.",en:"It was not just an employment program. It was about designing the structure to support it."},
+    title:{es:"Construir un área desde cero",en:"Building a department from scratch"},
+    teaser:{es:"Quilmes Emplea no era solamente un programa de empleo. El desafío era reconstruir el área que pudiera hacerlo funcionar.",en:"Quilmes Emplea was more than an employment program. The challenge was to rebuild the department that would make it work."},
     stages:[
-      {es:"La Dirección de Empleo y Capacitación había sido cerrada.",en:"The Employment and Training Department had been shut down."},
-      {es:"Había que organizar la oficina, sus recursos y su funcionamiento.",en:"The office, its resources and its operations needed to be organized."},
-      {es:"Diseñé el programa, la oficina y los flujos de trabajo desde cero.",en:"I designed the program, the office and its workflows from scratch."},
-      {es:"Una estructura diseñada para sostener la operación.",en:"A structure designed to support operations."}
+      {es:"La Dirección de Empleo y Capacitación de la Municipalidad de Quilmes había sido cerrada y los puestos de trabajo de sus integrantes estaban en riesgo.",en:"The Municipality of Quilmes' Employment and Training Department had been shut down, and its staff's jobs were at risk."},
+      {es:"El desafío no se limitaba a formular un programa: había que diseñar cómo se organizaría el área, qué funciones debía cumplir y cómo se articularían sus recursos.",en:"The challenge went beyond designing a program. It involved determining how the department would be organized, what functions it needed and how its resources would work together."},
+      {es:"Diseñé Quilmes Emplea, la oficina, los flujos de trabajo y el sistema organizacional desde cero.",en:"I designed Quilmes Emplea, the office, its workflows and its organizational system from scratch."},
+      {es:"Una arquitectura organizacional para sostener la operación del área y materializar el programa.",en:"An organizational architecture designed to support the department's operations and bring the program to life."}
     ],
-    question:{es:"¿Qué estructura necesita tu proyecto para funcionar?",en:"What structure does your project need to operate?"},
+    question:{es:"¿Qué estructura necesita tu proyecto para poder funcionar?",en:"What structure does your project need to operate?"},
   },
   {
-    id:"municipal", number:"01", organization:"MUNICIPALIDAD · TRANSFORMACIÓN DIGITAL", year:"",
-    image:"", imageAlt:{es:"Esquema de reingeniería de procesos",en:"Process reengineering illustration"},
-    title:{es:"Comprender antes de digitalizar",en:"Understanding before digitizing"},
-    teaser:{es:"Digitalizar no es trasladar el problema del papel a una pantalla.",en:"Digitizing is not about moving a problem from paper to a screen."},
+    id:"municipal", number:"01", organization:"MUNICIPALIDAD DE QUILMES · TRANSFORMACIÓN DIGITAL", year:"",
+    image:"", imageAlt:{es:"Esquema ilustrativo de reingeniería y gestión del cambio",en:"Illustration of process reengineering and change management"},
+    title:{es:"Convertir a las personas en promotores del cambio tecnológico",en:"Turning people into agents of technological change"},
+    teaser:{es:"La transformación tecnológica requiere que las personas comprendan el cambio y sean parte activa de él.",en:"Technological transformation requires people to understand the change and take an active role in it."},
     stages:[
-      {es:"Una iniciativa de transformación digital abarcaba alrededor de 700 trámites.",en:"A digital transformation initiative covered around 700 administrative procedures."},
-      {es:"El relevamiento necesitaba una comprensión real del trabajo y rapport con las personas que lo realizaban.",en:"Process discovery required understanding how work actually happened and building rapport with the people doing it."},
-      {es:"Participé del equipo que lideró la reingeniería, mejoré el relevamiento y dicté capacitaciones.",en:"I was part of the team leading the reengineering effort. I improved process discovery and delivered training."},
-      {es:"Procesos relevados para su transformación digital, con capacitación integrada.",en:"Processes assessed for digital transformation, with training integrated into the work."}
+      {es:"La iniciativa de transformación digital requería la reingeniería y el relevamiento de más de 700 trámites administrativos.",en:"The digital transformation initiative required process reengineering and the assessment of more than 700 administrative procedures."},
+      {es:"El relevamiento no era solo técnico. Requería comprender el trabajo real, generar rapport y reconocer el papel de las personas como promotores del cambio tecnológico.",en:"Process discovery was not just technical. It required understanding how work actually happened, building rapport and recognizing people as agents of technological change."},
+      {es:"Integré el equipo que lideró la reingeniería de procesos, mejoré la forma de realizar el relevamiento y dicté capacitaciones para acompañar la gestión del cambio.",en:"I was part of the team leading process reengineering. I improved the process discovery approach and delivered training to support change management."},
+      {es:"Más de 700 trámites relevados en el marco de la iniciativa, integrando la dimensión humana a la transformación tecnológica.",en:"More than 700 procedures assessed as part of the initiative, integrating the human dimension into technological transformation."}
     ],
-    question:{es:"¿Qué necesitás comprender antes de digitalizar un proceso?",en:"What do you need to understand before digitizing a process?"}
+    question:{es:"¿Cómo involucrás a las personas para que sean protagonistas del cambio?",en:"How do you involve people so they can actively drive change?"}
   },
   {
     id:"support", number:"02", organization:"GCBA · TRAMITACIÓN A DISTANCIA", year:"",
-    image:"", imageAlt:{es:"Esquema de niveles de soporte",en:"Support levels illustration"},
-    title:{es:"Resolver la fricción en su origen",en:"Resolving friction at its source"},
-    teaser:{es:"Resolver una incidencia no es lo mismo que evitar que se repita innecesariamente.",en:"Resolving an issue is not the same as preventing unnecessary recurrence."},
+    image:"", imageAlt:{es:"Esquema ilustrativo de niveles de soporte",en:"Illustration of support levels"},
+    title:{es:"Digitalizar servicios públicos y articular niveles de soporte",en:"Digitizing public services and connecting support levels"},
+    teaser:{es:"La digitalización de trámites también requiere diseñar la operación que sostiene el servicio.",en:"Digitizing public procedures also requires designing the operations that support the service."},
     stages:[
-      {es:"Incidencias escaladas entre los niveles de soporte, con filtrado insuficiente en el primer nivel.",en:"Issues escalated across support levels, with insufficient filtering at the first level."},
-      {es:"Investigué qué no podía resolver la mesa de ayuda y por qué.",en:"I investigated what the help desk could not resolve and why."},
-      {es:"Reorganicé la conexión entre los niveles 1, 2 y 3 y diseñé herramientas básicas de filtrado.",en:"I reorganized the connections between levels 1, 2 and 3 and designed basic triage tools."},
-      {es:"Un flujo diseñado para resolver cada incidencia en el nivel correspondiente.",en:"A workflow designed to resolve each issue at the appropriate support level."}
+      {es:"La implementación de trámites electrónicos requería una operación de soporte articulada. Incidencias que podían resolverse antes llegaban a niveles superiores.",en:"Implementing electronic procedures required coordinated support operations. Issues that could have been resolved earlier were reaching higher support levels."},
+      {es:"Identifiqué dónde se producía la fricción en el flujo entre los niveles 1, 2 y 3: el filtrado insuficiente en la mesa de ayuda generaba escalaciones evitables.",en:"I identified where friction occurred in the workflow between levels 1, 2 and 3: insufficient first-level triage generated avoidable escalations."},
+      {es:"Contribuí a la digitalización de trámites y reorganicé la conexión entre los tres niveles de soporte. Diseñé herramientas básicas para mejorar el filtrado y la clasificación de incidencias.",en:"I contributed to digitizing administrative procedures and reorganized the connections between the three support levels. I designed basic tools to improve issue screening and triage."},
+      {es:"Más de 300 trámites electrónicos implementados en la iniciativa y un flujo de soporte diseñado para facilitar la resolución de incidencias en el nivel correspondiente.",en:"More than 300 electronic procedures implemented through the initiative, and a support workflow designed to help resolve issues at the appropriate level."}
     ],
-    question:{es:"¿Qué problemas llegan a tu equipo que podrían resolverse antes?",en:"Which issues reaching your team could be resolved earlier?"}
+    question:{es:"¿En qué punto del flujo de soporte se está produciendo una escalación innecesaria?",en:"Where in your support workflow are unnecessary escalations occurring?"}
   },
   {
     id:"delivery", number:"03", organization:"GRUPO OMINT", year:"2019–2026",
     image:"/dashboard-transformacion-v16.png",
-    imageAlt:{es:"Panel de seguimiento y gobernanza del delivery",en:"Delivery governance and tracking dashboard"},
-    title:{es:"Hacer visible y gobernable el delivery",en:"Making delivery visible and governable"},
-    teaser:{es:"Cuando la complejidad crece, el problema no siempre es trabajar más: puede ser que nadie vea el sistema completo.",en:"When complexity grows, working harder is not always the answer: sometimes no one can see the whole system."},
+    imageAlt:{es:"Panel de referencia de seguimiento y gobernanza",en:"Reference governance and tracking dashboard"},
+    title:{es:"Hacer visible y gobernable el delivery. Construir para escalar.",en:"Making delivery visible and governable. Building for scale."},
+    teaser:{es:"No se trataba de trabajar más. Se trataba de diseñar las estructuras que permitieran sostener el crecimiento sin depender de mi intervención constante.",en:"It was not about working harder. It was about designing structures that could sustain growth without relying on my constant intervention."},
     stages:[
-      {es:"Seguimiento manual, múltiples iniciativas y dependencias que cruzaban equipos y proveedores.",en:"Manual tracking, multiple initiatives and dependencies spanning teams and vendors."},
-      {es:"Leí el flujo de extremo a extremo: demanda, prioridades, ownership, riesgos y puntos de espera.",en:"I mapped the end-to-end flow: demand, priorities, ownership, risks and waiting points."},
-      {es:"Diseñé el lifecycle y su gobernanza en Jira, y capacité a stakeholders para distribuir responsabilidades sin perder la accountability.",en:"I designed the lifecycle and its governance in Jira, and trained stakeholders to distribute responsibilities while retaining accountability."},
-      {es:"Una operación capaz de coordinar 25+ iniciativas, 5 proveedores y 40+ stakeholders.",en:"An operation able to coordinate 25+ initiatives, 5 vendors and 40+ stakeholders."},
+      {es:"La gestión de un portfolio creciente exigía articular equipos internos, proveedores, áreas usuarias y múltiples iniciativas con dependencias compartidas.",en:"Managing a growing portfolio required coordinating internal teams, vendors, business stakeholders and multiple initiatives with shared dependencies."},
+      {es:"Leí el flujo end-to-end: demanda, prioridades, ownership, riesgos y puntos de espera. Identifiqué stakeholders y usuarios clave, y evalué los recursos y herramientas que ya teníamos: Teams, Jira y Azure.",en:"I mapped the end-to-end workflow: demand, priorities, ownership, risks and waiting points. I identified stakeholders and key users, and assessed the resources and tools we already had: Teams, Jira and Azure."},
+      {es:"Diseñé e institucionalicé el lifecycle de delivery y su gobernanza en Jira, con recorridos distintos para iniciativas y soporte. Capacité incrementalmente a stakeholders y usuarios clave para registrar y actualizar información con autonomía. Distribuí responsabilidades sin renunciar a mi responsabilidad final por el delivery.",en:"I designed and institutionalized the delivery lifecycle and its governance in Jira, with distinct workflows for initiatives and support. I trained stakeholders and key users incrementally to enter and update information independently. I delegated responsibilities while retaining accountability for delivery."},
+      {es:"Una operación capaz de coordinar 25+ iniciativas simultáneas, 5 proveedores, desarrollo interno y 40+ stakeholders. El sistema alcanzó mayor madurez operativa y requirió menos intervención constante de mi parte.",en:"An operation able to coordinate 25+ concurrent initiatives, 5 vendors, in-house development and 40+ stakeholders. The system reached greater operational maturity and required less of my constant intervention."},
     ],
-    question:{es:"¿Qué parte de tu delivery hoy no se puede ver con claridad?",en:"Which part of your delivery is hard to see clearly today?"},
+    question:{es:"¿Tu sistema puede sostener el crecimiento sin depender constantemente de quien lo lidera?",en:"Can your system sustain growth without constantly relying on its leader?"},
   },
   {
     id:"change", number:"04", organization:"GRUPO OMINT · DYNAMICS 365", year:"2019–2026",
@@ -84,16 +84,16 @@ const cases = [
   {
     id:"people", number:"05", organization:"ARBUSTA", year:"2018–2019",
     image:"/portal-experiencias-anonimo-v16.png",
-    imageAlt:{es:"Experiencia digital para desarrollar capacidades",en:"Digital experience for capability building"},
-    title:{es:"Recuperar flujo desarrollando autonomía",en:"Restoring flow by building autonomy"},
-    teaser:{es:"Escalar una unidad no era sumar control. Era redistribuir capacidad para que más personas pudieran decidir y responder.",en:"Scaling a unit was not about adding control. It meant distributing capability so more people could decide and respond."},
+    imageAlt:{es:"Experiencia digital de referencia para desarrollar capacidades",en:"Reference digital experience for capability building"},
+    title:{es:"Diseñar sistemas de trabajo que también sean sistemas de aprendizaje",en:"Building work systems that also function as learning systems"},
+    teaser:{es:"No solo enseñé a los equipos a ejecutar mejor su tarea. Les enseñé a comprender qué lugar ocupaba su trabajo dentro del sistema completo.",en:"I didn't just teach teams to perform their tasks better. I helped them understand how their work fit into the bigger picture."},
     stages:[
-      {es:"Una unidad multicliente con cuentas críticas, 7 células y demandas simultáneas.",en:"A multi-client unit with critical accounts, 7 teams and concurrent demands."},
-      {es:"Observé dónde se concentraban las decisiones y qué impedía que cada célula actuara.",en:"I observed where decisions concentrated and what prevented each team from acting."},
-      {es:"Diseñé flujos de testing en Excel con instrucciones por proyecto; enseñé Agile y el ciclo de desarrollo de software, mejoré los reportes y desarrollé líderes.",en:"I designed testing workflows in Excel with project-specific instructions, taught Agile and the software development lifecycle, improved reporting and developed leaders."},
-      {es:"2 cuentas estratégicas recuperadas y 5 líderes desarrollados desde roles técnicos.",en:"2 strategic accounts recovered and 5 leaders developed from technical roles."},
+      {es:"Lideraba una unidad multicliente de más de 30 profesionales, 7 células y más de 10 cuentas, incluyendo Disney y Aerolíneas Argentinas. Los testers tenían formación técnica, pero no una comprensión integral del ciclo end-to-end de desarrollo de software.",en:"I led a multi-client unit of 30+ professionals, 7 teams and 10+ accounts, including Disney and Aerolíneas Argentinas. Testers had technical training but lacked a complete understanding of the end-to-end software development lifecycle."},
+      {es:"Observé dónde se concentraban las decisiones, qué impedía la autonomía y cómo se realizaba el testing en cada cuenta. Los criterios de revisión debían responder a las particularidades de cada proyecto; no era lo mismo testear para Disney que para Aerolíneas Argentinas.",en:"I observed where decisions were concentrated, what limited autonomy, and how testing was performed for each account. Review criteria had to reflect each project's specific needs; testing for Disney was not the same as testing for Aerolíneas Argentinas."},
+      {es:"Reorganicé la gobernanza del trabajo. Con Excel, diseñé flujos de testing con checklists por paso y microcapacitaciones integradas que explicaban qué revisar en cada proyecto. Enseñé Agile y el ciclo completo de desarrollo de software mediante la práctica, revisé y mejoré los formatos de reporting para clientes y acompañé a referentes técnicos en su desarrollo como líderes.",en:"I reorganized work governance. Using Excel, I designed testing workflows with step-by-step checklists and embedded microlearning explaining what to review for each project. I taught Agile and the full software development lifecycle through practical work, reviewed and improved client reporting formats, and supported technical specialists in developing as leaders."},
+      {es:"Dos cuentas estratégicas recuperadas y cinco líderes desarrollados desde roles técnicos. La intervención integró aprendizaje al flujo cotidiano, contextualizó el testing y desarrolló capacidades para que los equipos comprendieran su función y ejercieran criterio.",en:"Two strategic accounts recovered and five leaders developed from technical roles. The intervention embedded learning into daily workflows, adapted testing to each project and developed capabilities so teams could understand their role and exercise judgment."},
     ],
-    question:{es:"¿Dónde se concentra hoy la capacidad de decidir en tu equipo?",en:"Where is the ability to decide concentrated in your team today?"},
+    question:{es:"¿Tu equipo comprende cómo su trabajo contribuye al sistema, o solamente conoce sus tareas?",en:"Does your team understand how its work contributes to the system, or does it only know its tasks?"},
   },
   {
     id:"architecture", number:"06", organization:"MPA FLOW · THE KNOWING AGENCY", year:"2026",
@@ -119,7 +119,7 @@ const selectedProducts = [
 
 export default function PortfolioPage(){
   const [lang,setLang]=useState<Lang>("es");
-  useEffect(()=>{const saved=window.localStorage.getItem("mpa-lang");if(saved==="en"||saved==="es"){setLang(saved);document.documentElement.lang=saved}},[]);
+  useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("lang");const saved=window.localStorage.getItem("mpa-lang");const initial=requested==="en"||requested==="es"?requested:saved;if(initial==="en"||initial==="es"){setLang(initial);document.documentElement.lang=initial;window.localStorage.setItem("mpa-lang",initial)}},[]);
   const toggleLanguage=()=>{const next=lang==="es"?"en":"es";setLang(next);window.localStorage.setItem("mpa-lang",next);document.documentElement.lang=next};
   const [activeCase,setActiveCase]=useState(0);
   const [originStep,setOriginStep]=useState(0);
