@@ -1,0 +1,182 @@
+[
+  {
+    "id": "licences",
+    "organization": "LICENCIAS DE CONDUCIR · MUNICIPALIDAD DE QUILMES",
+    "title": {
+      "es": "De expedientes sin seguimiento a un servicio de información comprensible",
+      "en": "From untracked case files to an accessible information service"
+    },
+    "stages": [
+      {
+        "es": "No había una persona encargada específicamente de ese seguimiento. Los expedientes existían, pero muchas personas no comprendían el lenguaje jurídico de las decisiones que las afectaban.",
+        "en": "No one was specifically responsible for this follow-up. Case files existed, but many people did not understand the legal language of the decisions affecting them."
+      },
+      {
+        "es": "Identifiqué la necesidad de conectar la información de los expedientes y los fallos con las necesidades de información de cada ciudadano. Investigué los casos y las condiciones establecidas por los jueces para encontrar una manera clara de comunicarlas. Cuando no podía explicar una decisión con claridad, investigaba hasta comprenderla y recurría a quienes tenían conocimiento especializado. Mi aprendizaje respondía a un objetivo concreto.",
+        "en": "I identified the need to connect case information and judicial rulings with each citizen's information needs. I investigated the cases and the conditions established by judges to find a clear way to communicate them. When I could not explain a decision clearly, I researched it until I understood it and sought specialist expertise. My learning was driven by a specific objective."
+      },
+      {
+        "es": "Organicé una oficina de seguimiento, registré los casos y expedientes en una base de Microsoft Access y me comuniqué individualmente con las personas para explicarles los fallos y las condiciones de recuperación, sin modificar las decisiones judiciales. Propuse organizar ese seguimiento y acordé recibir apoyo especializado para comprender las cuestiones que me faltaban. Así articulé conocimientos, responsabilidades y tecnología.",
+        "en": "I organized a case follow-up office, registered cases and files in a Microsoft Access database, and contacted people individually to explain the rulings and recovery conditions, without changing the judicial decisions. I proposed organizing the follow-up and arranged specialist support to understand the areas I still needed to learn. This brought together knowledge, responsibilities and technology."
+      },
+      {
+        "es": "Un sistema que articulaba tecnología, gestión de expedientes y comunicación personalizada. La información jurídica se convirtió en información comprensible para orientar al ciudadano. No se han cuantificado resultados de recuperación ni tiempos.",
+        "en": "A system integrating technology, case management and personalized communication. Legal information became understandable information to guide citizens. Recovery outcomes and processing times have not been quantified."
+      }
+    ],
+    "challenge": {
+      "es": "Organizar el seguimiento de expedientes y comunicar a cada persona, de manera comprensible, por qué se había retenido su licencia y cuáles eran las condiciones establecidas para recuperarla.",
+      "en": "Organize case tracking and communicate to each person, in understandable terms, why their licence had been retained and what conditions had been established for its recovery."
+    }
+  },
+  {
+    "id": "quilmes",
+    "organization": "QUILMES EMPLEA · MUNICIPALIDAD DE QUILMES",
+    "title": {
+      "es": "Construir una unidad organizacional desde cero",
+      "en": "Building an organizational unit from scratch"
+    },
+    "stages": [
+      {
+        "es": "La bolsa existente estaba restringida a participantes de ciertos programas ministeriales. Faltaba articulación entre capacitación e inserción laboral; muchos vecinos buscaban trabajo en la Ciudad de Buenos Aires. La reestructuración posterior dejó recursos y puestos de trabajo en riesgo.",
+        "en": "The existing employment service was restricted to participants in certain ministerial programs. Vocational training lacked a connection to employment opportunities; many residents sought work in Buenos Aires City. Subsequent restructuring put resources and jobs at risk."
+      },
+      {
+        "es": "Apliqué mi formación universitaria en diseño, formulación y evaluación de proyectos: investigué el contexto, inicié contactos con empresas y tomé un curso de inserción laboral. Identifiqué una configuración posible entre ese proyecto, la capacitación en oficios y los recursos humanos, materiales y el espacio de la dirección anterior.",
+        "en": "I applied my academic training in project design, formulation and evaluation: I researched the context, initiated relationships with companies and took a course in employment placement. I identified a possible new configuration connecting the project, vocational training and the former department's people, equipment and space."
+      },
+      {
+        "es": "Diseñé y puse en funcionamiento Quilmes Emplea, sus flujos y su unidad organizacional sin gasto adicional, utilizando personal, mobiliario, impresoras y otros recursos existentes. Capacité al equipo administrativo, diseñé los primeros volantes y defendí el nombre Quilmes Emplea por su sentido de acción y posicionamiento.",
+        "en": "I designed and launched Quilmes Emplea, its workflows and its organizational unit without additional spending, using existing staff, furniture, printers and other resources. I trained administrative staff, designed the first promotional materials and chose the name Quilmes Emplea to communicate action and purpose."
+      },
+      {
+        "es": "El programa facilitó la inserción laboral de numerosas personas, según mi experiencia. Posteriormente, bajo otra coordinación, obtuvo financiamiento ministerial y se integró a un programa de mayor alcance. La prensa de 2016–2017 documenta su actividad; no acredita por sí sola mi autoría ni la inversión inicial.",
+        "en": "The program helped numerous people find employment, according to my experience. Under subsequent leadership, it secured ministerial funding and became part of a larger program. Press coverage from 2016–2017 documents its activity, not my individual authorship or the initial budget."
+      }
+    ],
+    "challenge": {
+      "es": "Diseñar un servicio de empleo accesible a la comunidad y vincular formación con empresas locales; luego, dar una nueva función a la unidad que iba a cerrarse, sin presupuesto adicional.",
+      "en": "Design an employment service accessible to the local community and connect vocational training with local employers; then give the unit facing closure a new purpose, without additional spending."
+    }
+  },
+  {
+    "id": "support",
+    "organization": "GCBA · TRAMITACIÓN A DISTANCIA (TAD)",
+    "title": {
+      "es": "Digitalizar servicios y asegurar el flujo de soporte",
+      "en": "Digitizing public services and improving support flow"
+    },
+    "stages": [
+      {
+        "es": "El filtrado insuficiente en el nivel 1 generaba un exceso de escalaciones y un cuello de botella en el nivel 2, con derivaciones al nivel 3. En la reingeniería también faltaban técnicas de rapport y una lectura de las relaciones entre cada proceso y el sistema organizacional donde ocurría.",
+        "en": "Insufficient triage at level 1 created excessive escalations and a bottleneck at level 2, with issues passed on to level 3. Process reengineering also lacked rapport-building techniques and a view of how each process related to the organizational system in which it operated."
+      },
+      {
+        "es": "Investigué qué casos no podía resolver el nivel 1 y por qué. Analicé las dependencias end-to-end, incluyendo personas, áreas, reglas y condiciones de trabajo que excedían la interacción con el software.",
+        "en": "I investigated which issues level 1 could not resolve and why. I examined end-to-end dependencies, including people, departments, rules and working conditions beyond the interaction with software."
+      },
+      {
+        "es": "Contribuí a digitalizar trámites, reorganicé la articulación entre los tres niveles de soporte y diseñé herramientas básicas para mejorar el filtrado y la clasificación de incidencias en la mesa de ayuda. En esta etapa incorporé Kanban para organizar mi trabajo y prácticas de Scrum para la reconfiguración de trámites. Diseñé herramientas propias y estuve a cargo del acompañamiento de nuevos ingresos y del entrenamiento de perfiles junior de soporte y testing en la mesa de ayuda de nivel 2 de TAD.",
+        "en": "I contributed to digitizing procedures, reorganized coordination across the three support levels and designed basic tools to improve issue screening and triage at the help desk. During this period I adopted Kanban to organize my work and Scrum practices to redesign procedures. I designed my own tools and was responsible for onboarding new team members and training junior support and testing staff at the TAD level 2 help desk."
+      },
+      {
+        "es": "Más de 300 trámites electrónicos implementados en la iniciativa y un flujo de soporte diseñado para facilitar la resolución en el nivel correspondiente.",
+        "en": "More than 300 electronic procedures implemented through the initiative, and a support workflow designed to help resolve issues at the appropriate level."
+      }
+    ],
+    "challenge": {
+      "es": "Contribuir a la digitalización, mejorar la reingeniería end-to-end y evitar la sobrecarga del segundo nivel de soporte. Integrar análisis funcional, testing, soporte y reingeniería; organizar el flujo de trabajo con herramientas ágiles.",
+      "en": "Contribute to digitization, improve end-to-end process reengineering and address overload at the second support level. Integrate functional analysis, testing, support and reengineering; organize workflow using Agile tools."
+    }
+  },
+  {
+    "id": "people",
+    "organization": "ARBUSTA",
+    "title": {
+      "es": "Recuperar el delivery transformando el sistema que lo produce",
+      "en": "Recovering delivery by transforming the system behind it"
+    },
+    "stages": [
+      {
+        "es": "Proyectos estratégicos en estado crítico y contratos en riesgo. Los testers sabían testear, pero carecían de un sistema de trabajo estructurado y de una comprensión integral del ciclo de desarrollo de software. Los criterios de revisión variaban por cliente y las decisiones se concentraban en pocas personas.",
+        "en": "Strategic projects in critical condition and contracts at risk. Testers knew how to test, but lacked a structured work system and an end-to-end understanding of the software development lifecycle. Review criteria varied by client, and decisions were concentrated among a few people."
+      },
+      {
+        "es": "Observé dónde se concentraban las decisiones, qué impedía la autonomía y cómo se realizaba el testing en cada cuenta. No era lo mismo testear para Disney que para Aerolíneas Argentinas: cada flujo requería sus propios criterios y el equipo necesitaba entender su función dentro del SDLC. Consideré tanto a quienes recibían el servicio como a quienes lo producían: sus condiciones de trabajo, conocimientos y dependencias.",
+        "en": "I observed where decisions were concentrated, what limited autonomy and how testing was performed for each account. Testing for Disney was not the same as testing for Aerolíneas Argentinas: each workflow required its own criteria, and teams needed to understand their role within the SDLC. I considered both those receiving the service and those producing it: their working conditions, knowledge and dependencies."
+      },
+      {
+        "es": "Llevé del sector público al privado los conocimientos de metodología ágil, Kanban y tableros de comando que venía aplicando en GCBA. En Arbusta armé tableros físicos para visualizar el trabajo pendiente, en curso y terminado, y planificar por cuenta a corto, medio y largo plazo, antes de pasar a herramientas digitales. Construí el sistema de testing en Excel con checklists por paso y microcapacitaciones contextualizadas por proyecto. Enseñé el ciclo completo de desarrollo mediante la práctica, mejoré los reportes para clientes, reorganicé la gobernanza y acompañé a referentes técnicos en su desarrollo como líderes. Facilité la adopción en una unidad de aproximadamente 30 personas, especialmente en sus líderes. Fue también una etapa temprana de aplicación de mi enfoque MPA.",
+        "en": "I brought the Agile, Kanban and management dashboard knowledge I had been applying at GCBA from the public sector into the private sector. At Arbusta, I built physical boards to visualize work to do, in progress and done, and plan by account over short, medium and long horizons before moving to digital tools. I built the testing system in Excel, with step-by-step checklists and project-specific microlearning. I taught the full development lifecycle through practical work, improved client reporting, reorganized governance and supported technical specialists in developing as leaders. I facilitated adoption across a unit of approximately 30 people, particularly its leaders. It was also an early stage in applying my MPA approach."
+      },
+      {
+        "es": "Dos cuentas estratégicas recuperadas y desarrollo de líderes desde roles técnicos. Un sistema de testing que incorporó aprendizaje al trabajo cotidiano, adaptó criterios por proyecto y desarrolló capacidad de criterio en los equipos.",
+        "en": "Two strategic accounts recovered and leaders developed from technical roles. A testing system that embedded learning into daily work, adapted criteria to each project and developed teams' capacity to exercise judgment."
+      }
+    ],
+    "challenge": {
+      "es": "Recuperar cuentas en riesgo, construir un sistema de testing e introducir prácticas ágiles que la unidad no utilizaba al momento de mi ingreso.",
+      "en": "Recover at-risk accounts, build a testing system and introduce Agile practices that the unit was not using when I joined."
+    }
+  },
+  {
+    "id": "delivery",
+    "organization": "GRUPO OMINT",
+    "title": {
+      "es": "Hacer visible y gobernable el delivery. Construir para escalar.",
+      "en": "Making delivery visible and governable. Building for scale."
+    },
+    "stages": [
+      {
+        "es": "A lo largo de varios años surgieron diferentes fricciones: seguimiento manual, dependencias entre equipos y proveedores, prioridades compartidas, concentración de información y decisiones. No era un único problema, sino un sistema que debía evolucionar a medida que crecía el portfolio.",
+        "en": "Over several years, different friction points emerged: manual tracking, dependencies between teams and vendors, shared priorities, and concentrated information and decisions. This was not one isolated problem, but a system that had to evolve as the portfolio grew."
+      },
+      {
+        "es": "Leí el flujo end-to-end: demanda, prioridades, ownership, riesgos y puntos de espera. Identifiqué stakeholders y usuarios clave, y evalué los recursos y herramientas que ya teníamos: Teams, Jira y Azure.",
+        "en": "I mapped the end-to-end workflow: demand, priorities, ownership, risks and waiting points. I identified stakeholders and key users, and assessed the resources and tools we already had: Teams, Jira and Azure."
+      },
+      {
+        "es": "Diseñé e institucionalicé el lifecycle de delivery y su gobernanza en Jira, con recorridos distintos para iniciativas y soporte. Capacité incrementalmente a stakeholders y usuarios clave para registrar y actualizar información con autonomía. Distribuí responsabilidades sin renunciar a mi responsabilidad final por el delivery.",
+        "en": "I designed and institutionalized the delivery lifecycle and its governance in Jira, with distinct workflows for initiatives and support. I trained stakeholders and key users incrementally to enter and update information independently. I delegated responsibilities while retaining accountability for delivery."
+      },
+      {
+        "es": "Una operación capaz de coordinar 25+ iniciativas simultáneas, 5 proveedores, desarrollo interno y 40+ stakeholders. El sistema alcanzó mayor madurez operativa y requirió menos intervención constante de mi parte.",
+        "en": "An operation able to coordinate 25+ concurrent initiatives, 5 vendors, in-house development and 40+ stakeholders. The system reached greater operational maturity and required less of my constant intervention."
+      }
+    ],
+    "challenge": {
+      "es": "Hacer posible el delivery en un multiecosistema, liderar y coordinar equipos disímiles, asegurar el flujo end-to-end y escalar la capacidad de gestión.",
+      "en": "Enable delivery across multiple interconnected ecosystems, lead and coordinate diverse teams, ensure end-to-end flow and scale management capacity."
+    }
+  },
+  {
+    "id": "architecture",
+    "organization": "MPA FLOW · THE KNOWING AGENCY",
+    "title": {
+      "es": "Convertir una reorganización en un sistema operable",
+      "en": "Turning reorganization into an operating system"
+    },
+    "stages": [
+      {
+        "es": "La reorganización necesitaba traducirse en flujos de trabajo, seguimiento de proyectos, etapas y responsabilidades utilizables por los PM. En marketing había oportunidades para convertir ideas y propuestas de valor en herramientas concretas de posicionamiento.",
+        "en": "The reorganization needed to translate into workflows, project tracking, stages and responsibilities that PMs could actually use. Marketing also presented opportunities to turn ideas and value propositions into concrete positioning tools."
+      },
+      {
+        "es": "Trabajé con la fundadora para entender el flujo operativo, las unidades reales de trabajo y las necesidades de seguimiento de los PM. Analicé cómo los productos y experiencias digitales podían apoyar los objetivos de marketing.",
+        "en": "I worked with the founder to understand the operating flow, the actual units of work and PMs' tracking needs. I explored how digital products and experiences could support marketing objectives."
+      },
+      {
+        "es": "Diseñé la arquitectura de decisión y el sistema de gestión y seguimiento de proyectos, con Attio como soporte. Diseñé también herramientas de desarrollo digital para apoyar el posicionamiento de productos.",
+        "en": "I designed the decision architecture and project management and tracking system, using Attio as its supporting tool. I also designed digital development tools to support product positioning."
+      },
+      {
+        "es": "Pipelines, etapas y unidades de trabajo visibles, una base operativa para los PM y herramientas diseñadas para apoyar las iniciativas de marketing.",
+        "en": "Visible pipelines, stages and work units, an operational foundation for PMs, and tools designed to support marketing initiatives."
+      }
+    ],
+    "challenge": {
+      "es": "Dar operatividad a los project managers y diseñar herramientas de desarrollo que ampliaran las posibilidades de posicionamiento de productos en marketing.",
+      "en": "Enable project managers to operate effectively and design development tools that expanded possibilities for product positioning in marketing."
+    }
+  }
+]
