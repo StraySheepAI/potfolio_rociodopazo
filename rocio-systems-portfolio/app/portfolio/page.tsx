@@ -33,35 +33,45 @@ const cases = [
       "en": "The challenge was not just to design an employment program, but to build an organizational unit that could sustain it."
     },
     "context": {
-      "es": "Reestructuración municipal tras un cambio de gestión y anulación de la Dirección de Empleo y Capacitación anterior.",
-      "en": "Municipal restructuring following a change in administration and the discontinuation of the former Employment and Training Department."
+      "es": "Municipalidad de Quilmes · Desarrollo Económico. Investigué cómo favorecer la inserción laboral local de personas capacitadas en oficios. Durante el desarrollo del proyecto ocurrió una reestructuración por cambio de gestión.",
+      "en": "Municipality of Quilmes · Economic Development. I investigated how to improve local employment opportunities for people trained in trades. A change in administration led to restructuring while the project was taking shape."
     },
     "challenge": {
-      "es": "Dar una nueva función al espacio, a las personas y a los recursos existentes, en consonancia con las necesidades de la gestión entrante.",
-      "en": "Give the existing space, people and resources a new purpose aligned with the incoming administration's needs."
+      "es": "Diseñar un servicio de empleo accesible a la comunidad y vincular formación con empresas locales; luego, dar una nueva función a la unidad que iba a cerrarse, sin presupuesto adicional.",
+      "en": "Design an employment service accessible to the local community and connect vocational training with local employers; then give the unit facing closure a new purpose, without additional spending."
     },
     "stages": [
       {
-        "es": "La unidad anterior estaba destinada al cierre y los puestos de trabajo estaban en riesgo. Había recursos disponibles, pero faltaba una nueva estructura institucional que les diera continuidad y sentido.",
-        "en": "The former unit was facing closure and its staff's jobs were at risk. Resources were available, but there was no new institutional structure to give them continuity and purpose."
+        "es": "La bolsa existente estaba restringida a participantes de ciertos programas ministeriales. Faltaba articulación entre capacitación e inserción laboral; muchos vecinos buscaban trabajo en la Ciudad de Buenos Aires. La reestructuración posterior dejó recursos y puestos de trabajo en riesgo.",
+        "en": "The existing employment service was restricted to participants in certain ministerial programs. Vocational training lacked a connection to employment opportunities; many residents sought work in Buenos Aires City. Subsequent restructuring put resources and jobs at risk."
       },
       {
-        "es": "Ya venía desarrollando un método de inserción laboral que conectaba a personas formadas en oficios con empresas, teniendo en cuenta las condiciones de cada parte. Identifiqué esa iniciativa como punto de apoyo para reconfigurar el área y aprovechar sus capacidades.",
-        "en": "I had already begun developing an approach to employment placement that connected people trained in trades with companies, taking each party's circumstances into account. I identified this initiative as a starting point for reconfiguring the unit and building on its existing capabilities."
+        "es": "Apliqué mi formación universitaria en diseño, formulación y evaluación de proyectos: investigué el contexto, inicié contactos con empresas y tomé un curso de inserción laboral. Identifiqué una configuración posible entre ese proyecto, la capacitación en oficios y los recursos humanos, materiales y el espacio de la dirección anterior.",
+        "en": "I applied my academic training in project design, formulation and evaluation: I researched the context, initiated relationships with companies and took a course in employment placement. I identified a possible new configuration connecting the project, vocational training and the former department's people, equipment and space."
       },
       {
-        "es": "Diseñé Quilmes Emplea, la organización de la oficina, sus funciones, sus flujos de trabajo y la articulación de los recursos disponibles.",
-        "en": "I designed Quilmes Emplea, the office's organizational structure, its functions, its workflows and the coordination of available resources."
+        "es": "Diseñé y puse en funcionamiento Quilmes Emplea, sus flujos y su unidad organizacional sin gasto adicional, utilizando personal, mobiliario, impresoras y otros recursos existentes. Capacité al equipo administrativo, diseñé los primeros volantes y defendí el nombre Quilmes Emplea por su sentido de acción y posicionamiento.",
+        "en": "I designed and launched Quilmes Emplea, its workflows and its organizational unit without additional spending, using existing staff, furniture, printers and other resources. I trained administrative staff, designed the first promotional materials and chose the name Quilmes Emplea to communicate action and purpose."
       },
       {
-        "es": "Una nueva unidad organizacional diseñada para sostener el programa de inserción laboral y dar una función concreta a los recursos existentes.",
-        "en": "A new organizational unit designed to support the employment placement program and give existing resources a clear purpose."
+        "es": "El programa facilitó la inserción laboral de numerosas personas, según mi experiencia. Posteriormente, bajo otra coordinación, obtuvo financiamiento ministerial y se integró a un programa de mayor alcance. La prensa de 2016–2017 documenta su actividad; no acredita por sí sola mi autoría ni la inversión inicial.",
+        "en": "The program helped numerous people find employment, according to my experience. Under subsequent leadership, it secured ministerial funding and became part of a larger program. Press coverage from 2016–2017 documents its activity, not my individual authorship or the initial budget."
       }
     ],
     "question": {
       "es": "¿Qué capacidades existentes podrías reconfigurar para crear una nueva unidad?",
       "en": "Which existing capabilities could you reconfigure to build a new organizational unit?"
-    }
+    },
+    "evidence": [
+      {
+        "title": "El Termómetro · 16/09/2016",
+        "url": "https://eltermometroweb.com/2016/09/quilmes-trabaja-la-insercion-laboral/"
+      },
+      {
+        "title": "El Día · 29/05/2017",
+        "url": "https://www.eldia.com/nota/2017-5-29-9-40-5-novedades-del-programa-quilmes-emplea--quilmes"
+      }
+    ]
   },
   {
     "id": "municipal",
@@ -162,8 +172,57 @@ const cases = [
     }
   },
   {
-    "id": "people",
+    "id": "utn",
     "number": "04",
+    "organization": "UTN · ADMISIÓN",
+    "year": "",
+    "image": "",
+    "imageAlt": {
+      "es": "Esquema ilustrativo de admisión",
+      "en": "Illustrative admissions workflow"
+    },
+    "title": {
+      "es": "Diseñar la admisión desde el análisis institucional",
+      "en": "Designing admissions through institutional analysis"
+    },
+    "teaser": {
+      "es": "Comprender el problema de deserción antes de elegir una solución.",
+      "en": "Understand student attrition before choosing a solution."
+    },
+    "context": {
+      "es": "Institución universitaria con una problemática de deserción estudiantil y sin un área de admisión estructurada.",
+      "en": "A university facing student attrition without a structured admissions unit."
+    },
+    "challenge": {
+      "es": "Comprender por qué las personas no continuaban sus estudios y diseñar una admisión que facilitara decisiones informadas.",
+      "en": "Understand why students did not continue their studies and design admissions that supported informed decisions."
+    },
+    "stages": [
+      {
+        "es": "La deserción no respondía solamente a factores económicos. En la inscripción faltaba información sobre el perfil, la decisión y el compromiso de cada aspirante; los aspirantes tampoco conocían suficientemente la carrera y las materias.",
+        "en": "Attrition was not solely related to financial factors. At enrollment, information about applicants' profiles, commitment and decisions was limited; applicants also lacked sufficient information about the program and subjects."
+      },
+      {
+        "es": "Realizamos un análisis de deserción e institucional y organizacional, utilizando herramientas de la carrera como el árbol de problemas para explorar causas y alternativas.",
+        "en": "We conducted attrition and institutional analysis, using academic tools such as a problem tree to explore causes and alternative solutions."
+      },
+      {
+        "es": "Creé un área de admisión y diseñé herramientas para conocer mejor el perfil de los aspirantes y mejorar la comunicación de información sobre la carrera y sus materias.",
+        "en": "I created an admissions unit and designed tools to better understand applicants' profiles and improve communication about the program and its subjects."
+      },
+      {
+        "es": "Una nueva capacidad institucional de admisión orientada a conocer mejor a los aspirantes y facilitar una elección informada. No se dispone aún de una medición de reducción de deserción.",
+        "en": "A new institutional admissions capability intended to better understand applicants and support informed choices. A measured reduction in attrition has not yet been established."
+      }
+    ],
+    "question": {
+      "es": "¿Qué información necesitan ambas partes para tomar mejores decisiones?",
+      "en": "What information do both sides need to make better decisions?"
+    }
+  },
+  {
+    "id": "people",
+    "number": "05",
     "organization": "ARBUSTA",
     "year": "2018–2019",
     "image": "/portal-experiencias-anonimo-v16.png",
@@ -212,7 +271,7 @@ const cases = [
   },
   {
     "id": "delivery",
-    "number": "05",
+    "number": "06",
     "organization": "GRUPO OMINT",
     "year": "2019–2026",
     "image": "/dashboard-transformacion-v16.png",
@@ -261,7 +320,7 @@ const cases = [
   },
   {
     "id": "change",
-    "number": "06",
+    "number": "07",
     "organization": "GRUPO OMINT · DYNAMICS 365",
     "year": "2019–2026",
     "image": "/proceso-operativo-v16.png",
@@ -310,7 +369,7 @@ const cases = [
   },
   {
     "id": "architecture",
-    "number": "07",
+    "number": "08",
     "organization": "MPA FLOW · THE KNOWING AGENCY",
     "year": "2026",
     "image": "/system-atlas-v16.png",
@@ -372,19 +431,19 @@ export default function PortfolioPage(){
   const [activeCase,setActiveCase]=useState(0);
   const [originStep,setOriginStep]=useState(0);
   const origin=[
-    {title:{es:"La fricción",en:"The friction"},body:{es:"En Licencias de Conducir, usábamos talonarios de rifa para organizar la atención.",en:"At the municipal driving licence office, we used raffle tickets to organize the queues."}},
-    {title:{es:"Los recursos",en:"The resources"},body:{es:"Tenía una computadora, papel, una plastificadora y un sello municipal. Empecé con lo que había.",en:"I had a computer, paper, a laminator and a municipal stamp. I started with what was available."}},
-    {title:{es:"El sistema",en:"The system"},body:{es:"Creé cien números plastificados reutilizables. Cada persona devolvía su número después de ser atendida.",en:"I created one hundred laminated, reusable tickets. Each person returned their number after being served."}}
+    {title:{es:"La fricción",en:"The friction"},body:{es:"Antes de iniciar mis estudios, en Licencias de Conducir usábamos talonarios de rifa para organizar la atención. Las licencias todavía se expedían localmente en papel plastificado.",en:"Before starting university, I worked at the municipal driving licence office. We used raffle tickets to organize queues. At the time, licences were issued locally on laminated paper."}},
+    {title:{es:"Los recursos",en:"The resources"},body:{es:"Tenía una computadora, papel y un sello municipal. Incorporé al sistema de turnos la plastificadora que ya se utilizaba para las licencias: una nueva relación entre recursos existentes.",en:"I had a computer, paper and a municipal stamp. I brought the laminator already used to issue licences into the ticket system: a new relationship between existing resources."}},
+    {title:{es:"El sistema",en:"The system"},body:{es:"Creé cien números plastificados reutilizables. Cada persona devolvía su número después de ser atendida. No necesité tecnología nueva: reconfiguré los recursos que ya teníamos.",en:"I created one hundred laminated, reusable tickets. Each person returned their number after being served. I did not need new technology: I reconfigured existing resources."}}
   ];
   const [activeStage,setActiveStage]=useState(0);
   const current=cases[activeCase];
   const chooseCase=(index:number)=>{setActiveCase(index);setActiveStage(0)};
   return <main className="portfolio-page">
       <nav className="portfolio-nav"><a href="/">← {lang==="es"?"Rocío Dopazo · Inicio":"Rocío Dopazo · Home"}</a><div><a href="/capacitacion">{lang==="es"?"Capacitación":"Training"}</a><a href="/comunicacion">{lang==="es"?"Estrategia y comunicación":"Strategy & communication"}</a><a href="/cv">CV</a><a href="https://mpaflow.com/" target="_blank" rel="noreferrer">MPA Flow ↗</a><button type="button" onClick={toggleLanguage}>{lang==="es"?"EN":"ES"}</button></div></nav>
-    <header className="portfolio-intro"><div className="portfolio-intro-copy"><p className="section-kicker">{lang==="es"?"Portfolio · Sistemas en acción":"Portfolio · Systems in action"}</p><h1>{lang==="es"?<>Construyo sistemas. <em>No dependencias.</em></>:<>I build systems. <em>Not dependencies.</em></>}</h1><p>{lang==="es"?"Diseño formas de trabajo que permiten observar mejor, tomar decisiones y convertirlas en acción. Esta es la historia de cómo desarrollé ese criterio.":"I design ways of working that help organizations observe more effectively, make informed decisions and turn them into action. This is the story of how I developed that approach."}</p></div><a href="#origin" className="portfolio-scroll">{lang==="es"?"Descubrir mi historia":"Discover my story"} <span>↓</span></a></header>
+    <header className="portfolio-intro"><div className="portfolio-intro-copy"><p className="section-kicker">{lang==="es"?"Portfolio · Sistemas en acción":"Portfolio · Systems in action"}</p><h1>{lang==="es"?<>Construyo sistemas. <em>No dependencias.</em></>:<>I build systems. <em>Not dependencies.</em></>}</h1><p>{lang==="es"?"Me apasiona mejorar la forma en que funcionan las organizaciones. Integro personas, comunicación, procesos y tecnología para diseñar configuraciones que respondan a desafíos reales.":"I love improving the way organizations work. I integrate people, communication, processes and technology to design configurations that address real challenges."}</p></div><a href="#origin" className="portfolio-scroll">{lang==="es"?"Descubrir mi historia":"Discover my story"} <span>↓</span></a></header>
     <section id="origin" className="portfolio-explorer">
       <div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"00 · El origen":"00 · The origin"}</p><h2>{lang==="es"?"Antes de tener la teoría, tenía la práctica.":"Before I had the theory, I had the practice."}</h2><p>{lang==="es"?"Todo empezó con cien números.":"It all started with a hundred numbers."}</p></div>
-      <div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context" aria-live="polite"><span>0{originStep+1} / 03</span><h3>{say(origin[originStep].title,lang)}</h3><p>{say(origin[originStep].body,lang)}</p></div>
+      <figure className="portfolio-case-visual" style={{margin:"0 0 24px",maxWidth:770}}><img src="https://www.elclubdelmanejo.com.ar/wp-content/uploads/2018/09/Sin-t%C3%ADtulo-1-copia-1-770x430.jpg" alt={lang==="es"?"Edificio de Licencias de Conducir de Quilmes":"Quilmes driving licence office building"} loading="lazy" onError={(e)=>{e.currentTarget.style.display="none"}}/><figcaption>{lang==="es"?"Fotografía de referencia del edificio · publicación de 2018 · ":"Reference photograph of the building · 2018 publication · "}<a href="https://www.elclubdelmanejo.com.ar/noticias/como-tramitar-la-licencia-para-conducir-en-quilmes/" target="_blank" rel="noreferrer">El Club del Manejo ↗</a></figcaption></figure><div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context" aria-live="polite"><span>0{originStep+1} / 03</span><h3>{say(origin[originStep].title,lang)}</h3><p>{say(origin[originStep].body,lang)}</p></div>
         <figure className="portfolio-case-visual"><svg viewBox="0 0 420 260" role="img" aria-label={lang==="es"?"Reconstrucción de los números":"Illustrative reconstruction of tickets"} style={{width:"100%",height:"auto",display:"block",background:"#1c0e29"}}>
         {originStep===0?<g transform="translate(80 26) rotate(-5 130 100)">{Array.from({length:5},(_,i)=><g key={i} transform={"translate(0 "+(i*40)+")"}><rect width="260" height="40" fill="#e9d6c5" stroke="#997c6b"/><path d="M68 0 V40" stroke="#77616d" strokeDasharray="3 3"/><text x="34" y="25" textAnchor="middle" fontSize="16" fontWeight="bold" fill="#39273d">{String(i+1).padStart(3,"0")}</text><text x="164" y="25" textAnchor="middle" fontSize="18" fill="#39273d">{String(i+1).padStart(3,"0")}</text></g>)}</g>:originStep===1?<g><rect x="50" y="38" width="155" height="90" rx="8" fill="#37254b" stroke="#c9a36e"/><path d="M80 145 H175 M127 128 V145" stroke="#c9a36e" strokeWidth="4"/><rect x="230" y="99" width="140" height="53" rx="8" fill="#c3a879"/><path d="M244 121 H356" stroke="#30203a" strokeWidth="5"/><rect x="260" y="48" width="80" height="73" fill="#eee0cd" stroke="#bca58a"/><text x="300" y="91" textAnchor="middle" fill="#39273d" fontSize="24">001</text><text x="210" y="205" textAnchor="middle" fill="#e9d6c5" fontSize="13">{lang==="es"?"Recursos disponibles":"Available resources"}</text></g>:Array.from({length:8},(_,i)=><g key={i} transform={"translate("+(30+(i%4)*93)+","+(28+Math.floor(i/4)*108)+")"}><rect width="74" height="88" rx="8" fill="#e8d7b5" stroke="#c9a36e"/><rect x="5" y="5" width="64" height="78" rx="5" fill="none" stroke="#b89c79"/><text x="37" y="23" textAnchor="middle" fontSize="10" fill="#59445f">{lang==="es"?"TURNO":"TICKET"}</text><text x="37" y="59" textAnchor="middle" fontSize="27" fontWeight="bold" fill="#30203a">{String(i+1).padStart(3,"0")}</text></g>)}</svg><figcaption>{lang==="es"?"Reconstrucción ilustrativa · no es una fotografía de época":"Illustrative reconstruction · not an archival photograph"}</figcaption></figure></div>
       <div className="portfolio-case-tabs" role="group" aria-label={lang==="es"?"Etapas de la historia":"Story stages"}>{origin.map((step,i)=><button key={i} type="button" className={originStep===i?"active":""} aria-pressed={originStep===i} onClick={()=>setOriginStep(i)}><span>0{i+1}</span><strong>{say(step.title,lang)}</strong></button>)}</div>
@@ -398,7 +457,7 @@ export default function PortfolioPage(){
           <figure className="portfolio-case-visual">{current.image?<img src={current.image} alt={say(current.imageAlt,lang)} />:<svg viewBox="0 0 400 240" style={{width:"100%",height:"auto",display:"block",background:"#190c25"}} role="img" aria-label={say(current.imageAlt,lang)}><path d="M200 70 V118 M80 118 H320 M80 118 V158 M200 118 V158 M320 118 V158" fill="none" stroke="#c9a36e" strokeWidth="2"/><rect x="125" y="25" width="150" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x="200" y="53" fontSize="14" textAnchor="middle" fill="#f0dfed">{current.id==="support"?"TAD · Support":current.id==="municipal"?(lang==="es"?"Reingeniería":"Reengineering"):"Quilmes Emplea"}</text>{(current.id==="support"?["Level 1","Level 2","Level 3"]:current.id==="municipal"?(lang==="es"?["Relevar","Diseñar","Capacitar"]:["Discover","Design","Train"]):(lang==="es"?["Oficina","Programa","Flujos"]:["Office","Program","Workflows"])).map((label,i)=><g key={label}><rect x={27+i*120} y="158" width="106" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x={80+i*120} y="185" fontSize="13" fill="#f0dfed" textAnchor="middle">{label}</text></g>)}</svg>}<figcaption>{lang==="es"?"Visual de referencia · no documentación original del caso":"Reference visual · not original case documentation"}</figcaption></figure>
         </div>
         <div className="portfolio-system" aria-label={lang==="es"?"Mapa interactivo de la transformación":"Interactive transformation map"}><div className="portfolio-system-axis" aria-hidden="true"/><div className="portfolio-system-nodes">{stages.map((stage,index)=><button key={stage.en} type="button" aria-pressed={activeStage===index} className={activeStage===index?"active":""} onClick={()=>setActiveStage(index)}><i>0{index+1}</i><span>{say(stage,lang)}</span></button>)}</div><div className="portfolio-system-detail" aria-live="polite"><span>{say(stages[activeStage],lang)}</span><p>{say(current.stages[activeStage],lang)}</p></div></div>
-        <div className="portfolio-case-next"><p>{say(current.question,lang)}</p><a href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Me gustaría contártelo":"I'd like to tell you"} ↗</a></div>
+        {"evidence" in current && current.evidence && <div className="portfolio-system-detail"><span>{lang==="es"?"EVIDENCIA Y DOCUMENTACIÓN":"EVIDENCE & DOCUMENTATION"}</span>{current.evidence.map(item=><p key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a></p>)}</div>}<div className="portfolio-case-next"><p>{say(current.question,lang)}</p><a href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Me gustaría contártelo":"I'd like to tell you"} ↗</a></div>
       </div>
     </section>
     <section className="portfolio-explorer"><div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"02 · Mi enfoque":"02 · My approach"}</p><h2>{lang==="es"?"De la experiencia a la arquitectura.":"From experience to architecture."}</h2><p>{lang==="es"?"MPA es el sistema. FLOW es el método: Friction, Leadership, Ownership, Wisdom. La tecnología permite materializarlo.":"MPA is the system. FLOW is the method: Friction, Leadership, Ownership, Wisdom. Technology helps bring it to life."}</p></div><div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context"><span>AI · {lang==="es"?"EL PRESENTE":"THE PRESENT"}</span><h3>{lang==="es"?"La IA no creó mi talento. Amplió mi capacidad de materializarlo.":"AI didn't create my talent. It expanded my ability to build."}</h3><p>{lang==="es"?"Construyo sistemas que permiten a las personas ejercer criterio, sin depender de mi intervención constante.":"I build systems that help people exercise judgment without relying on my constant intervention."}</p></div><figure className="portfolio-case-visual"><img src="/rocio-portrait-final-v7.jpeg" alt="Rocío Dopazo" loading="lazy"/><figcaption>Rocío Dopazo · Systems &amp; Change Architect</figcaption></figure></div></div></section>
