@@ -64,8 +64,57 @@ const cases = [
     }
   },
   {
-    "id": "quilmes",
+    "id": "utn",
     "number": "02",
+    "organization": "UTN · ADMISIÓN",
+    "year": "",
+    "image": "",
+    "imageAlt": {
+      "es": "Esquema ilustrativo de admisión",
+      "en": "Illustrative admissions workflow"
+    },
+    "title": {
+      "es": "Diseñar la admisión desde el análisis institucional",
+      "en": "Designing admissions through institutional analysis"
+    },
+    "teaser": {
+      "es": "Comprender el problema de deserción antes de elegir una solución.",
+      "en": "Understand student attrition before choosing a solution."
+    },
+    "context": {
+      "es": "Institución universitaria con una problemática de deserción estudiantil y sin un área de admisión estructurada.",
+      "en": "A university facing student attrition without a structured admissions unit."
+    },
+    "challenge": {
+      "es": "Comprender por qué las personas no continuaban sus estudios y diseñar una admisión que facilitara decisiones informadas.",
+      "en": "Understand why students did not continue their studies and design admissions that supported informed decisions."
+    },
+    "stages": [
+      {
+        "es": "La deserción no respondía solamente a factores económicos. En la inscripción faltaba información sobre el perfil, la decisión y el compromiso de cada aspirante; los aspirantes tampoco conocían suficientemente la carrera y las materias.",
+        "en": "Attrition was not solely related to financial factors. At enrollment, information about applicants' profiles, commitment and decisions was limited; applicants also lacked sufficient information about the program and subjects."
+      },
+      {
+        "es": "Realizamos un análisis de deserción e institucional y organizacional, utilizando herramientas de la carrera como el árbol de problemas para explorar causas y alternativas.",
+        "en": "We conducted attrition and institutional analysis, using academic tools such as a problem tree to explore causes and alternative solutions."
+      },
+      {
+        "es": "Creé un área de admisión y diseñé herramientas para conocer mejor el perfil de los aspirantes y mejorar la comunicación de información sobre la carrera y sus materias.",
+        "en": "I created an admissions unit and designed tools to better understand applicants' profiles and improve communication about the program and its subjects."
+      },
+      {
+        "es": "Una nueva capacidad institucional de admisión orientada a conocer mejor a los aspirantes y facilitar una elección informada. No se dispone aún de una medición de reducción de deserción.",
+        "en": "A new institutional admissions capability intended to better understand applicants and support informed choices. A measured reduction in attrition has not yet been established."
+      }
+    ],
+    "question": {
+      "es": "¿Qué información necesitan ambas partes para tomar mejores decisiones?",
+      "en": "What information do both sides need to make better decisions?"
+    }
+  },
+  {
+    "id": "quilmes",
+    "number": "03",
     "organization": "QUILMES EMPLEA · MUNICIPALIDAD DE QUILMES",
     "year": "",
     "image": "",
@@ -123,8 +172,106 @@ const cases = [
     ]
   },
   {
+    "id": "icap",
+    "number": "04",
+    "organization": "ICAP · CÁMARA DE DIPUTADOS",
+    "year": "",
+    "image": "",
+    "imageAlt": {
+      "es": "Coordinación académica de la asignatura Comisiones",
+      "en": "Academic coordination of the Commissions course"
+    },
+    "title": {
+      "es": "Del diseño de una asignatura a la coordinación de un sistema de aprendizaje",
+      "en": "From course design to coordinating a learning system"
+    },
+    "teaser": {
+      "es": "Diseño académico, producción de clases, conformación de un equipo docente y facilitación.",
+      "en": "Academic design, class production, building a teaching team and facilitation."
+    },
+    "context": {
+      "es": "ICAP · Cámara de Diputados. Coordinación de una asignatura en el marco de una diplomatura.",
+      "en": "ICAP · Chamber of Deputies. Coordination of a course within a diploma program."
+    },
+    "challenge": {
+      "es": "Diseñar la asignatura, administrar el presupuesto asignado, definir perfiles y recursos docentes y coordinar su dictado.",
+      "en": "Design the course, manage its allocated budget, define teaching profiles and resources, and coordinate delivery."
+    },
+    "stages": [
+      {
+        "es": "La coordinación requería integrar contenidos, docentes y condiciones para el dictado de clases.",
+        "en": "Coordination required connecting course content, teachers and the conditions for class delivery."
+      },
+      {
+        "es": "Definí la cantidad de docentes, sus funciones y perfiles, revisé currículums y organicé la producción académica.",
+        "en": "I defined teaching staff requirements, roles and profiles, reviewed CVs and organized academic production."
+      },
+      {
+        "es": "Conformé el equipo docente, administré el presupuesto asignado y los pagos a docentes, coordiné el dictado y también impartí clases.",
+        "en": "I assembled the teaching team, managed the allocated budget and teacher payments, coordinated delivery and also taught classes."
+      },
+      {
+        "es": "Una experiencia que integró coordinación académica, comunicación, producción de contenidos y facilitación.",
+        "en": "An experience integrating academic coordination, communication, content production and facilitation."
+      }
+    ],
+    "question": {
+      "es": "¿Cómo diseñar las condiciones para que el conocimiento se convierta en aprendizaje?",
+      "en": "How can we design the conditions for knowledge to become learning?"
+    }
+  },
+  {
+    "id": "participation",
+    "number": "05",
+    "organization": "PARTICIPACIÓN CIUDADANA · MUNICIPALIDAD DE QUILMES",
+    "year": "",
+    "image": "",
+    "imageAlt": {
+      "es": "Esquema de formulación de proyectos",
+      "en": "Project formulation diagram"
+    },
+    "title": {
+      "es": "De una idea ciudadana a un proyecto estructurado",
+      "en": "From a citizen's idea to a structured project"
+    },
+    "teaser": {
+      "es": "Aplicación de herramientas universitarias de diseño y formulación de proyectos al Presupuesto Participativo.",
+      "en": "Applying university project design and formulation tools to participatory budgeting."
+    },
+    "context": {
+      "es": "En Participación Ciudadana recibía propuestas expresadas en palabras, conceptos o esquemas informales.",
+      "en": "In Citizen Participation, I received proposals expressed as words, concepts or informal sketches."
+    },
+    "challenge": {
+      "es": "Convertir necesidades e ideas ciudadanas en propuestas de intervención estructuradas.",
+      "en": "Translate citizens' needs and ideas into structured intervention proposals."
+    },
+    "stages": [
+      {
+        "es": "Las ideas todavía no estaban formuladas como proyectos.",
+        "en": "Ideas had not yet been formulated as projects."
+      },
+      {
+        "es": "Interpreté las propuestas y las necesidades expresadas por los participantes.",
+        "en": "I interpreted the proposals and the needs expressed by participants."
+      },
+      {
+        "es": "Diseñé y formulé los proyectos aplicando la metodología aprendida en la universidad.",
+        "en": "I designed and formulated the projects using the methodology learned at university."
+      },
+      {
+        "es": "Propuestas estructuradas para su consideración dentro del Presupuesto Participativo. No se dispone aquí de resultados de implementación cuantificados.",
+        "en": "Structured proposals for consideration within participatory budgeting. Quantified implementation outcomes are not available here."
+      }
+    ],
+    "question": {
+      "es": "¿Cómo convertir una necesidad expresada en una alternativa de intervención?",
+      "en": "How can an expressed need become an actionable intervention?"
+    }
+  },
+  {
     "id": "municipal",
-    "number": "03",
+    "number": "06",
     "organization": "GDEQUI · MUNICIPALIDAD DE QUILMES",
     "year": "",
     "image": "",
@@ -137,12 +284,12 @@ const cases = [
       "en": "From paper records to people-centered digital transformation"
     },
     "teaser": {
-      "es": "Digitalizar expedientes no era simplemente reemplazar papel por tecnología: era transformar una forma de trabajar.",
-      "en": "Digitizing administrative records was not simply about replacing paper with technology. It meant transforming a way of working."
+      "es": "Digitalizar expedientes no era simplemente reemplazar papel por tecnología: era transformar una forma de trabajar. Esta experiencia me llevó a formarme como analista funcional.",
+      "en": "Digitizing administrative records was not simply about replacing paper with technology. It meant transforming a way of working. This experience led me to train as a functional analyst."
     },
     "context": {
-      "es": "GDEQui · Transformación digital del sistema de expedientes de la Municipalidad de Quilmes. Reingeniería y relevamiento de más de 700 trámites administrativos.",
-      "en": "GDEQui · Digital transformation of the Municipality of Quilmes administrative records system. Process reengineering and assessment of more than 700 administrative procedures."
+      "es": "En Legal y Técnica integré el equipo que lideró el paso de expedientes en papel a electrónicos en Quilmes. Participé en el relevamiento y la reingeniería de más de 700 trámites administrativos. Era mi primera experiencia dentro de un equipo de Sistemas.",
+      "en": "In Legal and Technical Affairs, I joined the team leading Quilmes' transition from paper to electronic records. I contributed to the assessment and reengineering of more than 700 administrative procedures. It was my first experience within a technology systems team."
     },
     "challenge": {
       "es": "Acompañar la adopción tecnológica, reducir el miedo y la incertidumbre, mejorar el relevamiento y negociar con las áreas cuya participación era decisiva.",
@@ -173,7 +320,7 @@ const cases = [
   },
   {
     "id": "support",
-    "number": "04",
+    "number": "07",
     "organization": "GCBA · TRAMITACIÓN A DISTANCIA (TAD)",
     "year": "",
     "image": "",
@@ -190,12 +337,12 @@ const cases = [
       "en": "Digital transformation requires understanding the system in which each process takes place, not just the process in isolation."
     },
     "context": {
-      "es": "Implementación de trámites electrónicos en el Gobierno de la Ciudad de Buenos Aires, con tres niveles de soporte.",
-      "en": "Implementation of electronic administrative procedures in the Buenos Aires City Government, with three levels of support."
+      "es": "Implementación de trámites electrónicos en el Gobierno de la Ciudad de Buenos Aires, con tres niveles de soporte. Me incorporé como analista funcional a la Subsecretaría de Sistemas y Procesos.",
+      "en": "Implementation of electronic administrative procedures in the Buenos Aires City Government, with three levels of support. I joined the Systems and Processes Undersecretariat as a functional analyst."
     },
     "challenge": {
-      "es": "Contribuir a la digitalización, mejorar la reingeniería end-to-end y evitar la sobrecarga del segundo nivel de soporte.",
-      "en": "Contribute to digitization, improve end-to-end process reengineering and address overload at the second support level."
+      "es": "Contribuir a la digitalización, mejorar la reingeniería end-to-end y evitar la sobrecarga del segundo nivel de soporte. Integrar análisis funcional, testing, soporte y reingeniería; organizar el flujo de trabajo con herramientas ágiles.",
+      "en": "Contribute to digitization, improve end-to-end process reengineering and address overload at the second support level. Integrate functional analysis, testing, support and reengineering; organize workflow using Agile tools."
     },
     "stages": [
       {
@@ -207,8 +354,8 @@ const cases = [
         "en": "I investigated which issues level 1 could not resolve and why. I examined end-to-end dependencies, including people, departments, rules and working conditions beyond the interaction with software."
       },
       {
-        "es": "Contribuí a digitalizar trámites, reorganicé la articulación entre los tres niveles de soporte y diseñé herramientas básicas para mejorar el filtrado y la clasificación de incidencias en la mesa de ayuda.",
-        "en": "I contributed to digitizing procedures, reorganized coordination across the three support levels and designed basic tools to improve issue screening and triage at the help desk."
+        "es": "Contribuí a digitalizar trámites, reorganicé la articulación entre los tres niveles de soporte y diseñé herramientas básicas para mejorar el filtrado y la clasificación de incidencias en la mesa de ayuda. En esta etapa incorporé Kanban para organizar mi trabajo y prácticas de Scrum para la reconfiguración de trámites. Diseñé herramientas propias y facilité nuevos ingresos.",
+        "en": "I contributed to digitizing procedures, reorganized coordination across the three support levels and designed basic tools to improve issue screening and triage at the help desk. During this period I adopted Kanban to organize my work and Scrum practices to redesign procedures. I designed my own tools and facilitated onboarding."
       },
       {
         "es": "Más de 300 trámites electrónicos implementados en la iniciativa y un flujo de soporte diseñado para facilitar la resolución en el nivel correspondiente.",
@@ -221,106 +368,8 @@ const cases = [
     }
   },
   {
-    "id": "utn",
-    "number": "05",
-    "organization": "UTN · ADMISIÓN",
-    "year": "",
-    "image": "",
-    "imageAlt": {
-      "es": "Esquema ilustrativo de admisión",
-      "en": "Illustrative admissions workflow"
-    },
-    "title": {
-      "es": "Diseñar la admisión desde el análisis institucional",
-      "en": "Designing admissions through institutional analysis"
-    },
-    "teaser": {
-      "es": "Comprender el problema de deserción antes de elegir una solución.",
-      "en": "Understand student attrition before choosing a solution."
-    },
-    "context": {
-      "es": "Institución universitaria con una problemática de deserción estudiantil y sin un área de admisión estructurada.",
-      "en": "A university facing student attrition without a structured admissions unit."
-    },
-    "challenge": {
-      "es": "Comprender por qué las personas no continuaban sus estudios y diseñar una admisión que facilitara decisiones informadas.",
-      "en": "Understand why students did not continue their studies and design admissions that supported informed decisions."
-    },
-    "stages": [
-      {
-        "es": "La deserción no respondía solamente a factores económicos. En la inscripción faltaba información sobre el perfil, la decisión y el compromiso de cada aspirante; los aspirantes tampoco conocían suficientemente la carrera y las materias.",
-        "en": "Attrition was not solely related to financial factors. At enrollment, information about applicants' profiles, commitment and decisions was limited; applicants also lacked sufficient information about the program and subjects."
-      },
-      {
-        "es": "Realizamos un análisis de deserción e institucional y organizacional, utilizando herramientas de la carrera como el árbol de problemas para explorar causas y alternativas.",
-        "en": "We conducted attrition and institutional analysis, using academic tools such as a problem tree to explore causes and alternative solutions."
-      },
-      {
-        "es": "Creé un área de admisión y diseñé herramientas para conocer mejor el perfil de los aspirantes y mejorar la comunicación de información sobre la carrera y sus materias.",
-        "en": "I created an admissions unit and designed tools to better understand applicants' profiles and improve communication about the program and its subjects."
-      },
-      {
-        "es": "Una nueva capacidad institucional de admisión orientada a conocer mejor a los aspirantes y facilitar una elección informada. No se dispone aún de una medición de reducción de deserción.",
-        "en": "A new institutional admissions capability intended to better understand applicants and support informed choices. A measured reduction in attrition has not yet been established."
-      }
-    ],
-    "question": {
-      "es": "¿Qué información necesitan ambas partes para tomar mejores decisiones?",
-      "en": "What information do both sides need to make better decisions?"
-    }
-  },
-  {
-    "id": "icap",
-    "number": "06",
-    "organization": "ICAP · CÁMARA DE DIPUTADOS",
-    "year": "",
-    "image": "",
-    "imageAlt": {
-      "es": "Coordinación académica de la asignatura Comisiones",
-      "en": "Academic coordination of the Commissions course"
-    },
-    "title": {
-      "es": "Del diseño de una asignatura a la coordinación de un sistema de aprendizaje",
-      "en": "From course design to coordinating a learning system"
-    },
-    "teaser": {
-      "es": "Diseño académico, producción de clases, conformación de un equipo docente y facilitación.",
-      "en": "Academic design, class production, building a teaching team and facilitation."
-    },
-    "context": {
-      "es": "Instituto de Capacitación Parlamentaria (ICAP) de la Cámara de Diputados. Coordinación de la asignatura Comisiones.",
-      "en": "Parliamentary Training Institute (ICAP) of the Chamber of Deputies. Coordination of the Commissions course."
-    },
-    "challenge": {
-      "es": "Articular el diseño de la asignatura, el equipo docente y la producción del dictado de clases.",
-      "en": "Connect course design, the teaching team and the delivery of classes."
-    },
-    "stages": [
-      {
-        "es": "La coordinación requería integrar contenidos, docentes y condiciones para el dictado de clases.",
-        "en": "Coordination required connecting course content, teachers and the conditions for class delivery."
-      },
-      {
-        "es": "Organicé el diseño de la asignatura y la producción académica, articulando los conocimientos y capacidades del equipo.",
-        "en": "I organized course design and academic production, bringing together the team's expertise and capabilities."
-      },
-      {
-        "es": "Conformé el equipo docente, coordiné el dictado y también impartí clases.",
-        "en": "I assembled the teaching team, coordinated course delivery and also taught classes."
-      },
-      {
-        "es": "Una experiencia que integró coordinación académica, comunicación, producción de contenidos y facilitación.",
-        "en": "An experience integrating academic coordination, communication, content production and facilitation."
-      }
-    ],
-    "question": {
-      "es": "¿Cómo diseñar las condiciones para que el conocimiento se convierta en aprendizaje?",
-      "en": "How can we design the conditions for knowledge to become learning?"
-    }
-  },
-  {
     "id": "people",
-    "number": "07",
+    "number": "08",
     "organization": "ARBUSTA",
     "year": "2018–2019",
     "image": "/portal-experiencias-anonimo-v16.png",
@@ -329,37 +378,37 @@ const cases = [
       "en": "Reference digital experience for capability building"
     },
     "title": {
-      "es": "Diseñar sistemas de trabajo que también sean sistemas de aprendizaje",
-      "en": "Building work systems that also function as learning systems"
+      "es": "Recuperar el delivery transformando el sistema que lo produce",
+      "en": "Recovering delivery by transforming the system behind it"
     },
     "teaser": {
-      "es": "No solo enseñé a los equipos a ejecutar mejor su tarea. Les enseñé a comprender qué lugar ocupaba su trabajo dentro del sistema completo.",
-      "en": "I didn't just teach teams to perform their tasks better. I helped them understand how their work fit into the bigger picture."
+      "es": "Los proyectos estaban en riesgo. El objetivo no era optimizar una tarea aislada, sino mejorar el sistema de delivery para clientes y equipos.",
+      "en": "Projects were at risk. The goal was not to optimize an isolated task, but to improve the delivery system for clients and teams."
     },
     "context": {
       "es": "Unidad multicliente de más de 30 profesionales, 7 células y más de 10 cuentas, incluyendo Disney y Aerolíneas Argentinas.",
       "en": "A multi-client unit of 30+ professionals, 7 teams and 10+ accounts, including Disney and Aerolíneas Argentinas."
     },
     "challenge": {
-      "es": "Construir un sistema de testing que no existía como tal, facilitar e implementar metodologías ágiles y desarrollar liderazgo y autonomía en las células.",
-      "en": "Build a testing system that did not yet exist as such, facilitate and implement Agile practices, and develop leadership and autonomy within the teams."
+      "es": "Recuperar cuentas en riesgo, construir un sistema de testing e introducir prácticas ágiles que la unidad no utilizaba al momento de mi ingreso.",
+      "en": "Recover at-risk accounts, build a testing system and introduce Agile practices that the unit was not using when I joined."
     },
     "stages": [
       {
-        "es": "Los testers sabían testear, pero carecían de un sistema de trabajo estructurado y de una comprensión integral del ciclo de desarrollo de software. Los criterios de revisión variaban por cliente y las decisiones se concentraban en pocas personas.",
-        "en": "Testers knew how to test, but lacked a structured work system and an end-to-end understanding of the software development lifecycle. Review criteria varied by client, and decisions were concentrated among a few people."
+        "es": "Proyectos estratégicos en estado crítico y contratos en riesgo. Los testers sabían testear, pero carecían de un sistema de trabajo estructurado y de una comprensión integral del ciclo de desarrollo de software. Los criterios de revisión variaban por cliente y las decisiones se concentraban en pocas personas.",
+        "en": "Strategic projects in critical condition and contracts at risk. Testers knew how to test, but lacked a structured work system and an end-to-end understanding of the software development lifecycle. Review criteria varied by client, and decisions were concentrated among a few people."
       },
       {
-        "es": "Observé dónde se concentraban las decisiones, qué impedía la autonomía y cómo se realizaba el testing en cada cuenta. No era lo mismo testear para Disney que para Aerolíneas Argentinas: cada flujo requería sus propios criterios y el equipo necesitaba entender su función dentro del SDLC.",
-        "en": "I observed where decisions were concentrated, what limited autonomy and how testing was performed for each account. Testing for Disney was not the same as testing for Aerolíneas Argentinas: each workflow required its own criteria, and teams needed to understand their role within the SDLC."
+        "es": "Observé dónde se concentraban las decisiones, qué impedía la autonomía y cómo se realizaba el testing en cada cuenta. No era lo mismo testear para Disney que para Aerolíneas Argentinas: cada flujo requería sus propios criterios y el equipo necesitaba entender su función dentro del SDLC. Consideré tanto a quienes recibían el servicio como a quienes lo producían: sus condiciones de trabajo, conocimientos y dependencias.",
+        "en": "I observed where decisions were concentrated, what limited autonomy and how testing was performed for each account. Testing for Disney was not the same as testing for Aerolíneas Argentinas: each workflow required its own criteria, and teams needed to understand their role within the SDLC. I considered both those receiving the service and those producing it: their working conditions, knowledge and dependencies."
       },
       {
-        "es": "Construí el sistema de testing en Excel con checklists por paso y microcapacitaciones contextualizadas por proyecto. Facilité e implementé prácticas ágiles, enseñé el ciclo completo de desarrollo mediante la práctica, mejoré los reportes para clientes, reorganicé la gobernanza y acompañé a referentes técnicos en su desarrollo como líderes. Fue también una etapa temprana de aplicación de mi enfoque MPA.",
-        "en": "I built the testing system in Excel, with step-by-step checklists and project-specific microlearning. I facilitated and implemented Agile practices, taught the full development lifecycle through practical work, improved client reporting, reorganized governance and supported technical specialists in developing as leaders. It was also an early stage in applying my MPA approach."
+        "es": "Construí el sistema de testing en Excel con checklists por paso y microcapacitaciones contextualizadas por proyecto. Facilité e implementé prácticas ágiles, enseñé el ciclo completo de desarrollo mediante la práctica, mejoré los reportes para clientes, reorganicé la gobernanza y acompañé a referentes técnicos en su desarrollo como líderes. Fue también una etapa temprana de aplicación de mi enfoque MPA. Trasladé prácticas ágiles de GCBA y facilité su adopción en una unidad de aproximadamente 30 personas, especialmente en sus líderes.",
+        "en": "I built the testing system in Excel, with step-by-step checklists and project-specific microlearning. I facilitated and implemented Agile practices, taught the full development lifecycle through practical work, improved client reporting, reorganized governance and supported technical specialists in developing as leaders. It was also an early stage in applying my MPA approach. I transferred Agile practices from GCBA and facilitated adoption across a unit of approximately 30 people, particularly its leaders."
       },
       {
-        "es": "Dos cuentas estratégicas recuperadas y cinco líderes desarrollados desde roles técnicos. Un sistema de testing que incorporó aprendizaje al trabajo cotidiano, adaptó criterios por proyecto y desarrolló capacidad de criterio en los equipos.",
-        "en": "Two strategic accounts recovered and five leaders developed from technical roles. A testing system that embedded learning into daily work, adapted criteria to each project and developed teams' capacity to exercise judgment."
+        "es": "Dos cuentas estratégicas recuperadas y desarrollo de líderes desde roles técnicos. Un sistema de testing que incorporó aprendizaje al trabajo cotidiano, adaptó criterios por proyecto y desarrolló capacidad de criterio en los equipos.",
+        "en": "Two strategic accounts recovered and leaders developed from technical roles. A testing system that embedded learning into daily work, adapted criteria to each project and developed teams' capacity to exercise judgment."
       }
     ],
     "question": {
@@ -369,7 +418,7 @@ const cases = [
   },
   {
     "id": "delivery",
-    "number": "08",
+    "number": "09",
     "organization": "GRUPO OMINT",
     "year": "2019–2026",
     "image": "/dashboard-transformacion-v16.png",
@@ -418,7 +467,7 @@ const cases = [
   },
   {
     "id": "change",
-    "number": "09",
+    "number": "10",
     "organization": "GRUPO OMINT · DYNAMICS 365",
     "year": "2019–2026",
     "image": "/proceso-operativo-v16.png",
@@ -467,7 +516,7 @@ const cases = [
   },
   {
     "id": "architecture",
-    "number": "10",
+    "number": "11",
     "organization": "MPA FLOW · THE KNOWING AGENCY",
     "year": "2026",
     "image": "/system-atlas-v16.png",
@@ -585,7 +634,7 @@ export default function PortfolioPage(){
   const chooseCase=(index:number)=>{setActiveCase(index);setActiveStage(0)};
   return <main className="portfolio-page">
       <nav className="portfolio-nav"><a href="/">← {lang==="es"?"Rocío Dopazo · Inicio":"Rocío Dopazo · Home"}</a><div><a href="/capacitacion">{lang==="es"?"Capacitación":"Training"}</a><a href="/comunicacion">{lang==="es"?"Estrategia y comunicación":"Strategy & communication"}</a><a href="/cv">CV</a><a href="https://mpaflow.com/" target="_blank" rel="noreferrer">MPA Flow ↗</a><button type="button" onClick={toggleLanguage}>{lang==="es"?"EN":"ES"}</button></div></nav>
-    <header className="portfolio-intro"><div className="portfolio-intro-copy"><p className="section-kicker">{lang==="es"?"Portfolio · Sistemas en acción":"Portfolio · Systems in action"}</p><h1>{lang==="es"?<>Construyo sistemas. <em>No dependencias.</em></>:<>I build systems. <em>Not dependencies.</em></>}</h1><p>{lang==="es"?"Me apasiona mejorar la forma en que funcionan las organizaciones. Integro personas, comunicación, procesos y tecnología para diseñar configuraciones que respondan a desafíos reales.":"I love improving the way organizations work. I integrate people, communication, processes and technology to design configurations that address real challenges."}</p></div><a href="#origin" className="portfolio-scroll">{lang==="es"?"Descubrir mi historia":"Discover my story"} <span>↓</span></a></header>
+    <header className="portfolio-intro"><div className="portfolio-intro-copy"><p className="section-kicker">{lang==="es"?"Systems & Change Architect · Portfolio":"Systems & Change Architect · Portfolio"}</p><h1>{lang==="es"?<>Construyo sistemas. <em>No dependencias.</em></>:<>I build systems. <em>Not dependencies.</em></>}</h1><p>{lang==="es"?"Diseño y transformo sistemas organizacionales integrando estrategia, procesos, personas y tecnología para resolver problemas complejos y desarrollar capacidades sostenibles.":"I design and transform organizational systems, integrating strategy, processes, people and technology to solve complex problems and build sustainable capabilities."}</p></div><a href="#origin" className="portfolio-scroll">{lang==="es"?"Descubrir mi historia":"Discover my story"} <span>↓</span></a></header>
     <section id="origin" className="portfolio-explorer" style={{scrollMarginTop:88}}>
       <div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"00 · El caso de los cien números":"00 · The story of a hundred tickets"}</p><h2>{lang==="es"?"Del caos y el gasto innecesario a un sistema funcional, eficiente y reutilizable.":"From chaos and unnecessary spending to a functional, efficient and reusable system."}</h2><p>{lang==="es"?"Cómo reconfiguré los recursos existentes para mejorar la atención al público, antes de comenzar mi formación universitaria.":"How I reconfigured existing resources to improve public service, before I began university."}</p></div>
       <div className="portfolio-case-story" style={{marginBottom:24}}><div className="portfolio-case-main"><div className="portfolio-case-context"><span>QUILMES · BUENOS AIRES · ARGENTINA</span><h3>{lang==="es"?"El lugar donde empezó esta historia":"Where this story began"}</h3><p>{lang==="es"?"Trabajaba en Informes de Licencias de Conducir. Antes de iniciar la universidad, ya me preguntaba cómo mejorar la forma en que funcionaba el servicio. En este edificio surgieron dos intervenciones: el sistema de turnos y el seguimiento de licencias retenidas.":"I worked at the driving licence information desk. Before university, I was already asking how the service could work better. Two interventions emerged here: the queue system and the follow-up of retained licences."}</p></div><figure className="portfolio-case-visual"><img width={1662} height={928} src="/portfolio-licencias-quilmes.webp" alt={lang==="es"?"Fachada del edificio de Licencias de Conducir de Quilmes":"Facade of the Quilmes driving licence office"} loading="eager" style={{width:"100%",height:"auto",aspectRatio:"1662 / 928",minHeight:0,objectFit:"contain"}} onError={(e)=>{if(!e.currentTarget.dataset.fallback){e.currentTarget.dataset.fallback="true";e.currentTarget.src="https://www.elclubdelmanejo.com.ar/wp-content/uploads/2018/09/Sin-t%C3%ADtulo-1-copia-1-770x430.jpg"}else{e.currentTarget.style.display="none"}}}/><figcaption>{lang==="es"?"Referencia visual del lugar (no registra la intervención). Fuente original: ":"Location reference (not a record of the intervention). Original source: "}<a href="https://www.elclubdelmanejo.com.ar/noticias/como-tramitar-la-licencia-para-conducir-en-quilmes/" target="_blank" rel="noreferrer">El Club del Manejo ↗</a></figcaption></figure></div></div><div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context" aria-live="polite"><span>0{originStep+1} / 0{origin.length}</span><h3>{say(origin[originStep].title,lang)}</h3><p>{say(origin[originStep].body,lang)}</p></div>
@@ -594,19 +643,20 @@ export default function PortfolioPage(){
       <div className="portfolio-case-tabs" role="group" aria-label={lang==="es"?"Etapas de la historia":"Story stages"}>{origin.map((step,i)=><button key={i} type="button" className={originStep===i?"active":""} aria-pressed={originStep===i} onClick={()=>setOriginStep(i)}><span>0{i+1}</span><strong>{say(step.title,lang)}</strong></button>)}</div>
       <div className="portfolio-case-next"><p>{lang==="es"?"Mi criterio permaneció: analizar el problema, reconocer los recursos y diseñar una nueva configuración. El sistema es el resultado de ese trabajo.":"My approach remained consistent: analyze the problem, recognize available resources and design a new configuration. The system is the result of that work."}</p><a href="#cases" onClick={()=>chooseCase(0)}>{lang==="es"?"Otra historia en el mismo lugar: licencias retenidas":"Another story in the same place: retained licences"} ↓</a></div></div>
     </section>
-    <section id="cases" className="portfolio-explorer" style={{scrollMarginTop:88}}><div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"01 · Explorar decisiones":"01 · Explore decisions"}</p><h2>{lang==="es"?"Elegí un sistema. Seguí el cambio.":"Choose a system. Follow the change."}</h2><p>{lang==="es"?"Diferentes desafíos. Un mismo criterio. Abrí cada caso para descubrir cómo se produjo la transformación.":"Different challenges. One consistent approach. Open each case to discover how the transformation took shape."}</p></div>
-      <div style={{display:"grid",gap:24,marginBottom:24}}>{[{es:"01 · Primeras intervenciones",en:"01 · Early interventions",ids:["licences"]},{es:"02 · Diseño institucional y servicios",en:"02 · Institutional design and services",ids:["quilmes","municipal","support","utn","icap"]},{es:"03 · Delivery, tecnología y evolución",en:"03 · Delivery, technology and evolution",ids:["people","delivery","change","architecture"]}].map(group=><section key={group.en} aria-label={say(group,lang)}><p className="section-kicker" style={{margin:"0 0 12px"}}>{say(group,lang)}</p><div style={{display:"grid",gap:10}}>{cases.map((current,index)=>{if(!group.ids.includes(current.id))return null;const expanded=activeCase===index;return <article key={current.id} style={{border:expanded?"1px solid #d060d9":"1px solid rgba(196,90,211,.27)",borderRadius:22,background:expanded?"linear-gradient(140deg,rgba(89,27,111,.9),rgba(36,12,50,.88))":"rgba(35,11,47,.56)",boxShadow:expanded?"0 0 28px rgba(149,58,166,.25)":"none",transition:"background .2s,border-color .2s,box-shadow .2s"}}><h3 style={{margin:0}}><button id={"case-heading-"+current.id} type="button" aria-expanded={expanded} aria-controls={"case-panel-"+current.id} onClick={()=>{if(expanded){setActiveCase(-1);return}chooseCase(index);requestAnimationFrame(()=>document.getElementById("case-heading-"+current.id)?.scrollIntoView({block:"nearest",behavior:"instant"}))}} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:18,width:"100%",border:0,borderRadius:20,padding:"18px 22px",textAlign:"left",color:"#f0def0",background:"transparent",cursor:"pointer",scrollMarginTop:90,font:"inherit"}}><span style={{display:"grid",gap:7,minWidth:0}}><span style={{fontSize:".68rem",letterSpacing:".1em",color:"#cba873",lineHeight:1.4}}>{current.number} · {current.organization}{current.year?" · "+current.year:""}</span><strong style={{fontSize:"clamp(1.16rem,2vw,1.55rem)",fontWeight:600,lineHeight:1.25}}>{say(current.title,lang)}</strong></span><span aria-hidden="true" style={{display:"grid",placeItems:"center",border:"1px solid rgba(208,96,217,.5)",borderRadius:"50%",width:32,height:32,flexShrink:0,color:expanded?"#f0def0":"#cba873",fontSize:18}}>{expanded?"−":"+"}</span></button></h3><div id={"case-panel-"+current.id} aria-labelledby={"case-heading-"+current.id} role="region" hidden={!expanded}>{expanded&&(<div className="portfolio-case-story" style={{margin:0,border:0,borderRadius:"0 0 20px 20px",boxShadow:"none"}}>
+    <section id="formation" className="portfolio-explorer" style={{scrollMarginTop:88}}><div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"01 · Formación y criterio":"01 · Education and judgment"}</p><h2>{lang==="es"?"Los problemas son transversales. Las disciplinas suelen ser verticales.":"Problems cross boundaries. Disciplines tend to be vertical."}</h2><p>{lang==="es"?"Mi trayectoria es una respuesta a esa tensión. Mientras estudiaba e investigaba, aplicaba lo aprendido en organizaciones públicas de alta complejidad institucional: presupuestos restringidos, múltiples actores, estructuras de poder y responsabilidad por los resultados. La tecnología siempre fue un medio para construir sistemas; GDEQui fue el punto de inflexión hacia mi especialización informática.":"My career is a response to that tension. While studying and researching, I applied what I learned in institutionally complex public organizations: constrained budgets, multiple stakeholders, power structures and accountability for results. Technology was always a means to build systems; GDEQui was the turning point toward my specialization in software systems."}</p></div><div className="portfolio-case-story"><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:18}}>{[{v:"8,75",es:"Promedio académico",en:"Academic average"},{v:"6",es:"Años de investigación aplicada",en:"Years of applied research"},{v:"UNQ",es:"Lic. en Humanidades y Ciencias Sociales",en:"Degree in Humanities and Social Sciences"},{v:"IT",es:"Formación en análisis funcional",en:"Functional analysis training"}].map(m=><div key={m.v} style={{padding:18,border:"1px solid rgba(201,163,110,.32)",borderRadius:15}}><strong style={{display:"block",color:"#cba873",fontSize:"2rem"}}>{lang==="en"&&m.v==="8,75"?"8.75":m.v}</strong><span>{say(m,lang)}</span></div>)}</div><details style={{marginTop:24,borderTop:"1px solid rgba(201,163,110,.3)",paddingTop:20}}><summary style={{cursor:"pointer",color:"#e7d9e8",fontSize:"1.25rem"}}>{lang==="es"?"Explorar mi formación y herramientas":"Explore my education and tools"}</summary><p>{lang==="es"?"Licenciatura en Humanidades y Ciencias Sociales (UNQ). Investigación aplicada en Economía y Administración, con becas y subsidios. Beca para cursar la maestría en Gobierno Local (no finalizada). Formación en innovación y cursos de simplificación y estandarización de trámites, Agile, programación y Python. Formación completada en análisis funcional; profundización en testing.":"Degree in Humanities and Social Sciences (UNQ). Applied research in Economics and Administration, supported by scholarships and grants. Scholarship for master's studies in Local Government (not completed). Innovation studies and courses in administrative simplification and standardization, Agile, programming and Python. Completed functional analysis training; further training in testing."}</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12}}>{[{es:"Planeamiento estratégico · análisis institucional y socioorganizacional",en:"Strategic planning · institutional and organizational analysis"},{es:"Diseño, formulación, monitoreo y evaluación de proyectos",en:"Project design, formulation, monitoring and evaluation"},{es:"Comunicación estratégica · negociación · conflicto · cambio organizacional",en:"Strategic communication · negotiation · conflict · organizational change"},{es:"Reingeniería · análisis funcional · testing · soporte · Agile",en:"Reengineering · functional analysis · testing · support · Agile"}].map(t=><div key={t.en} style={{padding:12,border:"1px solid rgba(196,90,211,.25)",borderRadius:10}}>{say(t,lang)}</div>)}</div><p>{lang==="es"?"Elegí mi formación estratégicamente: buscaba herramientas para ampliar el campo de soluciones y evaluar su viabilidad.":"I chose my education strategically, seeking tools to expand the range of possible solutions and assess their viability."}</p><a href="/cv" style={{color:"#cba873"}}>{lang==="es"?"Ver CV":"View CV"} ↗</a></details></div></section>
+    <section id="cases" className="portfolio-explorer" style={{scrollMarginTop:88}}><div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"02 · Hitos y decisiones":"02 · Milestones and decisions"}</p><h2>{lang==="es"?"Seis hitos. Una capacidad en evolución.":"Six milestones. One evolving capability."}</h2><p>{lang==="es"?"Diferentes desafíos. Un mismo criterio. Abrí cada caso para descubrir cómo se produjo la transformación.":"Different challenges. One consistent approach. Open each case to discover how the transformation took shape."}</p></div>
+      <div style={{display:"grid",gap:24,marginBottom:24}}>{[{"es":"01 · Descubrir mi capacidad de transformar sistemas","en":"01 · Discovering my ability to transform systems","desc":{"es":"El origen: intervenir antes de contar con un cargo formal o una formación especializada.","en":"The origin: intervening before holding a formal role or specialized qualifications."},"ids":["licences"]},{"es":"02 · Convertir la intuición en conocimiento aplicado","en":"02 · Turning intuition into applied knowledge","desc":{"es":"Investigación, formación y ejercicio profesional en paralelo. Planeamiento estratégico, diseño de proyectos y cambio institucional.","en":"Research, education and professional practice in parallel. Strategic planning, project design and institutional change."},"ids":["utn","quilmes","icap","participation"]},{"es":"03 · Integrar sistemas organizacionales y tecnológicos","en":"03 · Integrating organizational and technology systems","desc":{"es":"De la transformación digital a la especialización funcional y la primera aplicación de Agile.","en":"From digital transformation to functional analysis and first applying Agile."},"ids":["municipal","support"]},{"es":"04 · Transformar sistemas de delivery","en":"04 · Transforming delivery systems","desc":{"es":"Transferir conocimientos entre sectores, recuperar cuentas y desarrollar capacidades en equipos de software.","en":"Transferring knowledge across sectors, recovering accounts and building software team capabilities."},"ids":["people"]},{"es":"05 · Gestionar ecosistemas tecnológicos complejos","en":"05 · Managing complex technology ecosystems","desc":{"es":"Gobernanza, integración, coordinación de equipos y proveedores, escalabilidad en salud.","en":"Governance, integration, team and vendor coordination, and scaling in healthcare."},"ids":["delivery","change"]},{"es":"06 · Ampliar mi capacidad de materialización","en":"06 · Expanding my ability to build","desc":{"es":"Arquitectura de sistemas, consultoría internacional e inteligencia artificial aplicada.","en":"Systems architecture, international consulting and applied artificial intelligence."},"ids":["architecture"]}].map(group=><section key={group.en} aria-label={say(group,lang)}><h3 style={{fontSize:"clamp(1.6rem,3vw,2.35rem)",color:"#e7d9e8",margin:"0 0 8px"}}>{say(group,lang)}</h3><p style={{margin:"0 0 16px",maxWidth:780,lineHeight:1.5}}>{say(group.desc,lang)}</p><div style={{display:"grid",gap:10}}>{cases.map((current,index)=>{if(!group.ids.includes(current.id))return null;const expanded=activeCase===index;return <article key={current.id} style={{border:expanded?"1px solid #d060d9":"1px solid rgba(196,90,211,.27)",borderRadius:22,background:expanded?"linear-gradient(140deg,rgba(89,27,111,.9),rgba(36,12,50,.88))":"rgba(35,11,47,.56)",boxShadow:expanded?"0 0 28px rgba(149,58,166,.25)":"none",transition:"background .2s,border-color .2s,box-shadow .2s"}}><h3 style={{margin:0}}><button id={"case-heading-"+current.id} type="button" aria-expanded={expanded} aria-controls={"case-panel-"+current.id} onClick={()=>{if(expanded){setActiveCase(-1);return}chooseCase(index);requestAnimationFrame(()=>document.getElementById("case-heading-"+current.id)?.scrollIntoView({block:"nearest",behavior:"instant"}))}} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:18,width:"100%",border:0,borderRadius:20,padding:"18px 22px",textAlign:"left",color:"#f0def0",background:"transparent",cursor:"pointer",scrollMarginTop:90,font:"inherit"}}><span style={{display:"grid",gap:7,minWidth:0}}><span style={{fontSize:".68rem",letterSpacing:".1em",color:"#cba873",lineHeight:1.4}}>{current.number} · {current.organization}{current.year?" · "+current.year:""}</span><strong style={{fontSize:"clamp(1.16rem,2vw,1.55rem)",fontWeight:600,lineHeight:1.25}}>{say(current.title,lang)}</strong></span><span aria-hidden="true" style={{display:"grid",placeItems:"center",border:"1px solid rgba(208,96,217,.5)",borderRadius:"50%",width:32,height:32,flexShrink:0,color:expanded?"#f0def0":"#cba873",fontSize:18}}>{expanded?"−":"+"}</span></button></h3><div id={"case-panel-"+current.id} aria-labelledby={"case-heading-"+current.id} role="region" hidden={!expanded}>{expanded&&(<div className="portfolio-case-story" style={{margin:0,border:0,borderRadius:"0 0 20px 20px",boxShadow:"none"}}>
         <div className="portfolio-case-main">
           <div className="portfolio-case-context"><span>{current.organization}{current.year?" · "+current.year:""}</span><h3>{say(current.title,lang)}</h3><p>{say(current.teaser,lang)}</p><div style={{display:"grid",gap:12,marginTop:20}}><div><small style={{display:"block",color:"#c9a36e",letterSpacing:".1em",fontSize:11}}>{lang==="es"?"CONTEXTO":"CONTEXT"}</small><p style={{margin:"4px 0 0"}}>{say(current.context,lang)}</p></div><div><small style={{display:"block",color:"#c9a36e",letterSpacing:".1em",fontSize:11}}>{lang==="es"?"DESAFÍO":"CHALLENGE"}</small><p style={{margin:"4px 0 0"}}>{say(current.challenge,lang)}</p></div></div></div>
-          {["quilmes","municipal","icap"].includes(current.id)&&<div style={{display:"grid",gap:12,alignContent:"start"}}>{(current.id==="quilmes"?[{file:"portfolio-quilmes-centro.webp",es:"Centro Municipal de Formación Técnica",en:"Municipal Technical Training Center"},{file:"portfolio-quilmes-taller.webp",es:"Formación en oficios · taller de mecánica",en:"Vocational training · mechanics workshop"}]:current.id==="municipal"?[{file:"portfolio-gdequi-capacitacion.webp",es:"GDEQui · capacitación y adopción tecnológica",en:"GDEQui · training and technology adoption"}]:[{file:"portfolio-icap-coordinacion.webp",es:"ICAP · coordinación académica",en:"ICAP · academic coordination"},{file:"portfolio-icap-clase.webp",es:"ICAP · dictado de clases",en:"ICAP · classroom session"},{file:"portfolio-icap-equipo.webp",es:"ICAP · equipo docente",en:"ICAP · teaching team"}]).map(photo=><figure key={photo.file} style={{margin:0,borderRadius:16,overflow:"hidden",border:"1px solid rgba(201,163,110,.35)",background:"#100619"}}><img src={"/"+photo.file} loading="lazy" alt={say(photo,lang)} style={{display:"block",width:"100%",maxHeight:460,objectFit:"contain"}}/><figcaption style={{padding:"10px 14px",fontSize:".85rem",color:"#d1c2d1"}}>{say(photo,lang)} · {lang==="es"?"Archivo personal":"Personal archive"}</figcaption></figure>)}</div>}<figure className="portfolio-case-visual">{current.image?<img src={current.image} alt={say(current.imageAlt,lang)} />:<svg viewBox="0 0 400 240" style={{width:"100%",height:"auto",display:"block",background:"#190c25"}} role="img" aria-label={say(current.imageAlt,lang)}><path d="M200 70 V118 M80 118 H320 M80 118 V158 M200 118 V158 M320 118 V158" fill="none" stroke="#c9a36e" strokeWidth="2"/><rect x="125" y="25" width="150" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x="200" y="53" fontSize="14" textAnchor="middle" fill="#f0dfed">{current.id==="icap"?(lang==="es"?"Comisiones · ICAP":"Commissions · ICAP"):current.id==="licences"?"Microsoft Access":current.id==="utn"?(lang==="es"?"Admisión":"Admissions"):current.id==="support"?"TAD · Support":current.id==="municipal"?(lang==="es"?"Reingeniería":"Reengineering"):"Quilmes Emplea"}</text>{(current.id==="icap"?(lang==="es"?["Diseño","Docentes","Clases"]:["Design","Teachers","Classes"]):current.id==="licences"?(lang==="es"?["Expedientes","Fallos","Ciudadanos"]:["Case files","Rulings","Citizens"]):current.id==="utn"?(lang==="es"?["Perfil","Información","Admisión"]:["Profile","Information","Admissions"]):current.id==="support"?["Level 1","Level 2","Level 3"]:current.id==="municipal"?(lang==="es"?["Relevar","Diseñar","Capacitar"]:["Discover","Design","Train"]):(lang==="es"?["Oficina","Programa","Flujos"]:["Office","Program","Workflows"])).map((label,i)=><g key={label}><rect x={27+i*120} y="158" width="106" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x={80+i*120} y="185" fontSize="13" fill="#f0dfed" textAnchor="middle">{label}</text></g>)}</svg>}<figcaption>{lang==="es"?"Visual de referencia · no documentación original del caso":"Reference visual · not original case documentation"}</figcaption></figure>
+          {["quilmes","municipal","icap"].includes(current.id)&&<div style={{display:"grid",gap:12,alignContent:"start"}}>{(current.id==="quilmes"?[{file:"portfolio-quilmes-centro.webp",es:"Centro Municipal de Formación Técnica",en:"Municipal Technical Training Center"},{file:"portfolio-quilmes-taller.webp",es:"Formación en oficios · taller de mecánica",en:"Vocational training · mechanics workshop"}]:current.id==="municipal"?[{file:"portfolio-gdequi-capacitacion.webp",es:"GDEQui · capacitación y adopción tecnológica",en:"GDEQui · training and technology adoption"}]:[{file:"portfolio-icap-coordinacion.webp",es:"ICAP · coordinación académica",en:"ICAP · academic coordination"},{file:"portfolio-icap-clase.webp",es:"ICAP · dictado de clases",en:"ICAP · classroom session"},{file:"portfolio-icap-equipo.webp",es:"ICAP · equipo docente",en:"ICAP · teaching team"}]).map(photo=><figure key={photo.file} style={{margin:0,borderRadius:16,overflow:"hidden",border:"1px solid rgba(201,163,110,.35)",background:"#100619"}}><img src={"/"+photo.file} loading="lazy" alt={say(photo,lang)} style={{display:"block",width:"100%",maxHeight:460,objectFit:"contain"}}/><figcaption style={{padding:"10px 14px",fontSize:".85rem",color:"#d1c2d1"}}>{say(photo,lang)} · {lang==="es"?"Archivo personal":"Personal archive"}</figcaption></figure>)}</div>}<figure className="portfolio-case-visual">{current.image?<img src={current.image} alt={say(current.imageAlt,lang)} />:<svg viewBox="0 0 400 240" style={{width:"100%",height:"auto",display:"block",background:"#190c25"}} role="img" aria-label={say(current.imageAlt,lang)}><path d="M200 70 V118 M80 118 H320 M80 118 V158 M200 118 V158 M320 118 V158" fill="none" stroke="#c9a36e" strokeWidth="2"/><rect x="125" y="25" width="150" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x="200" y="53" fontSize="14" textAnchor="middle" fill="#f0dfed">{current.id==="participation"?(lang==="es"?"Presupuesto participativo":"Participatory budgeting"):current.id==="icap"?"ICAP":current.id==="licences"?"Microsoft Access":current.id==="utn"?(lang==="es"?"Admisión":"Admissions"):current.id==="support"?"TAD · Support":current.id==="municipal"?(lang==="es"?"Reingeniería":"Reengineering"):"Quilmes Emplea"}</text>{(current.id==="participation"?(lang==="es"?["Necesidad","Diseño","Proyecto"]:["Need","Design","Project"]):current.id==="icap"?(lang==="es"?["Diseño","Docentes","Clases"]:["Design","Teachers","Classes"]):current.id==="licences"?(lang==="es"?["Expedientes","Fallos","Ciudadanos"]:["Case files","Rulings","Citizens"]):current.id==="utn"?(lang==="es"?["Perfil","Información","Admisión"]:["Profile","Information","Admissions"]):current.id==="support"?["Level 1","Level 2","Level 3"]:current.id==="municipal"?(lang==="es"?["Relevar","Diseñar","Capacitar"]:["Discover","Design","Train"]):(lang==="es"?["Oficina","Programa","Flujos"]:["Office","Program","Workflows"])).map((label,i)=><g key={label}><rect x={27+i*120} y="158" width="106" height="45" rx="8" fill="#412653" stroke="#c9a36e"/><text x={80+i*120} y="185" fontSize="13" fill="#f0dfed" textAnchor="middle">{label}</text></g>)}</svg>}<figcaption>{lang==="es"?"Visual de referencia · no documentación original del caso":"Reference visual · not original case documentation"}</figcaption></figure>
         </div>
         <div className="portfolio-system" aria-label={lang==="es"?"Mapa interactivo de la transformación":"Interactive transformation map"}><div className="portfolio-system-axis" aria-hidden="true"/><div className="portfolio-system-nodes">{stages.map((stage,index)=><button key={stage.en} type="button" aria-pressed={activeStage===index} className={activeStage===index?"active":""} onClick={()=>setActiveStage(index)}><i>0{index+1}</i><span>{say(stage,lang)}</span></button>)}</div><div className="portfolio-system-detail" aria-live="polite"><span>{say(stages[activeStage],lang)}</span><p>{say(current.stages[activeStage],lang)}</p></div></div>
         {"evidence" in current && current.evidence && <div className="portfolio-system-detail"><span>{lang==="es"?"EVIDENCIA Y DOCUMENTACIÓN":"EVIDENCE & DOCUMENTATION"}</span>{current.evidence.map(item=><p key={item.url}><a href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a></p>)}</div>}<div className="portfolio-case-next"><p>{say(current.question,lang)}</p><a href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Me gustaría contártelo":"I'd like to tell you"} ↗</a></div>
       </div>)}</div></article>})}</div></section>)}</div>
     </section>
     <section className="portfolio-explorer" style={{paddingTop:35,paddingBottom:35}}><div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context"><span>2014 · SAN JUAN</span><h3>{lang==="es"?"Aprender también fuera del trabajo":"Learning beyond the workplace"}</h3><p>{lang==="es"?"Participación en espacios de intercambio y formación profesional. Mi archivo personal conserva también estas experiencias.":"Participation in professional learning and exchange. My personal archive also preserves these experiences."}</p></div><figure style={{margin:0}}><img src="/portfolio-congreso-2014.webp" alt={lang==="es"?"Participación como congresista en San Juan, 2014":"Congress attendee in San Juan, 2014"} loading="lazy" style={{display:"block",width:"100%",maxHeight:420,objectFit:"contain",borderRadius:16}}/><figcaption style={{padding:"10px 0",fontSize:".85rem"}}>{lang==="es"?"Congreso · San Juan, 2014 · archivo personal":"Congress · San Juan, 2014 · personal archive"}</figcaption></figure></div></div></section>
-    <section className="portfolio-explorer"><div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"02 · Mi enfoque":"02 · My approach"}</p><h2>{lang==="es"?"De la experiencia a la arquitectura.":"From experience to architecture."}</h2><p>{lang==="es"?"MPA es el sistema. FLOW es el método: Friction, Leadership, Ownership, Wisdom. La tecnología permite materializarlo. Aprendo lo que necesito para resolver un desafío; diseño soluciones, facilito su adopción y transfiero capacidades para que puedan sostenerse.":"MPA is the system. FLOW is the method: Friction, Leadership, Ownership, Wisdom. Technology helps bring it to life. I learn what I need to address a challenge; I design solutions, facilitate their adoption and transfer the capabilities needed to sustain them."}</p></div><div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context"><span>AI · {lang==="es"?"EL PRESENTE":"THE PRESENT"}</span><h3>{lang==="es"?"La IA no creó mi talento. Amplió mi capacidad de materializarlo.":"AI didn't create my talent. It expanded my ability to build."}</h3><p>{lang==="es"?"Construyo sistemas que permiten a las personas ejercer criterio, sin depender de mi intervención constante.":"I build systems that help people exercise judgment without relying on my constant intervention."}</p></div><figure className="portfolio-case-visual"><img src="/rocio-portrait-final-v7.jpeg" alt="Rocío Dopazo" loading="lazy"/><figcaption>Rocío Dopazo · Systems &amp; Change Architect</figcaption></figure></div></div></section>
-    <section className="portfolio-products"><div className="portfolio-products-head"><p className="section-kicker">{lang==="es"?"03 · Lo que construyo":"03 · What I build"}</p><h2>{lang==="es"?"De la arquitectura a la experiencia.":"From architecture to experience."}</h2><p>{lang==="es"?"Algunas soluciones materializan esa forma de pensar. Son una muestra, no un inventario completo.":"Some solutions make that way of thinking tangible. A selection, not a complete inventory."}</p></div><div className="portfolio-product-grid">{selectedProducts.map(product=><article key={product.name}><img src={product.image} alt={product.name}/><div><h3>{product.name}</h3><p>{say(product.text,lang)}</p></div></article>)}</div><a className="portfolio-more" href="https://mpaflow.com/" target="_blank" rel="noreferrer">{lang==="es"?"Conocer la práctica MPA Flow":"Explore the MPA Flow practice"} ↗</a></section>
-    <section className="portfolio-invitation"><p className="section-kicker">{lang==="es"?"04 · Abrir conversación":"04 · Start a conversation"}</p><h2>{lang==="es"?"Tu sistema también tiene una historia que todavía no se ve completa.":"Your system has a story that is not fully visible yet."}</h2><p>{lang==="es"?"Si algo de estos casos te hizo pensar en un desafío propio, contame qué está pasando. Podemos empezar por una buena pregunta.":"If one of these cases made you think of your own challenge, tell me what's happening. We can start with a good question."}</p><div><a className="button primary" href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Conversemos":"Let's talk"}</a><a className="button secondary" href="/cv">{lang==="es"?"Ver mi trayectoria":"View my career"}</a></div></section>
+    <section className="portfolio-explorer"><div className="portfolio-explorer-head"><p className="section-kicker">{lang==="es"?"03 · Mi enfoque":"03 · My approach"}</p><h2>{lang==="es"?"De la experiencia a la arquitectura.":"From experience to architecture."}</h2><p>{lang==="es"?"MPA es el sistema. FLOW es el método: Friction, Leadership, Ownership, Wisdom. La tecnología permite materializarlo. Aprendo lo que necesito para resolver un desafío; diseño soluciones, facilito su adopción y transfiero capacidades para que puedan sostenerse.":"MPA is the system. FLOW is the method: Friction, Leadership, Ownership, Wisdom. Technology helps bring it to life. I learn what I need to address a challenge; I design solutions, facilitate their adoption and transfer the capabilities needed to sustain them."}</p></div><div className="portfolio-case-story" style={{marginBottom:24}}><p className="section-kicker">MPA FLOW</p><h3 style={{fontSize:"clamp(2rem,4vw,3.5rem)",color:"#e7d9e8",margin:"12px 0"}}>Minimum Viable Architecture.<br/><em style={{color:"#cba873"}}>Maximum Functional Value.</em></h3><p style={{fontSize:"1.15rem",maxWidth:850,lineHeight:1.6}}>{lang==="es"?"No pienso en islas. Pienso en sistemas. Diseño la configuración mínima viable para responder a lo urgente, contemplando las relaciones, los actores y las capacidades que permiten sostener y evolucionar la solución.":"I don't think in silos. I think in systems. I design the minimum viable configuration to address urgent needs, considering the relationships, stakeholders and capabilities that enable a solution to be sustained and evolved."}</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:12,marginTop:24}}>{[{a:"MPA",b:"Minimum Viable Architecture",es:"Diseñar las relaciones y condiciones necesarias.",en:"Design the necessary relationships and conditions."},{a:"MVS",b:"Minimum Viable System",es:"Configurar lo mínimo necesario para operar y aprender.",en:"Configure what is needed to operate and learn."},{a:"MVP",b:"Minimum Viable Product",es:"Materializar y validar una hipótesis de valor, cuando corresponda.",en:"Build and validate a value hypothesis where applicable."}].map(x=><div key={x.a} style={{border:"1px solid rgba(201,163,110,.4)",borderRadius:15,padding:18}}><strong style={{color:"#cba873",fontSize:"1.6rem"}}>{x.a}</strong><p style={{margin:"8px 0",color:"#e7d9e8"}}>{x.b}</p><p style={{margin:0}}>{say(x,lang)}</p></div>)}</div><p style={{marginTop:18}}>{lang==="es"?"La arquitectura y el sistema habilitan el producto y evolucionan con el aprendizaje. MPA conserva su identidad original, Magia para Atrevidos; esta es su lectura profesional en Flow.":"Architecture and the system enable the product and evolve through learning. MPA retains its original identity, Magia para Atrevidos; this is its professional reading within Flow."}</p></div><div className="portfolio-case-story"><div className="portfolio-case-main"><div className="portfolio-case-context"><span>AI · {lang==="es"?"EL PRESENTE":"THE PRESENT"}</span><h3>{lang==="es"?"La IA no creó mi talento. Amplió mi capacidad de materializarlo.":"AI didn't create my talent. It expanded my ability to build."}</h3><p>{lang==="es"?"Construyo sistemas que permiten a las personas ejercer criterio, sin depender de mi intervención constante.":"I build systems that help people exercise judgment without relying on my constant intervention."}</p></div><figure className="portfolio-case-visual"><img src="/rocio-portrait-final-v7.jpeg" alt="Rocío Dopazo" loading="lazy"/><figcaption>Rocío Dopazo · Systems &amp; Change Architect</figcaption></figure></div></div></section>
+    <section className="portfolio-products"><div className="portfolio-products-head"><p className="section-kicker">{lang==="es"?"04 · Lo que construyo":"04 · What I build"}</p><h2>{lang==="es"?"De la arquitectura a la experiencia.":"From architecture to experience."}</h2><p>{lang==="es"?"Algunas soluciones materializan esa forma de pensar. Son una muestra, no un inventario completo.":"Some solutions make that way of thinking tangible. A selection, not a complete inventory."}</p></div><div className="portfolio-product-grid">{selectedProducts.map(product=><article key={product.name}><img src={product.image} alt={product.name}/><div><h3>{product.name}</h3><p>{say(product.text,lang)}</p></div></article>)}</div><a className="portfolio-more" href="https://mpaflow.com/" target="_blank" rel="noreferrer">{lang==="es"?"Conocer la práctica MPA Flow":"Explore the MPA Flow practice"} ↗</a></section>
+    <section className="portfolio-invitation"><p className="section-kicker">{lang==="es"?"05 · Abrir conversación":"05 · Start a conversation"}</p><h2>{lang==="es"?"Tu sistema también tiene una historia que todavía no se ve completa.":"Your system has a story that is not fully visible yet."}</h2><p>{lang==="es"?"Si algo de estos casos te hizo pensar en un desafío propio, contame qué está pasando. Podemos empezar por una buena pregunta.":"If one of these cases made you think of your own challenge, tell me what's happening. We can start with a good question."}</p><div><a className="button primary" href="mailto:rociocelestedopazo@gmail.com?subject=Conversemos%20sobre%20mi%20sistema">{lang==="es"?"Conversemos":"Let's talk"}</a><a className="button secondary" href="/cv">{lang==="es"?"Ver mi trayectoria":"View my career"}</a></div></section>
   </main>;
 }
