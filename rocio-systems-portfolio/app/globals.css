@@ -494,3 +494,11 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 
 .portfolio-archive-grid figure:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
 @media(max-width:600px){.portfolio-archive-grid figure:last-child:nth-child(odd){display:block;grid-column:auto}}
+
+.education-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}
+.education-overview .education-card{min-width:0;padding:24px;border:1px solid rgba(201,163,110,.35);border-radius:18px;background:rgba(19,6,27,.48)}
+.education-overview .education-card h3{margin:0 0 16px;color:#e3c08c;font:500 1.65rem/1.12 'Cormorant Garamond',serif;overflow-wrap:break-word}
+.education-overview .education-card p{margin:0;color:#ded2df;font-size:1rem;line-height:1.6}
+.education-overview .education-card .education-card-detail{margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,163,110,.2);color:#bfb1c4;font-size:.9rem}
+@media(max-width:900px){.education-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.education-overview{grid-template-columns:1fr}.education-overview .education-card{padding:22px}}
