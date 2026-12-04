@@ -3,9 +3,8 @@
 export default function MobileNavigation({ lang = "es" }: { lang?: "es" | "en" }) {
   const links = [
     { href: "/", es: "Inicio", en: "Home" },
-    { href: "/recorrido#project-gallery", es: "Portfolio con fotos", en: "Photo portfolio" },
-    { href: "/portfolio#origin", es: "Mi recorrido", en: "My journey" },
-    { href: "/mapa#journey", es: "Mapa interactivo", en: "Interactive map" },
+    { href: "/#journey", es: "Mi recorrido", en: "My journey" },
+    { href: "/#proyectos", es: "Proyectos", en: "Projects" },
     { href: "/creativo", es: "Espacio creativo", en: "Creative space" },
     { href: "/capacitacion", es: "Capacitación", en: "Training" },
     { href: "/comunicacion", es: "Estrategia y comunicación", en: "Strategy & communication" },
