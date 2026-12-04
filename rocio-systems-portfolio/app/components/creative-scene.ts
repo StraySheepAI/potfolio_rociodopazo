@@ -72,7 +72,7 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  screenTexture.needsUpdate=true;}
  drawDesktop();sphere(.018,dark,lid,[0,2.18,.087]);
  // A tactile studio surrounding the entrance.
- const deskBook=new THREE.Group();intro.add(deskBook);deskBook.position.set(-2.65,.16,.2);deskBook.rotation.set(-Math.PI/2,0,-.2);box(.78,1.08,.10,paper,deskBook);photo("/studio/que-embole-book-cover-v14.webp",.76,1.06,deskBook,[0,0,.065]);
+ const deskBook=new THREE.Group();intro.add(deskBook);deskBook.position.set(-2.55,.09,.15);deskBook.scale.setScalar(1.5);deskBook.rotation.set(-Math.PI/2,0,-.2);box(.78,1.08,.10,paper,deskBook);photo("/studio/que-embole-book-cover-v14.webp",.76,1.06,deskBook,[0,0,.065]);
  deskInteractive("book",deskBook);
  const deskCard=new THREE.Group();intro.add(deskCard);deskCard.position.set(-2.5,1.23,-.55);deskCard.rotation.set(-.03,.16,-.13);photo("/archive/evigila-card-original.png",.62,.91,deskCard,[0,0,0],gold);deskInteractive("symbols",deskCard);deskCard.visible=false;
  // A recognizable articulated studio lamp; the world uses this exact same model.
@@ -95,7 +95,7 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  mesh(new THREE.RingGeometry(.058,.245,64),new THREE.MeshBasicMaterial({map:texture("/archive/magia-para-atrevidos-evigela-epa.jpg"),side:THREE.DoubleSide,toneMapped:false}),disc,[0,0,.004]);
  box(.035,.035,.57,gold,group,[.37,.16,.05],.008);sphere(.035,pinkMat,group,[.36,.16,.33]);
  const cover=new THREE.Group();cover.position.set(-.18,.53,-.35);cover.rotation.set(-.10,.10,-.06);group.add(cover);photo("/archive/magia-para-atrevidos-evigela-epa.jpg",.72,.72,cover,[0,0,0]);return{group,disc};}
- const deskRecord=createRecord(intro,[-1.98,.24,1.12]);deskInteractive("music",deskRecord.group);
+ const deskRecord=createRecord(intro,[2.45,.085,1.66]);deskInteractive("music",deskRecord.group);
  const world=new THREE.Group();world.visible=false;scene.add(world);
  const island=cyl(4.25,.45,plum,world,[0,-.34,0]);island.scale.z=.72;cyl(4.29,.05,gold,world,[0,-.13,0]).scale.z=.72;
  const stage=cyl(4.18,.08,mat("#49304e",.25,.53),world,[0,-.06,0]);stage.scale.z=.72;
