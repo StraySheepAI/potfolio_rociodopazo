@@ -17,3 +17,6 @@
 
 @media(max-width:700px){.inWorld .topControls{top:192px}}
 @media(max-width:700px){.stage:not(.inWorld) .topControls{top:316px;bottom:auto;left:22px;right:auto;gap:8px}}
+/* Keep the desktop hint clear of the objects along the front edge. */
+.computerHint{left:28px;bottom:45px;transform:none;max-width:245px;width:auto;white-space:normal}
+@media(max-width:700px){.computerHint{display:none}}

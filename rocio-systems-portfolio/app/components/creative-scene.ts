@@ -38,7 +38,7 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  box(3.08,.027,1.15,dark,laptop,[0,.19,-.35],.025);
  const keyMat=mat("#463348",.2,.5);
  for(let row=0;row<5;row++)for(let col=0;col<13;col++){box(.182,.035,.145,col===12?gold:keyMat,laptop,[-1.39+col*.232,.22,-.8+row*.205],.012);}
- box(1.3,.018,.18,dark,laptop,[0,.23,.28],.02);box(1.14,.012,.52,lavender,laptop,[0,.183,.79],.045);box(1.2,.008,.58,gold,laptop,[0,.176,.79],.045);
+ box(1.3,.018,.18,dark,laptop,[0,.23,.28],.02);const trackpad=box(1.14,.012,.52,lavender,laptop,[0,.183,.79],.045);box(1.2,.008,.58,gold,laptop,[0,.176,.79],.045);
  const hinge=cyl(.075,3.3,dark,laptop,[0,.2,-1.08]);hinge.rotation.z=Math.PI/2;
  const lid=new THREE.Group();lid.position.set(0,.2,-1.08);lid.rotation.x=-.13;laptop.add(lid);
  box(3.66,2.28,.12,gold,lid,[0,1.14,0],.07);box(3.60,2.22,.135,plum,lid,[0,1.14,.012],.065);box(3.34,1.93,.025,dark,lid,[0,1.19,.09],.035);
@@ -48,6 +48,7 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  let program:CreativeId|null=null,lampOn=true,musicPlaying=false,mugStart=-10000;
  const deskObjects:THREE.Object3D[]=[];
  function deskInteractive(id:DeskTarget,group:THREE.Object3D){group.traverse(o=>{if(o instanceof THREE.Mesh){o.userData.id=id;deskObjects.push(o);}});}
+ deskInteractive("screen",trackpad);
  const icons=[
   {name:"Mundo creativo",sub:"ABRIR EXPERIENCIA",x:90,y:145,color:"#967b45",id:"screen"},
   {name:"Libro y mundos",sub:"NARRATIVA",x:345,y:145,color:"#ad70c7",id:"book"},
@@ -88,14 +89,15 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  const lampLight=new THREE.PointLight(0xffd4a4,7,6,2);lampLight.position.set(-.27,1.5,0);lamp.add(lampLight);deskInteractive("lamp",lamp);
  const mug=new THREE.Group();mug.position.set(2.55,.26,.75);intro.add(mug);cyl(.21,.35,lavender,mug);cyl(.215,.025,gold,mug,[0,.18,0]);cyl(.18,.018,mat("#392032",.1,.25),mug,[0,.2,0]);const handle=mesh(new THREE.TorusGeometry(.13,.035,12,32),gold,mug,[.23,.02,0]);handle.rotation.y=Math.PI/2;deskInteractive("mug",mug);
  const steam=new THREE.Group();mug.add(steam);for(let i=0;i<3;i++){const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.08+i*.08,.24,0),new THREE.Vector3(-.13+i*.09,.42,.02),new THREE.Vector3(.03+i*.07,.63,0),new THREE.Vector3(-.05+i*.08,.85,.03)]);mesh(new THREE.TubeGeometry(curve,24,.009,5,false),new THREE.MeshBasicMaterial({color:"#edd7f6",transparent:true,opacity:0}),steam);}
- function createRecord(parent:THREE.Group,pos:number[]){const group=new THREE.Group();parent.add(group);group.position.set(pos[0],pos[1],pos[2]);
+ function createRecord(parent:THREE.Group,pos:number[],flat=false){const group=new THREE.Group();parent.add(group);group.position.set(pos[0],pos[1],pos[2]);
+ if(flat){const sleeve=new THREE.Group();sleeve.rotation.set(-Math.PI/2,0,-.08);group.add(sleeve);box(.92,.92,.05,plum,sleeve,[0,0,0],.025);photo("/archive/magia-para-atrevidos-evigela-epa.jpg",.86,.86,sleeve,[0,0,.035]);return{group,disc:sleeve};}
  box(.93,.12,.86,plum,group,[0,0,0],.06);box(.88,.025,.81,gold,group,[0,.07,0],.02);
  const disc=new THREE.Group();disc.position.y=.105;disc.rotation.x=-Math.PI/2;group.add(disc);
  const silver=new THREE.MeshStandardMaterial({color:"#ccbad9",metalness:.9,roughness:.19,side:THREE.DoubleSide});mesh(new THREE.RingGeometry(.055,.35,64),silver,disc);
  mesh(new THREE.RingGeometry(.058,.245,64),new THREE.MeshBasicMaterial({map:texture("/archive/magia-para-atrevidos-evigela-epa.jpg"),side:THREE.DoubleSide,toneMapped:false}),disc,[0,0,.004]);
  box(.035,.035,.57,gold,group,[.37,.16,.05],.008);sphere(.035,pinkMat,group,[.36,.16,.33]);
  const cover=new THREE.Group();cover.position.set(-.18,.53,-.35);cover.rotation.set(-.10,.10,-.06);group.add(cover);photo("/archive/magia-para-atrevidos-evigela-epa.jpg",.72,.72,cover,[0,0,0]);return{group,disc};}
- const deskRecord=createRecord(intro,[2.45,.085,1.66]);deskInteractive("music",deskRecord.group);
+ const deskRecord=createRecord(intro,[2.48,.03,1.53],true);deskInteractive("music",deskRecord.group);
  const world=new THREE.Group();world.visible=false;scene.add(world);
  const island=cyl(4.25,.45,plum,world,[0,-.34,0]);island.scale.z=.72;cyl(4.29,.05,gold,world,[0,-.13,0]).scale.z=.72;
  const stage=cyl(4.18,.08,mat("#49304e",.25,.53),world,[0,-.06,0]);stage.scale.z=.72;
@@ -171,7 +173,7 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
   if(intersection.object===screen){const uv=intersection.uv!;const x=uv.x*1600,y=(1-uv.y)*920;
    if(program){if(x>1395&&x<1480&&y>90&&y<180)closeProgram();else if(x>760&&x<1280&&y>535&&y<620)options.onSelect(program);else if(x>760&&x<1280&&y>670&&y<735)enter();else if(x<110||x>1490||y<90||y>815)closeProgram();}
    else{const icon=icons.find(i=>x>i.x-20&&x<i.x+205&&y>i.y-15&&y<i.y+200);if(icon?.id==="screen")enter();else if(icon)openProgram(icon.id);else enter();}
-  }else{const id=intersection.object.userData.id as DeskTarget;if(id==="lamp")toggleLamp();else if(id==="mug")touchMug();else if(id!=="screen")options.onSelect(id);}
+  }else{const id=intersection.object.userData.id as DeskTarget;if(id==="lamp")toggleLamp();else if(id==="mug")touchMug();else if(id==="screen")enter();else options.onSelect(id);}
  }else{const id=intersection.object.userData.id as DeskTarget;if(id==="lamp")toggleLamp();else if(id==="mug")touchMug();else options.onSelect(id as CreativeId);}}
  function openProgram(id:CreativeId){program=id;drawDesktop();options.onProgram(id);}
  function closeProgram(){program=null;drawDesktop();options.onProgram(null);}
