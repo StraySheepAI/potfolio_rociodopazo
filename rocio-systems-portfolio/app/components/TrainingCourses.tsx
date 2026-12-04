@@ -1,3 +1,4 @@
+import {portfolioText} from "./portfolio-language";
 type Lang = "es" | "en";
 type Course = {
   name: string;
@@ -51,7 +52,7 @@ export default function TrainingCourses({ lang }: { lang: Lang }) {
             <ul>
               {group.courses.map(course => (
                 <li key={course.name}>
-                  <strong>{course.name}</strong>
+                  <strong>{portfolioText(course.name,lang)}</strong>
                   <span>{course.provider}</span>
                   <time dateTime={course.date}>{course.issued[lang]}</time>
                   {course.expires && <time className="credential-expiry" dateTime={course.expires.date}>{course.expires[lang]}</time>}

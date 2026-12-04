@@ -80,7 +80,16 @@ test('Creative entry has direct access and a concise route to consulting',()=>{
  const html=pages.get('/creativo');
  assert.ok(html.includes('data-creative-phase="computer"'));
  assert.ok(html.includes('href="#creative-selection"'));
- assert.ok(html.includes('href="mailto:rd@rociodopazo.com"'));
+ assert.ok(html.includes('href="mailto:rc@rociodopazo.com"'));
  assert.ok(html.includes('https://www.linkedin.com/in/rociodopazo'));
  assert.equal([...html.matchAll(/aria-label="Explorar (?:¡Qué Embole!|Historias que conectan · La Madrid|Voz, expresión y comunicación)"/g)].length,3);
+});
+
+
+test('Every public route exposes the language selector and uses the corrected contact address',()=>{
+ for(const [route,html] of pages){
+  assert.ok(html.includes('aria-label="Read in English"'),`${route}: missing language selector`);
+  assert.ok(!html.includes('rd@rociodopazo.com')&&!html.includes('rociocelestedopazo@gmail.com'),`${route}: outdated email`);
+  for(const [,address] of html.matchAll(/href="mailto:([^"?]+)/g))assert.equal(address,'rc@rociodopazo.com');
+ }
 });

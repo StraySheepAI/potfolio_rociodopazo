@@ -1,3 +1,4 @@
+import LocalizedContent from "../components/LocalizedContent";
 import Link from "next/link";
 import ExperiencePath from "../components/ExperiencePath";
 import MobileNavigation from "../components/MobileNavigation";
@@ -20,7 +21,7 @@ const experiences = [
 ];
 
 export default function ComunicacionPage() {
-  return <main className="training-page communication-page">
+  return <LocalizedContent><main className="training-page communication-page">
 
 
     <header className="training-hero"><div className="training-hero-copy"><p className="section-kicker">Estrategia y comunicación · Dirección creativa</p><h1>Siempre pensé en <em>cómo llegar.</em></h1><p className="training-dek">En una conversación, en un informe para la dirección, en un escenario o detrás de una cámara. Hoy pongo esa pregunta en el centro de mi trabajo: diseñar cómo llega un mensaje a quien tiene que recibirlo.</p><div className="training-actions"><Link className="button primary" href="#contacto">Conversar</Link><Link className="button secondary" href="/">Volver al inicio</Link></div></div><figure className="training-portrait"><img src="/assets/communication/rocio-microfono-editorial.png" alt="Rocío Dopazo con auriculares y micrófono en una sesión de locución"/><figcaption>Voz · Locución · Comunicación</figcaption></figure></header>
@@ -37,7 +38,7 @@ export default function ComunicacionPage() {
 
     <section className="training-proof communication-origin"><div className="training-section-heading"><div><p className="section-kicker">Dónde lo hice</p><h2>Comunicación en contextos reales.</h2></div><p>La comunicación atraviesa mi trabajo en proyectos, eventos, contenidos y experiencias diseñadas para cada audiencia.</p></div><ul><li><strong>Organizaciones</strong><span>Mensajes, documentos y conversaciones para acompañar transformaciones y decisiones.</span></li><li><strong>Escena y voz</strong><span>Interpretación, locución, doblaje y presencia para construir una experiencia que llegue.</span></li><li><strong>Contenidos</strong><span>Guiones, entrevistas, piezas audiovisuales y formatos pensados para cada audiencia.</span></li></ul></section>
 
-    <section id="contacto" className="training-contact"><div><p className="section-kicker">Contacto</p><h2>Si hay algo que necesitás hacer llegar, conversemos.</h2></div><div><p>Podemos conversar sobre la audiencia, el objetivo y la experiencia que querés construir.</p><a href="mailto:rd@rociodopazo.com">rd@rociodopazo.com</a><a href="https://www.linkedin.com/in/rociodopazo" target="_blank" rel="noreferrer">LinkedIn</a><a className="button primary" href="https://mpaflow.com/" target="_blank" rel="noreferrer">Ver servicios en RD Consulting</a></div></section>
+    <section id="contacto" className="training-contact"><div><p className="section-kicker">Contacto</p><h2>Si hay algo que necesitás hacer llegar, conversemos.</h2></div><div><p>Podemos conversar sobre la audiencia, el objetivo y la experiencia que querés construir.</p><a href="mailto:rc@rociodopazo.com">rc@rociodopazo.com</a><a href="https://www.linkedin.com/in/rociodopazo" target="_blank" rel="noreferrer">LinkedIn</a><a className="button primary" href="https://mpaflow.com/" target="_blank" rel="noreferrer">Ver servicios en RD Consulting</a></div></section>
     <footer className="training-footer"><p>Rocío Dopazo · Comunicación, transformación y experiencias</p><Link href="/">Volver al inicio</Link></footer>
-  </main>;
+  </main></LocalizedContent>;
 }

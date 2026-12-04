@@ -1,3 +1,4 @@
+import LocalizedContent from "../components/LocalizedContent";
 import Link from "next/link";
 import ExperiencePath from "../components/ExperiencePath";
 import MobileNavigation from "../components/MobileNavigation";
@@ -51,7 +52,7 @@ const tools = [
 ];
 
 export default function CapacitacionPage() {
-  return <main className="training-page">
+  return <LocalizedContent><main className="training-page">
 
     <header className="training-hero"><div className="training-hero-copy"><p className="section-kicker">Capacitación · IA aplicada · Facilitación</p><h1>Diseño experiencias para que las personas <em>comprendan, practiquen y sostengan</em> el cambio.</h1><p className="training-dek">Trabajo en la intersección entre transformación organizacional, aprendizaje y tecnología. Convierto conocimiento complejo en recorridos claros, conversaciones productivas y capacidades que quedan instaladas.</p><div className="training-actions"><Link className="button primary" href="#contacto">Conversemos sobre tu capacitación</Link><Link className="button secondary" href="/">Volver al inicio</Link></div></div><figure className="training-portrait"><img src="/assets/training/facilitacion-pizarron.jpg" alt="Rocío Dopazo facilitando una capacitación frente a un pizarrón"/><figcaption>Facilitación · Aprendizaje aplicado</figcaption></figure></header>
     <section className="training-stats" aria-label="Trayectoria y credenciales">{proofPoints.map(([value,label])=><div key={value}><strong>{value}</strong><span>{label}</span></div>)}</section>
@@ -63,7 +64,7 @@ export default function CapacitacionPage() {
     <section className="training-designed"><div className="training-section-heading"><div><p className="section-kicker">Experiencias que diseñé</p><h2>Aprender haciendo.</h2></div><p>Convierto una necesidad de cambio en una experiencia de aprendizaje concreta.</p></div><div className="training-experience-grid">{designedExperiences.map(([label,title,text])=><article className="training-experience" key={title}><span>{label}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section>
     <section className="training-tools"><p className="section-kicker">Herramientas de aprendizaje</p><h2>La capacitación también puede ser una experiencia.</h2><p className="training-tools-lead">Elijo el formato según el objetivo: comprender, practicar, transferir o medir.</p><div className="training-tools-grid">{tools.map(([tool,text],index)=><article className="training-tool" key={tool}><span>0{index+1}</span><h3>{tool}</h3><p>{text}</p></article>)}</div></section>
     <section className="training-proof"><div><p className="section-kicker">Lo que queda después</p><h2>Una experiencia útil se nota cuando la organización puede continuar sin vos.</h2></div><ul><li><strong>Claridad</strong><span>Las personas pueden explicar qué están haciendo y para qué.</span></li><li><strong>Práctica</strong><span>El conocimiento se convierte en decisiones y comportamientos observables.</span></li><li><strong>Capacidad</strong><span>Quedan materiales, criterios y rituales para sostener y replicar lo aprendido.</span></li></ul></section>
-    <section id="contacto" className="training-contact"><div><p className="section-kicker">Hablemos</p><h2>¿Buscás una facilitadora para una capacitación o un proceso de adopción?</h2></div><div><p>Podemos conversar sobre el contexto, las personas y el resultado que necesitás construir.</p><a href="mailto:rd@rociodopazo.com">rd@rociodopazo.com</a><Link className="button primary" href="#contacto">Conversemos sobre tu capacitación</Link></div></section>
+    <section id="contacto" className="training-contact"><div><p className="section-kicker">Hablemos</p><h2>¿Buscás una facilitadora para una capacitación o un proceso de adopción?</h2></div><div><p>Podemos conversar sobre el contexto, las personas y el resultado que necesitás construir.</p><a href="mailto:rc@rociodopazo.com">rc@rociodopazo.com</a><Link className="button primary" href="#contacto">Conversemos sobre tu capacitación</Link></div></section>
     <footer className="training-footer"><p>Rocío Dopazo · Transformación, aprendizaje y sistemas</p><Link href="#contacto">Conversemos sobre tu capacitación ↗</Link></footer>
-  </main>;
+  </main></LocalizedContent>;
 }

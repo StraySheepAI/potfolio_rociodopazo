@@ -1,4 +1,5 @@
 "use client";
+import LocalizedContent from "./LocalizedContent";
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
@@ -44,7 +45,7 @@ export default function JourneyConstellation({ stations, active, traced, lang, o
     }
   }
   function end() { suppressClick.current = Boolean(drag.current?.moved); drag.current = null; }
-  return <div className={s.constellationWrap}>
+  return <LocalizedContent><div className={s.constellationWrap}>
     <div className={s.constellation} data-station-count={stations.length} onPointerEnter={() => setEngaged(true)} onPointerLeave={() => { setEngaged(false); if (!drag.current?.moved) drag.current = null; }} onFocusCapture={() => setEngaged(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setEngaged(false); }} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
       <div className={s.orbitAtmosphere} aria-hidden="true"/><div className={s.cosmicRing} aria-hidden="true"/><div className={s.cosmicRingInner} aria-hidden="true"/>
       <svg className={s.orbitNetwork} viewBox="-1 -1 2 2" preserveAspectRatio="none" aria-hidden="true">{points.map(({station,index,x,y})=><g key={station.id}><path className={index===focus?s.orbitConnectionActive:traced.includes(station.id)?s.orbitConnectionTraced:s.orbitConnection} d={`M 0 0 Q ${-y*.16} ${x*.16} ${x} ${y}`}/><circle cx={x} cy={y} r={index===focus?.018:.008} className={index===focus?s.orbitSignalActive:s.orbitSignal}/></g>)}</svg>
@@ -56,5 +57,5 @@ export default function JourneyConstellation({ stations, active, traced, lang, o
       })}
     </div>
     <div className={s.cosmicControls}><p>{lang === "es" ? "Mové el mapa. Abrí una historia." : "Move the map. Open a story."}</p><div><button aria-pressed={moving} onClick={() => setMoving(v => !v)}>{moving ? (lang === "es" ? "Pausar movimiento" : "Pause motion") : (lang === "es" ? "Activar movimiento" : "Start motion")}</button><button onClick={() => setAngle(a => a + 40)}>{lang === "es" ? "Girar mapa" : "Rotate map"}</button></div></div>
-  </div>;
+  </div></LocalizedContent>;
 }
