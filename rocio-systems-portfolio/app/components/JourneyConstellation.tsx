@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import s from "./journey.module.css";
 
-const photographs:Record<string,string>={licences:"/portfolio-licencias-quilmes.webp",academic:"/portfolio-congreso-2014.webp",continuous:"/archive/rocio-design-thinking-2019.jpg",quilmes:"/portfolio-quilmes-taller.webp",support:"/portfolio-gcba-sistemas-procesos.webp",people:"/studio/portfolio-arbusta-equipo.webp",delivery:"/archive/equipo-omint-2021.jpg",architecture:"/archive/rd-consulting-web-2026.png"};
+const photographs:Record<string,string>={ai:"/archive/ai-fluency-rocio-dopazo-2026.png",licences:"/portfolio-licencias-quilmes.webp",academic:"/portfolio-congreso-2014.webp",continuous:"/archive/rocio-design-thinking-2019.jpg",quilmes:"/portfolio-quilmes-taller.webp",support:"/portfolio-gcba-sistemas-procesos.webp",people:"/studio/portfolio-arbusta-equipo.webp",delivery:"/archive/equipo-omint-2021.jpg",architecture:"/archive/rd-consulting-web-2026.png"};
 
 // Uniform distance around a tall ellipse keeps adjacent stations apart on phones.
 const mobileArc = (()=>{const points=[{theta:0,length:0}];let length=0;for(let i=1;i<=720;i++){const theta=i/720*Math.PI*2,previous=(i-1)/720*Math.PI*2;length+=Math.hypot(.28*(Math.cos(theta)-Math.cos(previous)),Math.sin(theta)-Math.sin(previous));points.push({theta,length});}return points.map(point=>({...point,length:point.length/length}));})();
@@ -48,7 +48,7 @@ export default function JourneyConstellation({ stations, active, traced, lang, o
       {stations.map((station, index) => {
         const theta = mobile ? mobileTheta(index/stations.length+angle/360-.25) : index / stations.length * Math.PI * 2 + angle * Math.PI / 180 - Math.PI / 2;
         return <button key={station.id} className={`${s.orbitStation} ${traced.includes(station.id) ? s.orbitTraced : ""}`} aria-pressed={active === index} aria-label={`${lang === "es" ? "Explorar" : "Explore"} ${station.org}: ${station.verb[lang]}`} onClick={() => onSelect(index)} style={{ "--x": Math.cos(theta), "--y": Math.sin(theta), "--tilt": `${Math.cos(theta) * 7}deg`, zIndex: Math.round((Math.sin(theta) + 1) * 5) + 3 } as CSSProperties}>
-          <span className={s.orbitPhoto}>{station.id==="ai"?<span className={s.credentialMini}><small>{lang==="es"?"CERTIFICACIÓN":"CERTIFICATE"}</small><strong>AI Fluency</strong><span>Anthropic · 2026</span></span>:<img src={photographs[station.id]} alt="" loading="lazy" draggable={false}/>}<i aria-hidden="true">{traced.includes(station.id) ? "⚑" : "+"}</i></span><b>{station.verb[lang]}</b><small>{station.org}</small>
+          <span className={s.orbitPhoto}><img src={photographs[station.id]} alt={station.id==="ai"?"AI Fluency · Rocío Dopazo · Claude Academy":""} loading="lazy" draggable={false}/><i aria-hidden="true">{traced.includes(station.id) ? "⚑" : "+"}</i></span><b>{station.verb[lang]}</b><small>{station.org}</small>
         </button>;
       })}
     </div>

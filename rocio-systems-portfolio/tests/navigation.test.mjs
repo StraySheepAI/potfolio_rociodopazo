@@ -49,7 +49,7 @@ test('Academic experience and AI are stations in both rotating career maps',()=>
   const labels=[...pages.get(route).matchAll(/<button\b[^>]*aria-label="Explorar ([^"]+)"/g)].map(match=>match[1]);
   assert.equal(labels.length,9,`${route}: the rotating map must have nine stations`);
   assert.ok(labels.includes('Formación e investigación: Investigar'));
-  assert.ok(labels.includes('Inteligencia artificial: Automatizar'));
+  assert.ok(labels.includes('Inteligencia artificial: Aplicar IA'));
   assert.ok(pages.get(route).includes('AI Fluency'));
   assert.ok(labels.includes('Formación continua e innovación: Innovar'));
   assert.ok(pages.get(route).includes('/archive/rocio-design-thinking-2019.jpg'));
@@ -59,4 +59,17 @@ test('Academic experience and AI are stations in both rotating career maps',()=>
  assert.ok(pages.get('/proyectos').includes('Taller de comunicación'));
  assert.ok(pages.get('/proyectos').includes('Automatización e IA · Grupo OMINT'));
  assert.ok(pages.get('/creativo').includes('https://www.rociodopazo.com/portfolio-creativo'));
+});
+
+test('Results and three capabilities lead the home, with a distinct graphic design exhibition',()=>{
+ const home=pages.get('/');
+ assert.ok(home.indexOf('id="resultados"')<home.indexOf('id="journey"'));
+ for(const number of ['19+','40+','25+','30+','48 → 24'])assert.ok(home.includes(number));
+ for(const route of ['/capacitacion','/comunicacion'])assert.ok(home.includes(`href="${route}"`));
+ assert.ok(home.includes('Hago visible la complejidad.'));
+ assert.ok(pages.get('/cv').includes('cuentas estratégicas recuperadas'));
+ assert.ok(pages.get('/creativo').includes('lamadrid-german-pradas-2026.png'));
+ assert.ok(!pages.get('/creativo').includes('data-station-count'));
+ assert.ok(pages.get('/creativo').includes('Trabajo siguiente'));
+ assert.ok(pages.get('/').includes('ai-fluency-rocio-dopazo-2026.png'));
 });

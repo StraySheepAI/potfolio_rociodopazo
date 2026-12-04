@@ -1,0 +1,26 @@
+"use client";
+import Link from "next/link";
+import {useEffect,useRef,useState} from "react";
+import {creative} from "./creative-works";
+import {usePortfolioExperience} from "./PortfolioExperience";
+import s from "./creative-exhibition.module.css";
+export default function CreativeExhibition(){
+ const {lang}=usePortfolioExperience();
+ const [category,setCategory]=useState("all"),[active,setActive]=useState(0),[playing,setPlaying]=useState(false),[inspect,setInspect]=useState(false);
+ const dialog=useRef<HTMLDialogElement>(null);
+ const works=creative.filter(work=>category==="all"||work.category.es===category),current=works[active]||works[0];
+ const src=current.image.startsWith("/")?current.image:`/studio/${current.image}`;
+ const move=(direction:number)=>setActive(value=>(value+direction+works.length)%works.length);
+ useEffect(()=>{if(!playing||inspect||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const timer=setInterval(()=>setActive(value=>(value+1)%works.length),6500);return()=>clearInterval(timer);},[playing,works.length,inspect]);
+ useEffect(()=>{if(inspect&&!dialog.current?.open)dialog.current?.showModal();else if(!inspect&&dialog.current?.open)dialog.current.close();},[inspect]);
+ return <main className={s.exhibition}>
+ <header className={s.intro}><div><p className={s.kicker}>{lang==="es"?"ESPACIO CREATIVO · SELECCIÓN":"CREATIVE SPACE · SELECTION"}</p><h1>{lang==="es"?<>Diseño con intención.<br/><em>Ideas que encuentran forma.</em></>:<>Design with intention.<br/><em>Ideas finding their form.</em></>}</h1></div><div><p>{lang==="es"?"Diseño gráfico, narrativa y expresión. Una muestra de cómo traduzco una intención en una pieza, un mensaje o una experiencia.":"Graphic design, narrative and expression. A selection showing how I translate intention into a piece, a message or an experience."}</p><a className={s.fullPortfolio} href="https://www.rociodopazo.com/portfolio-creativo" target="_blank" rel="noreferrer">{lang==="es"?"Ver portfolio creativo completo":"View full creative portfolio"}</a></div></header>
+ <section className={s.showcase} aria-label={lang==="es"?"Muestra de trabajos creativos":"Creative work exhibition"}>
+ <div className={s.toolbar}><div className={s.filters} role="group" aria-label={lang==="es"?"Filtrar trabajos":"Filter works"}>{["all",...new Set(creative.map(work=>work.category.es))].map(value=><button key={value} aria-pressed={category===value} onClick={()=>{setCategory(value);setActive(0);setPlaying(false);}}>{value==="all"?(lang==="es"?"Todos":"All"):creative.find(work=>work.category.es===value)!.category[lang]}</button>)}</div><button className={s.play} aria-pressed={playing} onClick={()=>setPlaying(value=>!value)}>{playing?(lang==="es"?"Pausar secuencia":"Pause sequence"):(lang==="es"?"Reproducir secuencia":"Play sequence")}</button></div>
+ <div className={s.feature} key={current.id}><button className={s.artboard} aria-label={`${lang==="es"?"Ampliar":"Enlarge"} ${current.title}`} onClick={()=>{setInspect(true);setPlaying(false);}}><img src={src} alt={current.title} style={{objectPosition:current.position}}/><span>{lang==="es"?"Ampliar pieza":"Enlarge work"} +</span></button><article className={s.story} aria-live="polite"><p className={s.kicker}>{current.category[lang]}</p><h2>{current.title}</h2><p className={s.role}>{current.role[lang]}</p><p>{current.description[lang]}</p>{current.result&&<div className={s.intent}><span>{lang==="es"?"LA INTENCIÓN":"THE INTENTION"}</span><p>{current.result[lang]}</p></div>}{current.href&&<Link href={current.href}>{lang==="es"?"Conocer esta práctica":"Explore this practice"}</Link>}<div className={s.controls}><button onClick={()=>{move(-1);setPlaying(false);}} aria-label={lang==="es"?"Trabajo anterior":"Previous work"}>←</button><span>{active+1} / {works.length}</span><button onClick={()=>{move(1);setPlaying(false);}} aria-label={lang==="es"?"Trabajo siguiente":"Next work"}>→</button></div></article></div>
+ <div className={s.contactSheet} aria-label={lang==="es"?"Elegir una pieza":"Choose a work"}>{works.map((work,index)=><button key={work.id} aria-label={`${lang==="es"?"Ver":"View"} ${work.title}`} aria-pressed={active===index} onClick={()=>{setActive(index);setPlaying(false);}}><img src={work.image.startsWith("/")?work.image:`/studio/${work.image}`} alt=""/><span>{work.title}</span></button>)}</div>
+ </section>
+ <section className={s.outro}><p className={s.kicker}>{lang==="es"?"DISEÑO, ESTRATEGIA Y COMUNICACIÓN":"DESIGN, STRATEGY AND COMMUNICATION"}</p><h2>{lang==="es"?"¿Hay una idea que necesitás hacer llegar?":"An idea you need to get across?"}</h2><div><Link href="/comunicacion">{lang==="es"?"Explorar estrategia y comunicación":"Explore strategy and communication"}</Link><a href="mailto:rociocelestedopazo@gmail.com">{lang==="es"?"Conversemos":"Let's talk"}</a></div></section>
+ <dialog ref={dialog} className={s.dialog} aria-label={current.title} onCancel={()=>setInspect(false)} onClose={()=>setInspect(false)} onClick={event=>{if(event.target===event.currentTarget)setInspect(false);}}><button className={s.close} onClick={()=>setInspect(false)} aria-label={lang==="es"?"Cerrar pieza":"Close work"}>×</button><img src={src} alt={current.title}/><p>{current.title} · {current.role[lang]}</p></dialog>
+ </main>;
+}

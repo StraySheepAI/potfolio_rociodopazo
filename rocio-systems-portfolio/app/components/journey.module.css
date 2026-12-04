@@ -24,3 +24,5 @@
 
 .constellation[data-station-count="9"]{--ry:270px;height:770px}.trainingEvidence{display:grid;grid-template-columns:minmax(140px,230px) 1fr;align-items:center;gap:24px;margin:24px 0}.trainingEvidence img{width:100%;max-height:360px;object-fit:contain;border-radius:12px}.trainingEvidence figcaption{font-size:16px;color:#c9bcc8;line-height:1.6}
 @media(max-width:700px){.constellation[data-station-count="9"]{--ry:390px;--card:86px;height:970px}.trainingEvidence{grid-template-columns:1fr}.trainingEvidence img{max-height:350px}.trainingEvidence figcaption{text-align:center}}
+
+.aiCertificate{display:block;width:100%;height:auto;margin:18px 0;border-radius:10px}

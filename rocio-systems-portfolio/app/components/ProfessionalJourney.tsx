@@ -7,6 +7,7 @@ import MobileNavigation from "./MobileNavigation";
 import { groups } from "./portfolio-projects";
 import CareerFoundations from "./CareerFoundations";
 import HomeJourney from "./HomeJourney";
+import HomeOverview from "./HomeOverview";
 import HomeSections from "./HomeSections";
 import "./home.css";
 
@@ -211,12 +212,12 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
       <div className="hero-content"><p className="eyebrow">{lang==="es"?"Systems · Transformation · Technology & AI":"Systems · Transformation · Technology & AI"}</p><h1>Rocío Dopazo</h1><p className="hero-tagline">{lang==="es"?"La tecnología siempre es un medio, nunca un fin en sí mismo.":"Technology is always a means, never an end in itself."}</p>
         <p className="hero-promise">{lang==="es"?"Diseño y transformo sistemas organizacionales integrando estrategia, procesos, personas y tecnología para resolver problemas complejos y desarrollar capacidades sostenibles.":"I design and transform organizational systems, integrating strategy, processes, people and technology to solve complex problems and build sustainable capabilities."}</p>
         <p className="hero-role">Systems &amp; Change Architect <span>·</span> IT Delivery <span>·</span> Change Management</p><p className="hero-location">Buenos Aires, Argentina</p>
-        <p className="availability">{lang==="es"?"Abierta a roles remotos y a oportunidades híbridas. Actualmente lidero mi propia consultora, RD Consulting, donde desarrollo proyectos de sistemas y transformación tecnológica.":"Open to remote roles and hybrid opportunities. I currently lead my own consultancy, RD Consulting, developing systems and technology transformation projects."}</p>
+        <p className="availability">{lang==="es"?"Actualmente lidero RD Consulting y desarrollo proyectos de sistemas y transformación tecnológica.":"Open to remote roles and hybrid opportunities. I currently lead my own consultancy, RD Consulting, developing systems and technology transformation projects."}</p>
         <div className="hero-actions"><a className="button primary" href="/recorrido">{lang==="es"?"Explorar mi recorrido":"Explore my journey"}</a><a className="button secondary" href="/cv">{lang==="es"?"Ver CV":"View CV"}</a><a className="hero-consulting-link" href="https://mpaflow.com/" target="_blank" rel="noreferrer"><span>03</span>{lang==="es"?"Conocer mi consultora · RD Consulting":"Explore my consultancy · RD Consulting"}<b aria-hidden="true">↗</b></a></div>
       </div>
       <figure className="hero-portrait"><img src="/rocio-portrait-final-v7.jpeg" alt="Retrato profesional de Rocío Dopazo"/><figcaption>Systems &amp; Change Architect</figcaption></figure>
     </div></header>
-    {integratedHome?<><HomeJourney lang={lang}/><CareerFoundations compact lang={lang}/><HomeSections lang={lang} projects={homeProjects}/></>:<>
+    {integratedHome?<><HomeOverview lang={lang} metrics={profileMetrics}/><HomeJourney lang={lang}/><HomeSections lang={lang} projects={homeProjects}/></>:<>
     <section className="entry-portals" aria-label={lang==="es"?"Explorá las páginas del portfolio":"Explore the portfolio pages"}>
       <a href="/proyectos#project-gallery"><span>{lang==="es"?"PROYECTOS E IMÁGENES":"PROJECTS & IMAGES"}</span><strong>{lang==="es"?"Portfolio con fotos":"Photo portfolio"}</strong><p>{lang==="es"?"La galería completa de productos, sistemas y experiencias.":"The full gallery of products, systems and experiences."}</p></a>
       <a href="/recorrido#journey"><span>{lang==="es"?"EXPLORACIÓN INTERACTIVA":"INTERACTIVE EXPLORATION"}</span><strong>{lang==="es"?"El mapa de mi trayectoria":"My career map"}</strong><p>{lang==="es"?"Mové el mapa y conectá las capacidades que fui construyendo.":"Move the map and connect the capabilities I built."}</p></a>

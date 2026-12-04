@@ -16,7 +16,10 @@ const roles = [
 const results = [
   {value:"25+", label:{es:"iniciativas simultáneas",en:"concurrent initiatives"}},
   {value:"30+", label:{es:"profesionales liderados",en:"professionals led"}},
-  {value:"−50%", label:{es:"pasos en un flujo de CRM",en:"steps in a CRM workflow"}},
+  {value:"−50%", label:{es:"pasos en un flujo de CRM · 48 a 24",en:"steps in a CRM workflow · 48 to 24"}},
+  {value:"40+", label:{es:"stakeholders articulados",en:"stakeholders aligned"}},
+  {value:"3", label:{es:"soluciones de IA a producción",en:"AI solutions into production"}},
+  {value:"2", label:{es:"cuentas estratégicas recuperadas",en:"strategic accounts recovered"}},
 ];
 
 const workTools = [
