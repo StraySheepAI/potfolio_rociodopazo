@@ -623,3 +623,16 @@ main:has(#project-gallery:target)>:not(.nav-shell):not(.cosmos):not(#portfolio-a
 main:has(#project-gallery:target) .career-evidence{display:none}
 #portfolio-archive:has(#project-gallery:target){padding-top:120px}
 #portfolio-archive:has(#project-gallery:target)>.container>.projects-disclosure>summary{display:none}
+
+/* Preserve the original portrait-led home and link to each independent experience. */
+.entry-portals{width:min(1180px,calc(100% - 64px));margin:30px auto 50px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.entry-portals a{display:block;text-decoration:none;padding:24px;border:1px solid #ba8c4680;border-radius:16px;background:linear-gradient(145deg,#351443aa,#12051e);transition:transform .25s,border-color .25s,box-shadow .25s}
+.entry-portals a:hover{transform:translateY(-4px);border-color:#e6b855;box-shadow:0 10px 35px #9e36be25}
+.entry-portals a:focus-visible{outline:2px solid #e6b855;outline-offset:5px}
+.entry-portals span{display:block;font-size:12px;letter-spacing:.1em;color:#c79a4f;margin-bottom:12px}
+.entry-portals strong{font:400 30px/1.1 'Cormorant Garamond',Georgia,serif;background:linear-gradient(110deg,#a06f29,#f6d47c,#bc8c37);color:#e6b855;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.entry-portals p{font-size:16px;line-height:1.5;color:#bcaac8;margin:12px 0 0}
+.nav-links{gap:18px}.nav-links a{white-space:nowrap;font-size:12px;letter-spacing:.08em}
+@media(max-width:1450px){.nav-links{display:none}.nav-inner>.mobile-navigation{display:block}}
+@media(max-width:700px){.entry-portals{width:calc(100% - 40px);grid-template-columns:1fr;gap:12px;margin-top:20px}.entry-portals a{padding:22px}.entry-portals strong{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.entry-portals a{transition:none}}

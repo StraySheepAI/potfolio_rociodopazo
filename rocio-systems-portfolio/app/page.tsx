@@ -1,2 +1,1 @@
-import PortfolioStudio from "./components/PortfolioStudio";
-export default function Home(){return <PortfolioStudio initialArea="professional"/>;}
+export { default } from "./components/ProfessionalJourney";
