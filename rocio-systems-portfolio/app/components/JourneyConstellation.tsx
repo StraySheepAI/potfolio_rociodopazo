@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import s from "./journey.module.css";
 
-const photographs = ["/portfolio-licencias-quilmes.webp", "/portfolio-quilmes-taller.webp", "/portfolio-gcba-sistemas-procesos.webp", "/studio/portfolio-arbusta-equipo.webp", "/archive/equipo-omint-2021.jpg", "/studio/portal-experiencias-anonimo-v16.webp"];
+const photographs = ["/portfolio-licencias-quilmes.webp", "/portfolio-quilmes-taller.webp", "/portfolio-gcba-sistemas-procesos.webp", "/studio/portfolio-arbusta-equipo.webp", "/archive/equipo-omint-2021.jpg", "/archive/rd-consulting-web-2026.png"];
 
 export default function JourneyConstellation({ stations, active, traced, lang, onSelect }: {
   stations: { id: string; org: string; verb: { es: string; en: string } }[];

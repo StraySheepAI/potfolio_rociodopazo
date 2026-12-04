@@ -34,3 +34,5 @@
 
 .areaNav{flex-wrap:wrap;justify-content:center;gap:8px 20px}.areaNav a{font-size:13px;padding:8px 0}
 @media(max-width:700px){.areaNav{gap:5px 18px}.areaNav a{font-size:13px}.header{padding-bottom:12px}}
+
+@media(max-width:760px){.gallery{grid-template-columns:1fr;gap:32px}.galleryWork:first-child{grid-column:auto}.galleryImage,.galleryWork:first-child .galleryImage{height:auto;aspect-ratio:4/3}.galleryCaption h2{font-size:29px}.galleryCaption{gap:12px}.galleryCaption>b{max-width:44%;line-height:1.5}.viewSwitch button{min-height:40px}.collectionBar{align-items:center}.filters button{min-height:40px}.orbitStage{--radius-x:29vw}.dialog{max-height:calc(100dvh - 24px)}}
