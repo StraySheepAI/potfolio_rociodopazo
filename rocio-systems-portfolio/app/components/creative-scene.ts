@@ -116,27 +116,29 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  for(let i=0;i<10;i++){const t=i/9;const p=box(.2,.015,.12,i%3?paper:gold,world,[-1.8+t*3.2,.005,1.6+Math.sin(t*3.14)*.3],.01);p.rotation.y=-.2+t*.6;}
  const sparks:THREE.Mesh[]=[];for(let i=0;i<24;i++){const a=i*2.3999,r=1.5+(i%6)*.55;const spark=sphere(.018+i%3*.006,i%2?gold:pinkMat,world,[Math.cos(a)*r,.7+(i%7)*.37,Math.sin(a)*r*.65]);spark.userData.y=spark.position.y;sparks.push(spark);}
  const star=mesh(new THREE.OctahedronGeometry(.24),gold,world,[-1.1,2.9,-1.4]);
- const sealDormant=new THREE.Color("#776952"),sealAwake=new THREE.Color("#f0d7a3");
+ const sealDormant=new THREE.Color("#f0e8d7"),sealAwake=new THREE.Color("#938293");
  const dayBackground=new THREE.Color("#eee4ed"),nightBackground=new THREE.Color("#1b102c"),dayFloor=new THREE.Color("#e4d8e6"),nightFloor=new THREE.Color("#281733");
  // A visible lamp beside the chest uses the same model and state as the desktop lamp.
  const worldLamp=lamp.clone(true);worldLamp.position.set(1.55,.02,1.15);worldLamp.scale.setScalar(.95);world.add(worldLamp);
  const worldLampLights:THREE.PointLight[]=[];worldLamp.traverse(o=>{if(o instanceof THREE.Mesh){o.userData.id="lamp";selects.push(o);}if(o instanceof THREE.PointLight)worldLampLights.push(o);});
- // The chest is built in volume; its only MPA emblem is the user's original seal.
- const arca=new THREE.Group();world.add(arca);arca.position.set(0,.66,-.72);
- const antique=mat("#241e29",.72,.38),bronze=mat("#665034",.8,.32),inset=mat("#17131e",.5,.48);
- const outline=new THREE.Shape();outline.moveTo(-.56,-.31);outline.lineTo(.56,-.31);outline.lineTo(.69,-.18);outline.lineTo(.69,.18);outline.lineTo(.56,.31);outline.lineTo(-.56,.31);outline.lineTo(-.69,.18);outline.lineTo(-.69,-.18);outline.closePath();
- const bodyGeometry=new THREE.ExtrudeGeometry(outline,{depth:.70,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:3,steps:1});
- const body=mesh(bodyGeometry,antique,arca,[0,0,-.35]);const edge=new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeometry,25),new THREE.LineBasicMaterial({color:"#8e754a",transparent:true,opacity:.75}));edge.position.copy(body.position);arca.add(edge);
- box(1.32,.055,.75,bronze,arca,[0,-.28,0],.022);box(1.37,.045,.77,inset,arca,[0,.265,0],.018);
- const chestLid=box(1.38,.15,.78,antique,arca,[0,.365,0],.06);box(1.28,.035,.68,bronze,arca,[0,.45,0],.014);box(1.20,.018,.60,antique,arca,[0,.478,0],.01);
- for(const x of [-.52,.52]){box(.035,.61,.025,bronze,arca,[x,.035,.395],.006);box(.035,.025,.68,bronze,arca,[x,.495,0],.006);box(.035,.43,.025,bronze,arca,[x,.03,-.395],.006);}
- for(const x of [-.59,.59])for(const y of [-.18,.18])sphere(.025,bronze,arca,[x,y,.392]);
- for(const x of [-.4,.4]){const hinge=cyl(.045,.16,bronze,arca,[x,.28,-.39]);hinge.rotation.z=Math.PI/2;}
- const medallion=mesh(new THREE.CylinderGeometry(.235,.235,.045,48),inset,arca,[0,.02,.405]);medallion.rotation.x=Math.PI/2;
- const rim=mesh(new THREE.TorusGeometry(.235,.012,8,64),bronze,arca,[0,.02,.435]);
- const sealMap=texture("/archive/mpa-symbol-original.png");const sealMaterial=new THREE.MeshStandardMaterial({map:sealMap,emissiveMap:sealMap,emissive:0xffffff,emissiveIntensity:0,color:"#776952",transparent:true,alphaTest:.03,roughness:.75,metalness:.1});const seal=mesh(new THREE.PlaneGeometry(.37,.37),sealMaterial,arca,[0,.02,.443]);seal.castShadow=false;
- const sealGlow=new THREE.PointLight(0xdcb979,0,1.5,2);sealGlow.position.set(0,.05,.68);arca.add(sealGlow);interactive("arca",arca,false);
- cyl(.62,.09,plum,world,[0,.20,-.72]);cyl(.64,.025,bronze,world,[0,.26,-.72]);
+ // The user's ornate faceted reference is reconstructed as the hero surface of the relic.
+ // The supplied MPA seal is already integrated once into the edited artwork.
+ const arca=new THREE.Group();world.add(arca);arca.position.set(.10,.96,-.72);arca.rotation.y=.32;
+ const bronze=mat("#665034",.8,.36),relicMap=texture("/archive/mpa-arca-ornamentada-v2.png");
+ const reliefBody=mesh(new THREE.IcosahedronGeometry(.62,0),new THREE.MeshStandardMaterial({map:relicMap,color:"#5e5146",metalness:.55,roughness:.58}),arca,[0,0,-.17]);reliefBody.scale.set(1,1.07,.52);
+ const sealLight={value:0};
+ const sealMaterial=new THREE.MeshBasicMaterial({map:relicMap,color:"#f0e8d7",transparent:true,alphaTest:.045,toneMapped:false,side:THREE.DoubleSide});
+ // Brighten only the existing inlaid emblem; never layer a second logo over the relic.
+ sealMaterial.onBeforeCompile=shader=>{shader.uniforms.sealLight=sealLight;shader.fragmentShader="uniform float sealLight;\n"+shader.fragmentShader.replace("#include <map_fragment>",`#include <map_fragment>
+  float sealRadius=length(vMapUv-vec2(0.5,0.5));
+  float sealRegion=1.0-smoothstep(0.13,0.185,sealRadius);
+  vec3 reliefPigment=texture2D(map,vMapUv).rgb;
+  float goldenRelief=smoothstep(0.02,0.11,reliefPigment.r-reliefPigment.b);
+  diffuseColor.rgb+=vec3(0.82,0.48,0.14)*sealRegion*goldenRelief*sealLight;
+ `);};
+ const relief=mesh(new THREE.PlaneGeometry(1.49,1.49),sealMaterial,arca,[0,0,.19]);relief.castShadow=true;
+ const sealGlow=new THREE.PointLight(0xdcb979,0,1.5,2);sealGlow.position.set(0,0,.62);arca.add(sealGlow);interactive("arca",arca,false);
+ cyl(.60,.09,plum,world,[.10,.20,-.72]);cyl(.62,.025,bronze,world,[.10,.26,-.72]);
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let phase:ScenePhase="computer",motion=!reduced,hover:DeskTarget|null=null,progress=0,start=0,azimuth=0,targetAzimuth=0,last=0,raf=0,dragging=false,dragStart={x:0,y:0},moved=false,visible=true;
  function hit(event:PointerEvent){const r=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const list=phase==="computer"?[screen,...deskObjects]:selects;return raycaster.intersectObjects(list,false).find(({object})=>{for(let parent:THREE.Object3D|null=object;parent;parent=parent.parent)if(!parent.visible)return false;return true;});}
  function hoverChange(id:DeskTarget|null){if(id!==hover){hover=id;options.onHover(id);renderer.domElement.style.cursor=id?"pointer":phase==="world"?"grab":"default";}}
@@ -162,10 +164,10 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  function frame(now:number){if(disposed)return;raf=requestAnimationFrame(frame);if(!visible||now-last<1000/45)return;last=now;const time=now/1000;const mobile=host.clientWidth<700;azimuth+=(targetAzimuth-azimuth)*.055;
   if(phase==="entering"){progress=Math.min(1,(now-start)/(reduced?200:1700));if(progress>.48){intro.visible=false;world.visible=true;}if(progress===1){phase="world";options.onPhase(phase);}}
   if(phase==="computer"||phase==="entering"&&progress<.48){const p=phase==="entering"?progress/.48:0;const ease=p*p*(3-2*p);const from=new THREE.Vector3(mobile?6:6.1,mobile?4.5:4.3,mobile?11:8.7),to=new THREE.Vector3(.25,1.5,-.15);camera.position.lerpVectors(from,to,ease);camera.lookAt(new THREE.Vector3(mobile?0:-.75,1,0).lerp(new THREE.Vector3(.25,1.45,-.95),ease));laptop.rotation.y=-.13+(motion?Math.sin(time*.3)*.035:0);}
-  else{let distance=mobile?15.8:11.2;if(phase==="entering"){const p=(progress-.48)/.52;distance*=.55+.45*(1-Math.pow(1-p,3));world.scale.setScalar(.65+.35*(1-Math.pow(1-p,3)));}else world.scale.setScalar(1);const a=.47+azimuth;camera.position.set(Math.sin(a)*distance, distance*.52,Math.cos(a)*distance);camera.lookAt(0,.8,0);}
+  else{let distance=mobile?15.8:11.2;if(phase==="entering"){const p=(progress-.48)/.52;distance*=.55+.45*(1-Math.pow(1-p,3));world.scale.setScalar(.65+.35*(1-Math.pow(1-p,3)));}else world.scale.setScalar(1);const a=.47+azimuth;arca.rotation.y=.32+azimuth*.55;camera.position.set(Math.sin(a)*distance, distance*.52,Math.cos(a)*distance);camera.lookAt(0,.8,0);}
   const night=!lampOn;
   const blend=.06;scene.background=(scene.background as THREE.Color).lerp(night?nightBackground:dayBackground,blend);(scene.fog as THREE.Fog).color.copy(scene.background as THREE.Color);floorMaterial.color.lerp(night?nightFloor:dayFloor,blend);
-  ambient.intensity+=((night?.48:2.1)-ambient.intensity)*blend;key.intensity+=((night?.8:5)-key.intensity)*blend;fill.intensity+=((night?1.4:2.4)-fill.intensity)*blend;lampLight.intensity+=((lampOn?7:0)-lampLight.intensity)*.15;lampBulb.emissiveIntensity=lampOn?2:0;worldLampLights.forEach(light=>{light.intensity=lampLight.intensity*.4;});sealMaterial.emissiveIntensity+=((lampOn?0:1.1)-sealMaterial.emissiveIntensity)*.07;sealMaterial.color.lerp(lampOn?sealDormant:sealAwake,.07);sealGlow.intensity+=((lampOn?0:.65)-sealGlow.intensity)*.08;
+  ambient.intensity+=((night?.48:2.1)-ambient.intensity)*blend;key.intensity+=((night?.8:5)-key.intensity)*blend;fill.intensity+=((night?1.4:2.4)-fill.intensity)*blend;lampLight.intensity+=((lampOn?7:0)-lampLight.intensity)*.15;lampBulb.emissiveIntensity=lampOn?2:0;worldLampLights.forEach(light=>{light.intensity=lampLight.intensity*.4;});sealLight.value+=((lampOn?0:1.25)-sealLight.value)*.07;sealMaterial.color.lerp(lampOn?sealDormant:sealAwake,.07);sealGlow.intensity+=((lampOn?0:.65)-sealGlow.intensity)*.08;
   const mugAge=(now-mugStart)/1000,mugWave=mugAge<1.6?Math.sin(Math.min(1,mugAge/1.6)*Math.PI):0;mug.position.y=.26+mugWave*.32;mug.rotation.z=-mugWave*.17;mug.rotation.y=mugWave*.6;
   steam.children.forEach((o,i)=>{const material=(o as THREE.Mesh).material as THREE.MeshBasicMaterial;material.opacity=Math.max(0,1-mugAge/5)*.55;o.position.y=motion?(time*.12+i*.1)% .25:0;});
   deskCard.position.y=1.23+(motion?Math.sin(time*.8)*.07:0);deskCard.rotation.z=-.13+(motion?Math.sin(time*.45)*.025:0);
