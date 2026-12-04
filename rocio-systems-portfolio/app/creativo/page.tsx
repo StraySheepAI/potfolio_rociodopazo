@@ -1,4 +1,4 @@
 import type { Metadata } from "next";
-import CreativeExhibition from "../components/CreativeExhibition";
-export const metadata: Metadata={title:"Rocío Dopazo · Espacio creativo",description:"Diseño gráfico, comunicación, narrativa y voz. Una selección de proyectos con propósito."};
-export default function CreativePortfolio(){return <CreativeExhibition/>;}
+import CreativeWorld from "../components/CreativeWorld";
+export const metadata: Metadata={title:"Rocío Dopazo · Espacio creativo",description:"Entrá por una computadora a un mundo creativo 3D. Experiencias, narrativa, voz y expresión de Rocío Dopazo · Vision Builder."};
+export default function CreativePortfolio(){return <CreativeWorld/>;}

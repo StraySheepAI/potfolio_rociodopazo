@@ -58,7 +58,7 @@ test('Academic experience and AI are stations in both rotating career maps',()=>
  assert.ok(pages.get('/proyectos').includes('OFFICINA · Oficina reconfigurable'));
  assert.ok(pages.get('/proyectos').includes('Taller de comunicación'));
  assert.ok(pages.get('/proyectos').includes('Automatización e IA · Grupo OMINT'));
- assert.ok(pages.get('/creativo').includes('https://www.rociodopazo.com/portfolio-creativo'));
+ assert.ok(pages.get('/creativo').includes('https://mpaflow.com/'));
 });
 
 test('Results and three capabilities lead the home, with a distinct graphic design exhibition',()=>{
@@ -70,6 +70,17 @@ test('Results and three capabilities lead the home, with a distinct graphic desi
  assert.ok(pages.get('/cv').includes('cuentas estratégicas recuperadas'));
  assert.ok(pages.get('/creativo').includes('lamadrid-german-pradas-2026.png'));
  assert.ok(!pages.get('/creativo').includes('data-station-count'));
- assert.ok(pages.get('/creativo').includes('Trabajo siguiente'));
+ assert.ok(pages.get('/creativo').includes('aria-label="Abrir programa Mundo creativo"'));
+ assert.ok(pages.get('/creativo').includes('VISION BUILDER'));
+ assert.ok(pages.get('/creativo').includes('id="creative-selection"'));
  assert.ok(pages.get('/').includes('ai-fluency-rocio-dopazo-2026.png'));
+});
+
+test('Creative entry has direct access and a concise route to consulting',()=>{
+ const html=pages.get('/creativo');
+ assert.ok(html.includes('data-creative-phase="computer"'));
+ assert.ok(html.includes('href="#creative-selection"'));
+ assert.ok(html.includes('href="mailto:rd@rociodopazo.com"'));
+ assert.ok(html.includes('https://www.linkedin.com/in/rociodopazo'));
+ assert.equal([...html.matchAll(/aria-label="Explorar (?:¡Qué Embole!|Historias que conectan · La Madrid|Voz, expresión y comunicación)"/g)].length,3);
 });
