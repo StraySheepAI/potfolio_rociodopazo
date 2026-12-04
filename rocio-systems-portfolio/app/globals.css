@@ -619,10 +619,6 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 #project-gallery{scroll-margin-top:95px}
 
 /* A direct photographic-portfolio link opens the gallery immediately. */
-main:has([id^="project-"]:target)>:not(.nav-shell):not(.cosmos):not(#portfolio-archive){display:none}
-main:has([id^="project-"]:target) .career-evidence{display:none}
-#portfolio-archive:has([id^="project-"]:target){padding-top:120px}
-#portfolio-archive:has([id^="project-"]:target)>.container>.projects-disclosure>summary{display:none}
 
 /* Preserve the original portrait-led home and link to each independent experience. */
 .entry-portals{width:min(1180px,calc(100% - 64px));margin:30px auto 50px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
