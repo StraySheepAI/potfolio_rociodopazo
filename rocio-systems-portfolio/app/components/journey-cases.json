@@ -178,5 +178,95 @@
       "es": "Dar operatividad a los project managers y diseñar herramientas de desarrollo que ampliaran las posibilidades de posicionamiento de productos en marketing.",
       "en": "Enable project managers to operate effectively and design development tools that expanded possibilities for product positioning in marketing."
     }
+  },
+  {
+    "id": "academic",
+    "organization": "FORMACIÓN ACADÉMICA E INVESTIGACIÓN",
+    "title": {
+      "es": "Formación, investigación y criterio sistémico",
+      "en": "Education, research and systems thinking"
+    },
+    "stages": [
+      {
+        "es": "Licenciatura en Ciencias Sociales y Humanidades con orientación en Políticas Públicas · Universidad Nacional de Quilmes.",
+        "en": "Degree in Social Sciences and Humanities with a concentration in Public Policy · UNQ."
+      },
+      {
+        "es": "Estudios de posgrado cursados: Gestión de la Tecnología y la Innovación · UNSAM, y Gobierno Local · UVQ.",
+        "en": "Postgraduate studies undertaken in Technology and Innovation Management · UNSAM, and Local Government · UVQ."
+      },
+      {
+        "es": "Más de seis años de investigación aplicada, trabajo de campo y análisis de instrumentos alternativos de financiamiento para gobiernos locales, como bonos y fideicomisos municipales.",
+        "en": "More than six years of applied research, fieldwork and analysis of alternative local government financing instruments, including municipal bonds and trusts."
+      },
+      {
+        "es": "Becas y subsidio SAI-2012 de la UNQ; publicaciones y presentaciones académicas. La investigación forma parte de la base de mi práctica organizacional.",
+        "en": "UNQ research scholarships and SAI-2012 grant; publications and academic presentations. Research is part of the foundation of my organizational practice."
+      }
+    ],
+    "challenge": {
+      "es": "Formación, investigación y criterio sistémico",
+      "en": "Education, research and systems thinking"
+    }
+  },
+  {
+    "id": "ai",
+    "organization": "INTELIGENCIA ARTIFICIAL · CLAUDE Y CHATGPT",
+    "title": {
+      "es": "Automatización de tareas con criterio humano",
+      "en": "Task automation with human judgment"
+    },
+    "stages": [
+      {
+        "es": "Automatización de tareas con Claude y ChatGPT como práctica actual, integrada al análisis, diseño y construcción de soluciones.",
+        "en": "Task automation with Claude and ChatGPT as an existing practice, integrated into analysis, design and solution building."
+      },
+      {
+        "es": "Primero comprendo el proceso y el propósito; después defino instrucciones, contexto, herramientas y puntos de revisión.",
+        "en": "I first understand the process and purpose, then define instructions, context, tools and review points."
+      },
+      {
+        "es": "Recupero la línea de trabajo de MPA Flow: arquitectura y orquestación, tareas y decisiones, conexión de información y supervisión humana.",
+        "en": "This continues MPA Flow work in architecture and orchestration, tasks and decisions, information connections and human oversight."
+      },
+      {
+        "es": "Certificado AI Fluency: Framework & Foundations · Anthropic · septiembre de 2026. Co-creadora y líder conceptual y funcional de SkillPath Flow, MVP reconocido con el 2.º premio en AI Weekend San Rafael 2026.",
+        "en": "AI Fluency: Framework & Foundations certificate · Anthropic · September 2026. Co-creator and conceptual and functional lead of SkillPath Flow, an MVP awarded 2nd prize at AI Weekend San Rafael 2026."
+      }
+    ],
+    "challenge": {
+      "es": "Automatización de tareas con criterio humano",
+      "en": "Task automation with human judgment"
+    }
+  },
+  {
+    "id": "continuous",
+    "organization": "FORMACIÓN CONTINUA · DESIGN THINKING",
+    "title": {
+      "es": "Aprender, ensayar y aplicar otra forma de pensar.",
+      "en": "Learn, experiment and apply a different way of thinking."
+    },
+    "stages": [
+      {
+        "es": "La formación continua conecta mi experiencia de gestión con nuevas herramientas de diseño, innovación y tecnología.",
+        "en": "Continuous learning connects my management experience with new design, innovation and technology tools."
+      },
+      {
+        "es": "Me formé en Design Thinking en EducacionIT en diciembre de 2019, en Introducción a UX y en Transformación Digital. Integro lo aprendido al análisis de necesidades, la formulación de alternativas y el diseño de experiencias.",
+        "en": "I trained in Design Thinking at EducacionIT in December 2019, Introduction to UX and Digital Transformation. I integrate this learning into needs analysis, alternative development and experience design."
+      },
+      {
+        "es": "Un repertorio de enfoques para comprender problemas, explorar posibilidades y convertir ideas en propuestas que puedan ponerse a prueba.",
+        "en": "A repertoire of approaches for understanding problems, exploring possibilities and turning ideas into testable proposals."
+      },
+      {
+        "es": "Design Thinking · EducacionIT · 18 horas · 2019",
+        "en": "Design Thinking · EducacionIT · 18 hours · 2019"
+      }
+    ],
+    "challenge": {
+      "es": "Aprender, ensayar y aplicar otra forma de pensar.",
+      "en": "Learn, experiment and apply a different way of thinking."
+    }
   }
 ]

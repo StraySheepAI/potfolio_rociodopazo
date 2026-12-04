@@ -4,13 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import s from "./journey.module.css";
 
-const photographs = ["/portfolio-licencias-quilmes.webp", "/portfolio-quilmes-taller.webp", "/portfolio-gcba-sistemas-procesos.webp", "/studio/portfolio-arbusta-equipo.webp", "/archive/equipo-omint-2021.jpg", "/archive/rd-consulting-web-2026.png"];
+const photographs:Record<string,string>={licences:"/portfolio-licencias-quilmes.webp",academic:"/portfolio-congreso-2014.webp",continuous:"/archive/rocio-design-thinking-2019.jpg",quilmes:"/portfolio-quilmes-taller.webp",support:"/portfolio-gcba-sistemas-procesos.webp",people:"/studio/portfolio-arbusta-equipo.webp",delivery:"/archive/equipo-omint-2021.jpg",architecture:"/archive/rd-consulting-web-2026.png"};
+
+// Uniform distance around a tall ellipse keeps adjacent stations apart on phones.
+const mobileArc = (()=>{const points=[{theta:0,length:0}];let length=0;for(let i=1;i<=720;i++){const theta=i/720*Math.PI*2,previous=(i-1)/720*Math.PI*2;length+=Math.hypot(.28*(Math.cos(theta)-Math.cos(previous)),Math.sin(theta)-Math.sin(previous));points.push({theta,length});}return points.map(point=>({...point,length:point.length/length}));})();
+function mobileTheta(progress:number){const fraction=((progress%1)+1)%1;const index=mobileArc.findIndex(point=>point.length>=fraction);if(index<=0)return 0;const a=mobileArc[index-1],b=mobileArc[index];return a.theta+(b.theta-a.theta)*(fraction-a.length)/(b.length-a.length);}
 
 export default function JourneyConstellation({ stations, active, traced, lang, onSelect }: {
   stations: { id: string; org: string; verb: { es: string; en: string } }[];
   active: number; traced: string[]; lang: "es" | "en"; onSelect: (index: number) => void;
 }) {
   const [angle, setAngle] = useState(0);
+  const [mobile,setMobile]=useState(false);
+  useEffect(()=>{const query=window.matchMedia("(max-width:700px)");const sync=()=>setMobile(query.matches);sync();query.addEventListener("change",sync);return()=>query.removeEventListener("change",sync);},[]);
   const [moving, setMoving] = useState(true);
   const [engaged, setEngaged] = useState(false);
   const drag = useRef<{ x: number; angle: number; moved: boolean } | null>(null);
@@ -36,13 +42,13 @@ export default function JourneyConstellation({ stations, active, traced, lang, o
   }
   function end() { suppressClick.current = Boolean(drag.current?.moved); drag.current = null; }
   return <div className={s.constellationWrap}>
-    <div className={s.constellation} onPointerEnter={() => setEngaged(true)} onPointerLeave={() => { setEngaged(false); if (!drag.current?.moved) drag.current = null; }} onFocusCapture={() => setEngaged(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setEngaged(false); }} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
+    <div className={s.constellation} data-station-count={stations.length} onPointerEnter={() => setEngaged(true)} onPointerLeave={() => { setEngaged(false); if (!drag.current?.moved) drag.current = null; }} onFocusCapture={() => setEngaged(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setEngaged(false); }} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
       <div className={s.cosmicRing} aria-hidden="true"/><div className={s.cosmicRingInner} aria-hidden="true"/>
       <div className={s.cosmicCore}><img src="/rd-consulting-symbol.png" alt="Símbolo auténtico de RD" width="896" height="592"/><p>{lang === "es" ? <>Una trayectoria.<br/><em>Sistemas que quedan.</em></> : <>One journey.<br/><em>Systems that last.</em></>}</p></div>
       {stations.map((station, index) => {
-        const theta = index / stations.length * Math.PI * 2 + angle * Math.PI / 180 - Math.PI / 2;
+        const theta = mobile ? mobileTheta(index/stations.length+angle/360-.25) : index / stations.length * Math.PI * 2 + angle * Math.PI / 180 - Math.PI / 2;
         return <button key={station.id} className={`${s.orbitStation} ${traced.includes(station.id) ? s.orbitTraced : ""}`} aria-pressed={active === index} aria-label={`${lang === "es" ? "Explorar" : "Explore"} ${station.org}: ${station.verb[lang]}`} onClick={() => onSelect(index)} style={{ "--x": Math.cos(theta), "--y": Math.sin(theta), "--tilt": `${Math.cos(theta) * 7}deg`, zIndex: Math.round((Math.sin(theta) + 1) * 5) + 3 } as CSSProperties}>
-          <span className={s.orbitPhoto}><img src={photographs[index]} alt="" loading="lazy" draggable={false}/><i aria-hidden="true">{traced.includes(station.id) ? "⚑" : "+"}</i></span><b>{station.verb[lang]}</b><small>{station.org}</small>
+          <span className={s.orbitPhoto}>{station.id==="ai"?<span className={s.credentialMini}><small>{lang==="es"?"CERTIFICACIÓN":"CERTIFICATE"}</small><strong>AI Fluency</strong><span>Anthropic · 2026</span></span>:<img src={photographs[station.id]} alt="" loading="lazy" draggable={false}/>}<i aria-hidden="true">{traced.includes(station.id) ? "⚑" : "+"}</i></span><b>{station.verb[lang]}</b><small>{station.org}</small>
         </button>;
       })}
     </div>

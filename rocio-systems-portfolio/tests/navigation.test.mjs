@@ -43,3 +43,20 @@ test('The home portrait and author phrases are retained and communication has th
  assert.equal([...communication.matchAll(/src="\/assets\/communication\/rocio-microfono-editorial.png"/g)].length,1);
  for(const route of ['/capacitacion','/comunicacion'])assert.ok(pages.get(route).includes('class="experience-path"'));
 });
+
+test('Academic experience and AI are stations in both rotating career maps',()=>{
+ for(const route of ['/','/recorrido']){
+  const labels=[...pages.get(route).matchAll(/<button\b[^>]*aria-label="Explorar ([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(labels.length,9,`${route}: the rotating map must have nine stations`);
+  assert.ok(labels.includes('Formación e investigación: Investigar'));
+  assert.ok(labels.includes('Inteligencia artificial: Automatizar'));
+  assert.ok(pages.get(route).includes('AI Fluency'));
+  assert.ok(labels.includes('Formación continua e innovación: Innovar'));
+  assert.ok(pages.get(route).includes('/archive/rocio-design-thinking-2019.jpg'));
+ }
+ assert.ok(!pages.get('/creativo').includes('Oficina reconfigurable'));
+ assert.ok(pages.get('/proyectos').includes('OFFICINA · Oficina reconfigurable'));
+ assert.ok(pages.get('/proyectos').includes('Taller de comunicación'));
+ assert.ok(pages.get('/proyectos').includes('Automatización e IA · Grupo OMINT'));
+ assert.ok(pages.get('/creativo').includes('https://www.rociodopazo.com/portfolio-creativo'));
+});

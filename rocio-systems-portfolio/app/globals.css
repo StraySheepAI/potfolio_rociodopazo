@@ -658,3 +658,7 @@ body .hero,body .integrated-home .hero{padding-top:48px!important;min-height:680
 }
 @media(max-width:430px){.portfolio-identity>span{font-size:20px}.portfolio-identity img{width:68px;height:54px}.portfolio-utilities{gap:5px}.portfolio-utilities>button,.portfolio-utilities>a{min-width:34px;height:36px;padding:8px}.portfolio-header-top{width:calc(100% - 24px);gap:5px}}
 @media(max-width:360px){.portfolio-identity>span{font-size:18px}.portfolio-identity img{width:61px}.portfolio-utilities>button,.portfolio-utilities>a{min-width:32px}.portfolio-mobile-menu:not([hidden]){padding-inline:15px}.portfolio-mobile-primary a{font-size:15px;padding:13px}}
+
+.project-concept-visual{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:30px;text-align:center;background:radial-gradient(ellipse at top right,#9a6ae02b,transparent 70%),#1a0826!important;font:400 32px/1.1 Georgia,serif;color:#c9bcc8!important}.project-concept-visual small{font:400 12px/1.5 Arial,sans-serif;letter-spacing:.08em;color:#d65a9f}.project-concept-visual>span{font-size:28px;color:#967b45}
+
+.project-dialog-images>.project-concept-visual{min-height:380px;height:100%}
