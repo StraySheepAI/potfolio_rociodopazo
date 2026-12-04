@@ -76,9 +76,6 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  deskInteractive("book",deskBook);
  const lamp=new THREE.Group();lamp.position.set(2.65,0,-.9);intro.add(lamp);cyl(.34,.07,gold,lamp,[0,.05,0]);cyl(.035,1.65,gold,lamp,[0,.85,0]);const shade=mesh(new THREE.ConeGeometry(.38,.36,48,1,true),pinkMat,lamp,[0,1.63,0]);const lampBulb=new THREE.MeshStandardMaterial({color:0xffe9ca,emissive:0xffd7b3,emissiveIntensity:2});sphere(.12,lampBulb,lamp,[0,1.51,0]);
  const lampLight=new THREE.PointLight(0xffd4a4,7,6,2);lampLight.position.set(0,1.35,0);lamp.add(lampLight);deskInteractive("lamp",lamp);
- const secret=new THREE.Group();intro.add(secret);secret.position.set(-2.1,1.35,-1.1);secret.visible=false;
- const secretStar=mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshStandardMaterial({color:"#d6b0fa",emissive:"#aa65dc",emissiveIntensity:1.6,metalness:.4}),secret);
- const secretLabel=mesh(new THREE.PlaneGeometry(1.12,.56),new THREE.MeshBasicMaterial({map:textTexture("EVIGILA","OTRA FORMA DE MIRAR"),toneMapped:false}),secret,[0,-.55,0]);deskInteractive("symbols",secret);
  const mug=new THREE.Group();mug.position.set(2.55,.26,.75);intro.add(mug);cyl(.21,.35,lavender,mug);cyl(.215,.025,gold,mug,[0,.18,0]);cyl(.18,.018,mat("#392032",.1,.25),mug,[0,.2,0]);const handle=mesh(new THREE.TorusGeometry(.13,.035,12,32),gold,mug,[.23,.02,0]);handle.rotation.y=Math.PI/2;deskInteractive("mug",mug);
  const steam=new THREE.Group();mug.add(steam);for(let i=0;i<3;i++){const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.08+i*.08,.24,0),new THREE.Vector3(-.13+i*.09,.42,.02),new THREE.Vector3(.03+i*.07,.63,0),new THREE.Vector3(-.05+i*.08,.85,.03)]);mesh(new THREE.TubeGeometry(curve,24,.009,5,false),new THREE.MeshBasicMaterial({color:"#edd7f6",transparent:true,opacity:0}),steam);}
  const world=new THREE.Group();world.visible=false;scene.add(world);
@@ -119,6 +116,15 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  const sparks:THREE.Mesh[]=[];for(let i=0;i<24;i++){const a=i*2.3999,r=1.5+(i%6)*.55;const spark=sphere(.018+i%3*.006,i%2?gold:pinkMat,world,[Math.cos(a)*r,.7+(i%7)*.37,Math.sin(a)*r*.65]);spark.userData.y=spark.position.y;sparks.push(spark);}
  const star=mesh(new THREE.OctahedronGeometry(.24),gold,world,[-1.1,2.9,-1.4]);
  const dayBackground=new THREE.Color("#eee4ed"),nightBackground=new THREE.Color("#1b102c"),dayFloor=new THREE.Color("#e4d8e6"),nightFloor=new THREE.Color("#281733");
+ // The original MPA ark sits beneath Vision Builder. Its seal lights up in darkness.
+ const worldLamp=lamp.clone(true);worldLamp.position.set(1.45,0,-1.25);worldLamp.scale.setScalar(.72);world.add(worldLamp);
+ const worldLampLights:THREE.PointLight[]=[];worldLamp.traverse(o=>{if(o instanceof THREE.Mesh){o.userData.id="lamp";selects.push(o);}if(o instanceof THREE.PointLight)worldLampLights.push(o);});
+ const arca=new THREE.Group();world.add(arca);arca.position.set(0,.88,-.72);
+ const arcaBody=mesh(new THREE.CylinderGeometry(.60,.60,.24,8),gold,arca);arcaBody.rotation.x=Math.PI/2;arcaBody.rotation.y=Math.PI/8;
+ const arcaMap=texture("/archive/mpa-arca-original.png");const arcaMaterial=new THREE.MeshStandardMaterial({map:arcaMap,transparent:true,alphaTest:.03,roughness:.55,metalness:.25});mesh(new THREE.PlaneGeometry(1.42,1.42),arcaMaterial,arca,[0,0,.15]);
+ const sealMap=texture("/archive/mpa-symbol-original.png");const sealMaterial=new THREE.MeshStandardMaterial({map:sealMap,emissiveMap:sealMap,emissive:0xffffff,emissiveIntensity:.08,transparent:true,alphaTest:.02,roughness:.3,metalness:.3});mesh(new THREE.PlaneGeometry(.43,.43),sealMaterial,arca,[0,.025,.17]);
+ const sealGlow=new THREE.PointLight(0xdcb979,0,2.2,2);sealGlow.position.set(0,.1,.5);arca.add(sealGlow);interactive("arca",arca);
+ cyl(.53,.09,plum,world,[0,.12,-.72]);cyl(.55,.025,gold,world,[0,.18,-.72]);
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let phase:ScenePhase="computer",motion=!reduced,hover:DeskTarget|null=null,progress=0,start=0,azimuth=0,targetAzimuth=0,last=0,raf=0,dragging=false,dragStart={x:0,y:0},moved=false,visible=true;
  function hit(event:PointerEvent){const r=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const list=phase==="computer"?[screen,...deskObjects]:selects;return raycaster.intersectObjects(list,false).find(({object})=>{for(let parent:THREE.Object3D|null=object;parent;parent=parent.parent)if(!parent.visible)return false;return true;});}
  function hoverChange(id:DeskTarget|null){if(id!==hover){hover=id;options.onHover(id);renderer.domElement.style.cursor=id?"pointer":phase==="world"?"grab":"default";}}
@@ -129,10 +135,10 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
    if(program){if(x>1395&&x<1480&&y>90&&y<180)closeProgram();else if(x>760&&x<1280&&y>535&&y<620)options.onSelect(program);}
    else{const icon=icons.find(i=>x>i.x-20&&x<i.x+205&&y>i.y-15&&y<i.y+200);if(icon?.id==="screen")enter();else if(icon)openProgram(icon.id);}
   }else{const id=intersection.object.userData.id as DeskTarget;if(id==="lamp")toggleLamp();else if(id==="mug")touchMug();else if(id!=="screen")options.onSelect(id);}
- }else options.onSelect(intersection.object.userData.id);}
+ }else{const id=intersection.object.userData.id as DeskTarget;if(id==="lamp")toggleLamp();else if(id==="mug")touchMug();else options.onSelect(id as CreativeId);}}
  function openProgram(id:CreativeId){program=id;drawDesktop();options.onProgram(id);}
  function closeProgram(){program=null;drawDesktop();options.onProgram(null);}
- function toggleLamp(){lampOn=!lampOn;secret.visible=!lampOn;options.onLamp(lampOn);}
+ function toggleLamp(){lampOn=!lampOn;options.onLamp(lampOn);}
  function touchMug(){mugStart=performance.now();options.onMug();}
  function enter(){if(phase!=="computer")return;phase="entering";start=performance.now();closeProgram();options.onPhase(phase);hoverChange(null);}
  function back(){phase="computer";progress=0;intro.visible=true;world.visible=false;targetAzimuth=0;options.onPhase(phase);}
@@ -145,11 +151,11 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
   if(phase==="entering"){progress=Math.min(1,(now-start)/(reduced?200:1700));if(progress>.48){intro.visible=false;world.visible=true;}if(progress===1){phase="world";options.onPhase(phase);}}
   if(phase==="computer"||phase==="entering"&&progress<.48){const p=phase==="entering"?progress/.48:0;const ease=p*p*(3-2*p);const from=new THREE.Vector3(mobile?6:6.1,mobile?4.5:4.3,mobile?11:8.7),to=new THREE.Vector3(.25,1.5,-.15);camera.position.lerpVectors(from,to,ease);camera.lookAt(new THREE.Vector3(mobile?0:-.75,1,0).lerp(new THREE.Vector3(.25,1.45,-.95),ease));laptop.rotation.y=-.13+(motion?Math.sin(time*.3)*.035:0);}
   else{let distance=mobile?15.8:11.2;if(phase==="entering"){const p=(progress-.48)/.52;distance*=.55+.45*(1-Math.pow(1-p,3));world.scale.setScalar(.65+.35*(1-Math.pow(1-p,3)));}else world.scale.setScalar(1);const a=.47+azimuth;camera.position.set(Math.sin(a)*distance, distance*.52,Math.cos(a)*distance);camera.lookAt(0,.8,0);}
-  const night=phase==="computer"&&!lampOn;
+  const night=!lampOn;
   const blend=.06;scene.background=(scene.background as THREE.Color).lerp(night?nightBackground:dayBackground,blend);(scene.fog as THREE.Fog).color.copy(scene.background as THREE.Color);floorMaterial.color.lerp(night?nightFloor:dayFloor,blend);
-  ambient.intensity+=((night?.48:2.1)-ambient.intensity)*blend;key.intensity+=((night?.8:5)-key.intensity)*blend;fill.intensity+=((night?1.4:2.4)-fill.intensity)*blend;lampLight.intensity+=((lampOn?7:0)-lampLight.intensity)*.15;lampBulb.emissiveIntensity=lampOn?2:0;
+  ambient.intensity+=((night?.48:2.1)-ambient.intensity)*blend;key.intensity+=((night?.8:5)-key.intensity)*blend;fill.intensity+=((night?1.4:2.4)-fill.intensity)*blend;lampLight.intensity+=((lampOn?7:0)-lampLight.intensity)*.15;lampBulb.emissiveIntensity=lampOn?2:0;worldLampLights.forEach(light=>{light.intensity=lampLight.intensity*.4;});sealMaterial.emissiveIntensity+=((lampOn?.08:1.25)-sealMaterial.emissiveIntensity)*.07;sealGlow.intensity+=((lampOn?0:.65)-sealGlow.intensity)*.08;
   const mugAge=(now-mugStart)/1000,mugWave=mugAge<1.6?Math.sin(Math.min(1,mugAge/1.6)*Math.PI):0;mug.position.y=.26+mugWave*.32;mug.rotation.z=-mugWave*.17;mug.rotation.y=mugWave*.6;
-  steam.children.forEach((o,i)=>{const material=(o as THREE.Mesh).material as THREE.MeshBasicMaterial;material.opacity=Math.max(0,1-mugAge/5)*.55;o.position.y=motion?(time*.12+i*.1)% .25:0;});secretStar.rotation.y=motion?time*.4:0;
+  steam.children.forEach((o,i)=>{const material=(o as THREE.Mesh).material as THREE.MeshBasicMaterial;material.opacity=Math.max(0,1-mugAge/5)*.55;o.position.y=motion?(time*.12+i*.1)% .25:0;});
   bookCover.rotation.y+=((hover==="book"?-.30:0)-bookCover.rotation.y)*.08;
   animated.forEach(({group,base,offset})=>{const over=group.userData.id===hover;const scale=over?1.055:1;group.scale.lerp(new THREE.Vector3(scale,scale,scale),.1);group.position.y=base.y+(motion?Math.sin(time*.9+offset)*.055:0)+(over?.045:0);});sparks.forEach((spark,i)=>{spark.position.y=spark.userData.y+(motion?Math.sin(time*.5+i)*.12:0);});if(motion)star.rotation.y=time*.3;renderer.render(scene,camera);
  }

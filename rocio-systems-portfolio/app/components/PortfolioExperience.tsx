@@ -47,5 +47,5 @@ export default function PortfolioExperience({children}: {children: ReactNode}) {
   useEffect(() => { const requested = new URLSearchParams(window.location.search).get("lang"), saved = window.localStorage.getItem("mpa-lang"); const initial = requested || saved; if(initial === "es" || initial === "en")setLanguage(initial); }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   function setLang(next: Lang) { setLanguage(next); window.localStorage.setItem("mpa-lang", next); }
-  return <ExperienceContext.Provider value={{lang, setLang, sound, waiting, unavailable, toggleSound, chime}}><audio ref={audioRef} id="portfolio-soundtrack" src="/audio/trama.m4a" loop preload="none" hidden aria-hidden="true" data-state={sound ? "playing" : waiting ? "waiting" : "off"}/><PortfolioHeader/>{children}</ExperienceContext.Provider>;
+  return <ExperienceContext.Provider value={{lang, setLang, sound, waiting, unavailable, toggleSound, chime}}><audio ref={audioRef} id="portfolio-soundtrack" src="/audio/destello.m4a" loop preload="none" hidden aria-hidden="true" data-state={sound ? "playing" : waiting ? "waiting" : "off"}/><PortfolioHeader/>{children}</ExperienceContext.Provider>;
 }
