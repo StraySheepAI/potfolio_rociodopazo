@@ -211,6 +211,12 @@ export default function Home(){
 ];
   const chapter=chapters[storyStep];
   useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("lang");const saved=window.localStorage.getItem("mpa-lang");const initial=requested==="en"||requested==="es"?requested:saved;if(initial==="en"||initial==="es"){setLang(initial);document.documentElement.lang=initial;window.localStorage.setItem("mpa-lang",initial)}},[]);
+  useEffect(()=>{
+    if(window.location.hash!=="#project-gallery")return;
+    let active=true;
+    void document.fonts.ready.then(()=>{if(active)document.getElementById("project-gallery")?.scrollIntoView({behavior:"instant",block:"start"});});
+    return()=>{active=false;};
+  },[]);
   const changeLanguage=(next:Lang)=>{setLang(next);window.localStorage.setItem("mpa-lang",next);document.documentElement.lang=next};
   return <main>
     <div className="cosmos" aria-hidden="true"><span className="nebula n1"/><span className="nebula n2"/><span className="stars"/></div>

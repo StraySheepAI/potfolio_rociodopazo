@@ -617,3 +617,9 @@ a.flow-brand:focus-visible{outline:2px solid var(--gold);outline-offset:8px}
 #portfolio-archive.home-full-work{display:block;scroll-margin-top:95px}
 
 #project-gallery{scroll-margin-top:95px}
+
+/* A direct photographic-portfolio link opens the gallery immediately. */
+main:has(#project-gallery:target)>:not(.nav-shell):not(.cosmos):not(#portfolio-archive){display:none}
+main:has(#project-gallery:target) .career-evidence{display:none}
+#portfolio-archive:has(#project-gallery:target){padding-top:120px}
+#portfolio-archive:has(#project-gallery:target)>.container>.projects-disclosure>summary{display:none}
