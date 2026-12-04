@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import type { CSSProperties, PointerEvent } from "react";
+import JourneyConstellation from "./JourneyConstellation";
 import sourceCases from "./journey-cases.json";
 import s from "./journey.module.css";
 
@@ -48,14 +50,36 @@ const stops: Stop[] = [
 export default function SystemsJourney({ lang, mode, onModeChange, onSound }: { lang: Lang; mode: "read" | "explore"; onModeChange: (mode: "read" | "explore") => void; onSound: (index: number) => void }) {
   const [active, setActive] = useState(0);
   const [phase, setPhase] = useState(0);
+  const [linked, setLinked] = useState<number[]>([]);
+  const [nodeDrag, setNodeDrag] = useState<{index:number;x:number;y:number}|null>(null);
+  const nodeStart = useRef<{x:number;y:number;moved:boolean}|null>(null);
   const [traced, setTraced] = useState<string[]>([]);
   const current = stops[active];
   const detail = sourceCases.find(c => c.id === current.id)!;
   const t = (copy: Copy) => copy[lang];
   const labels = lang === "es" ? ["El contexto", "Mi decisión", "Lo que quedó"] : ["The context", "My decision", "What remained"];
   function scrollToChapter() { window.requestAnimationFrame(() => document.getElementById("chapter-title")?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })); }
-  function select(index: number, scroll = false) { setActive(index); setPhase(0); onSound(index); if (scroll) scrollToChapter(); }
-  function reveal(next: number) { setPhase(next); if (next === 2) setTraced(previous => previous.includes(current.id) ? previous : [...previous, current.id]); onSound(next + active); }
+  function select(index: number, scroll = false) { setActive(index); setPhase(0); setLinked([]); setNodeDrag(null); onSound(index); if (scroll) scrollToChapter(); }
+  function reveal(next: number) { setPhase(next); setLinked(next > 0 ? [0,1,2,3] : []); if (next === 2) setTraced(previous => previous.includes(current.id) ? previous : [...previous, current.id]); onSound(next + active); }
+  function connectNode(index: number) {
+    const next = linked.includes(index) ? linked : [...linked, index];
+    setLinked(next); setPhase(next.length === 4 ? 2 : 1); onSound(index);
+    if (next.length === 4) setTraced(previous => previous.includes(current.id) ? previous : [...previous, current.id]);
+  }
+  function dragNode(event: PointerEvent<HTMLButtonElement>, index: number) {
+    if (!nodeStart.current) return;
+    const x = event.clientX - nodeStart.current.x, y = event.clientY - nodeStart.current.y;
+    if (Math.hypot(x,y) > 5) { nodeStart.current.moved = true; setNodeDrag({index,x,y}); }
+  }
+  function dropNode(event: PointerEvent<HTMLButtonElement>, index: number) {
+    const moved = nodeStart.current?.moved;
+    if (moved) {
+      const diagram = event.currentTarget.parentElement!.getBoundingClientRect();
+      const centerX = diagram.left + diagram.width * .5, centerY = diagram.top + diagram.height * .4722;
+      if (Math.hypot(event.clientX-centerX,event.clientY-centerY) < diagram.width*.22) connectNode(index);
+    }
+    setNodeDrag(null); nodeStart.current = moved ? {x:0,y:0,moved:true} : null;
+  }
   return <section id="journey" className={s.journey} aria-labelledby="journey-title">
     <div className={s.heading}>
       <div><p className={s.kicker}>{lang === "es" ? "EL HILO DE MI TRAYECTORIA" : "THE THREAD THROUGH MY CAREER"}</p><h2 id="journey-title">{lang === "es" ? <>Conectar. Transformar.<br/><em>Dejar capacidad.</em></> : <>Connect. Transform.<br/><em>Build capability.</em></>}</h2></div>
@@ -71,15 +95,17 @@ export default function SystemsJourney({ lang, mode, onModeChange, onSound }: { 
       <div className={s.quickLinks}><Link href="/cv">{lang === "es" ? "Ver CV y experiencia completa" : "View CV and full experience"}</Link><Link href="/portfolio#cases">{lang === "es" ? "Ir a los casos documentados" : "Go to documented cases"}</Link></div>
     </div> : <div className={s.explorer}>
       <div className={s.mapTop}><p>{lang === "es" ? "Elegí cualquier estación. Mirá el contexto, descubrí mi decisión y observá qué cambió." : "Choose any station. See the context, discover my decision and observe what changed."}</p><Link href="/cv">{lang === "es" ? "Ir directo al CV" : "Go straight to CV"}</Link></div>
-      <nav className={s.route} aria-label={lang === "es" ? "Estaciones de la trayectoria" : "Career stations"}>{stops.map((stop, index) => <button key={stop.id} className={`${s.station} ${traced.includes(stop.id) ? s.traced : ""}`} aria-pressed={active === index} onClick={() => select(index)}><span className={s.stationMark} aria-hidden="true">{traced.includes(stop.id) ? "✦" : "◇"}</span><b>{t(stop.verb)}</b><span>{stop.org}</span>{traced.includes(stop.id) && <small>{lang === "es" ? "Capacidad descubierta" : "Capability explored"}</small>}</button>)}</nav>
+      <JourneyConstellation stations={stops} active={active} traced={traced} lang={lang} onSelect={index => select(index,true)}/>
+      <nav className={s.stationIndex} aria-label={lang === "es" ? "Acceso directo a cada historia" : "Go directly to a story"}>{stops.map((stop,index)=><button key={stop.id} aria-pressed={active===index} onClick={()=>select(index,true)}>{stop.org}{traced.includes(stop.id) && " ✦"}</button>)}</nav>
       <article className={s.chapter} aria-labelledby="chapter-title">
         <div className={s.chapterHead}><p>{current.org} <span>· {lang === "es" ? current.period : ["Origins · Public sector", "Institutional design", "2016–2018 · Digitization", "2018–2019 · Leadership", "2019–2026 · IT Delivery", "2026 · Independent practice"][active]}</span></p><h3 id="chapter-title">{t(current.title)}</h3></div>
         <div className={s.chapterBody}>
           <figure className={`${s.system} ${phase > 0 ? s.connected : ""} ${phase === 2 ? s.installed : ""}`} aria-label={lang === "es" ? `Representación conceptual: ${labels[phase]}` : `Conceptual representation: ${labels[phase]}`}>
-            <div className={s.diagram}><svg viewBox="0 0 500 360" aria-hidden="true"><path className={s.topology} d="M90 75 Q250 5 410 75 M90 75 Q20 240 150 280 M410 75 Q480 240 350 280 M150 280 Q250 345 350 280"/><path className={s.connections} d="M90 75 L250 170 L410 75 M150 280 L250 170 L350 280"/>{phase === 2 && <g className={s.pulses}><circle r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M90 75 L250 170 L350 280"/></circle><circle r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M410 75 L250 170 L150 280"/></circle></g>}</svg>
-              {current.nodes[lang].map((node, index) => <div key={node} className={`${s.node} ${s[`node${index}`]}`}><i aria-hidden="true"/><span>{node}</span></div>)}
-              <div className={s.core}><span aria-hidden="true">{phase === 0 ? "?" : "✦"}</span><b>{phase === 0 ? (lang === "es" ? "¿Qué falta conectar?" : "What needs connecting?") : phase === 1 ? (lang === "es" ? "Mi intervención" : "My intervention") : (lang === "es" ? "Capacidad instalada" : "Capability built")}</b></div>
-            </div><figcaption>{lang === "es" ? "Esquema conceptual del caso · no es una medición en tiempo real" : "Conceptual case diagram · not a real-time measurement"}</figcaption>
+            <div className={s.diagram}>
+              <svg viewBox="0 0 500 360" aria-hidden="true"><defs><linearGradient id="journey-gold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#80501f"/><stop offset=".4" stopColor="#ffdc73"/><stop offset=".55" stopColor="#fff2b2"/><stop offset="1" stopColor="#a46d25"/></linearGradient></defs><path className={s.topology} d="M90 75 Q250 5 410 75 M90 75 Q20 240 150 280 M410 75 Q480 240 350 280 M150 280 Q250 345 350 280"/>{["M90 75 L250 170","M410 75 L250 170","M150 280 L250 170","M350 280 L250 170"].map((path,index)=><path key={path} className={`${s.connection} ${linked.includes(index)?s.liveConnection:""}`} d={path}/>)}{phase === 2 && <g className={s.pulses}><circle r="4"><animateMotion dur="3s" repeatCount="indefinite" path="M90 75 L250 170 L350 280"/></circle><circle r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M410 75 L250 170 L150 280"/></circle></g>}</svg>
+              {current.nodes[lang].map((node, index) => <button key={node} className={`${s.node} ${s[`node${index}`]} ${linked.includes(index)?s.linkedNode:""}`} aria-pressed={linked.includes(index)} aria-label={`${lang==="es"?"Conectar":"Connect"} ${node}`} style={nodeDrag?.index===index?{"--drag-x":`${nodeDrag.x}px`,"--drag-y":`${nodeDrag.y}px`} as CSSProperties:undefined} onPointerDown={event=>{event.currentTarget.setPointerCapture(event.pointerId);nodeStart.current={x:event.clientX,y:event.clientY,moved:false};}} onPointerMove={event=>dragNode(event,index)} onPointerUp={event=>dropNode(event,index)} onPointerCancel={()=>{setNodeDrag(null);nodeStart.current=null;}} onClick={()=>{if(nodeStart.current?.moved){nodeStart.current=null;return;}connectNode(index);}}><i aria-hidden="true"/><span>{node}</span></button>)}
+              <button className={s.core} onClick={()=>reveal(phase===2?0:phase+1)} aria-label={lang==="es"?"Transformar el sistema":"Transform the system"}><span aria-hidden="true"><img src="/rd-consulting-symbol.png" alt="" width="896" height="592"/></span><b>{phase === 0 ? (lang === "es" ? "¿Qué falta conectar?" : "What needs connecting?") : phase === 1 ? (lang === "es" ? "Articulando el sistema" : "Connecting the system") : (lang === "es" ? "Capacidad instalada" : "Capability built")}</b></button>
+            </div><figcaption>{lang === "es" ? "Tocá o arrastrá cada elemento hacia RD para articular el sistema." : "Tap or drag each element toward RD to connect the system."}</figcaption>
           </figure>
           <div className={s.story}>
             <div className={s.phases} aria-label={lang === "es" ? "Momentos del caso" : "Case stages"}>{labels.map((label, index) => <button key={label} aria-pressed={phase === index} onClick={() => reveal(index)}>{label}</button>)}</div>
@@ -89,7 +115,7 @@ export default function SystemsJourney({ lang, mode, onModeChange, onSound }: { 
         </div>
         <details key={current.id} className={s.research}><summary>{lang === "es" ? "Investigar el caso: lectura, intervención y alcance" : "Investigate the case: analysis, intervention and scope"}</summary><div>{detail.stages.map((stage, index) => <div key={index}><h4>{(lang === "es" ? ["El punto de partida", "Lo que observé", "Lo que hice", "Alcance y resultados"] : ["Starting point", "What I observed", "What I did", "Scope and outcomes"])[index]}</h4><p>{t(stage)}</p></div>)}<Link href="/portfolio#cases">{lang === "es" ? "Consultar todos los casos y sus fuentes" : "See all cases and sources"}</Link></div></details>
       </article>
-      <div className={s.legacyShelf} aria-live="polite"><p className={s.kicker}>{lang === "es" ? "LA HUELLA DEL RECORRIDO" : "THE TRAIL THROUGH THE JOURNEY"}</p>{traced.length ? <div>{stops.filter(stop => traced.includes(stop.id)).map(stop => <button key={stop.id} onClick={() => { setActive(stops.indexOf(stop)); setPhase(2); scrollToChapter(); }}><span aria-hidden="true">✦</span>{stop.nodes[lang][3]}<small>{stop.org}</small></button>)}</div> : <p>{lang === "es" ? "Cada capacidad que explores quedará visible acá mientras avanzás. Podés recorrer los casos en cualquier orden." : "Each capability you explore will remain visible here as you move forward. Visit cases in any order."}</p>}</div>
+      <div className={s.legacyShelf} aria-live="polite"><p className={s.kicker}>{lang === "es" ? "LA HUELLA DEL RECORRIDO" : "THE TRAIL THROUGH THE JOURNEY"}</p>{traced.length ? <div>{stops.filter(stop => traced.includes(stop.id)).map(stop => <button key={stop.id} onClick={() => { setActive(stops.indexOf(stop)); setPhase(2); setLinked([0,1,2,3]); scrollToChapter(); }}><span aria-hidden="true">✦</span>{stop.nodes[lang][3]}<small>{stop.org}</small></button>)}</div> : <p>{lang === "es" ? "Cada capacidad que explores quedará visible acá mientras avanzás. Podés recorrer los casos en cualquier orden." : "Each capability you explore will remain visible here as you move forward. Visit cases in any order."}</p>}</div>
       <button className={s.backRead} onClick={() => onModeChange("read")}>{lang === "es" ? "Volver a la lectura breve" : "Return to the brief overview"}</button>
     </div>}
   </section>;
