@@ -4,7 +4,7 @@ import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 import type {CreativeId} from "./creative-world-data";
 export type ScenePhase="computer"|"entering"|"world";
 export type DeskTarget=CreativeId|"screen"|"lamp"|"mug";
-export type SceneAPI={openProgram:(id:CreativeId)=>void;closeProgram:()=>void;toggleLamp:()=>void;touchMug:()=>void;enter:()=>void;back:()=>void;setMotion:(value:boolean)=>void;rotate:(direction:number)=>void;dispose:()=>void};
+export type SceneAPI={openProgram:(id:CreativeId)=>void;closeProgram:()=>void;toggleLamp:()=>void;touchMug:()=>void;enter:()=>void;back:()=>void;setMusicPlaying:(value:boolean)=>void;setMotion:(value:boolean)=>void;rotate:(direction:number)=>void;dispose:()=>void};
 type Options={onPhase:(phase:ScenePhase)=>void;onSelect:(id:CreativeId)=>void;onHover:(id:DeskTarget|null)=>void;onProgram:(id:CreativeId|null)=>void;onLamp:(on:boolean)=>void;onMug:()=>void;onReady:()=>void;onError:()=>void};
 export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,28 +45,28 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  const screenCanvas=document.createElement("canvas");screenCanvas.width=1600;screenCanvas.height=920;const ctx=screenCanvas.getContext("2d")!;
  const screenTexture=new THREE.CanvasTexture(screenCanvas);screenTexture.colorSpace=THREE.SRGBColorSpace;textures.push(screenTexture);
  const screen=mesh(new THREE.PlaneGeometry(3.28,1.86),new THREE.MeshBasicMaterial({map:screenTexture,toneMapped:false}),lid,[0,1.19,.108]);screen.castShadow=false;
- let program:CreativeId|null=null,lampOn=true,mugStart=-10000;
+ let program:CreativeId|null=null,lampOn=true,musicPlaying=false,mugStart=-10000;
  const deskObjects:THREE.Object3D[]=[];
  function deskInteractive(id:DeskTarget,group:THREE.Object3D){group.traverse(o=>{if(o instanceof THREE.Mesh){o.userData.id=id;deskObjects.push(o);}});}
  const icons=[
   {name:"Mundo creativo",sub:"ABRIR EXPERIENCIA",x:90,y:145,color:"#967b45",id:"screen"},
   {name:"Libro y mundos",sub:"NARRATIVA",x:345,y:145,color:"#ad70c7",id:"book"},
   {name:"Experiencias",sub:"DISEÑO + COMUNICACIÓN",x:600,y:145,color:"#d65a9f",id:"experience"},
-  {name:"Voz y expresión",sub:"INTERPRETACIÓN",x:90,y:435,color:"#d65a9f",id:"voice"},
+  {name:"Música",sub:"COMPOSICIÓN · MPA",x:90,y:435,color:"#d65a9f",id:"music"},
   {name:"Símbolos",sub:"UNIVERSOS VISUALES",x:345,y:435,color:"#9162aa",id:"symbols"},
-  {name:"Créditos",sub:"DETRÁS DE LA IDEA",x:600,y:435,color:"#967b45",id:"credits"}
+  {name:"Voz y expresión",sub:"INTERPRETACIÓN",x:600,y:435,color:"#967b45",id:"voice"}
  ] as const;
  const previewImages:Partial<Record<CreativeId,HTMLImageElement>>={};
- for(const [id,src] of Object.entries({book:"/studio/que-embole-book-cover-v14.webp",experience:"/archive/lamadrid-german-pradas-2026.png",voice:"/archive/rocio-voz-interpretacion.jpg",symbols:"/archive/evigila-card-original.png"})){const img=new Image();img.onload=()=>{if(program===id)drawDesktop();};img.src=src;previewImages[id as CreativeId]=img;}
+ for(const [id,src] of Object.entries({book:"/studio/que-embole-book-cover-v14.webp",experience:"/archive/lamadrid-german-pradas-2026.png",voice:"/archive/rocio-voz-interpretacion.jpg",symbols:"/archive/evigila-card-original.png",music:"/archive/magia-para-atrevidos-evigela-epa.jpg"})){const img=new Image();img.onload=()=>{if(program===id)drawDesktop();};img.src=src;previewImages[id as CreativeId]=img;}
  const logo=new Image();logo.onload=()=>drawDesktop();logo.src="/rd-consulting-symbol.png";
  function drawDesktop(){const grad=ctx.createLinearGradient(0,0,1600,920);grad.addColorStop(0,"#190b2b");grad.addColorStop(.6,"#492255");grad.addColorStop(1,"#8b447f");ctx.fillStyle=grad;ctx.fillRect(0,0,1600,920);ctx.strokeStyle="#d89dcc33";ctx.lineWidth=2;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(1100,460,430+i*100,260+i*60,-.5,0,Math.PI*2);ctx.stroke();}ctx.fillStyle="#10091dcc";ctx.fillRect(0,0,1600,55);ctx.fillStyle="#cfbdcf";ctx.font="20px Arial";ctx.fillText("RD  /  Creative OS",30,36);ctx.textAlign="right";ctx.fillText("VISIÓN · EXPERIENCIA · EXPRESIÓN",1570,36);ctx.textAlign="left";
  if(logo.complete&&logo.naturalWidth)ctx.drawImage(logo,1005,160,320,212);ctx.fillStyle="#f4dff0";ctx.font="72px Georgia";ctx.fillText("Un mundo",870,485);ctx.fillText("por abrir.",870,570);ctx.font="24px Arial";ctx.fillStyle="#d9b8d8";ctx.fillText("Rocío Dopazo · Vision Builder",875,630);
- for(const item of icons){const {name,sub,x,y,color,id}=item;ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,135,110,16);ctx.fill();ctx.fillStyle="#f2ddec";ctx.lineWidth=4;ctx.strokeStyle="#f2ddec";if(id==="screen"){ctx.strokeRect(x+32,y+22,70,47);ctx.beginPath();ctx.moveTo(x+67,y+69);ctx.lineTo(x+67,y+88);ctx.moveTo(x+44,y+88);ctx.lineTo(x+90,y+88);ctx.stroke();}else{ctx.beginPath();ctx.roundRect(x+24,y+29,87,57,7);ctx.fill();ctx.fillRect(x+24,y+20,38,18);ctx.fillStyle=color;ctx.font="27px Georgia";ctx.fillText(id==="book"?"▤":id==="voice"?"♪":id==="symbols"?"✦":id==="credits"?"i":"◇",x+57,y+70);}ctx.fillStyle="#f1deef";ctx.font="24px Arial";ctx.fillText(name,x-3,y+150);ctx.font="12px Arial";ctx.fillStyle="#c5a6c7";ctx.fillText(sub,x-3,y+176);}
+ for(const item of icons){const {name,sub,x,y,color,id}=item;ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,135,110,16);ctx.fill();ctx.fillStyle="#f2ddec";ctx.lineWidth=4;ctx.strokeStyle="#f2ddec";if(id==="screen"){ctx.strokeRect(x+32,y+22,70,47);ctx.beginPath();ctx.moveTo(x+67,y+69);ctx.lineTo(x+67,y+88);ctx.moveTo(x+44,y+88);ctx.lineTo(x+90,y+88);ctx.stroke();}else{ctx.beginPath();ctx.roundRect(x+24,y+29,87,57,7);ctx.fill();ctx.fillRect(x+24,y+20,38,18);ctx.fillStyle=color;ctx.font="27px Georgia";ctx.fillText(id==="book"?"▤":(id==="voice"||id==="music")?"♪":id==="symbols"?"✦":"◇",x+57,y+70);}ctx.fillStyle="#f1deef";ctx.font="24px Arial";ctx.fillText(name,x-3,y+150);ctx.font="12px Arial";ctx.fillStyle="#c5a6c7";ctx.fillText(sub,x-3,y+176);}
  ctx.fillStyle="#967b45";ctx.beginPath();ctx.roundRect(870,735,550,90,20);ctx.fill();ctx.fillStyle="#fff2e2";ctx.font="27px Arial";ctx.fillText("Entrar al mundo creativo",990,791);ctx.fillStyle="#ccb1d0";ctx.font="19px Arial";ctx.fillText("Las carpetas abren otras historias.",100,828);
  if(program){
-  const item=icons.find(i=>i.id===program)!;ctx.fillStyle="#170b24f5";ctx.beginPath();ctx.roundRect(110,90,1380,725,24);ctx.fill();ctx.strokeStyle="#bd9bc9";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#49304e";ctx.fillRect(112,112,1376,60);ctx.fillStyle="#ecddeb";ctx.font="26px Arial";ctx.fillText(item.name,150,151);ctx.fillStyle="#d65a9f";ctx.beginPath();ctx.arc(1440,140,20,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="29px Arial";ctx.fillText("×",1431,150);
+  const item=icons.find(i=>i.id===program)||{name:"Créditos"};ctx.fillStyle="#170b24f5";ctx.beginPath();ctx.roundRect(110,90,1380,725,24);ctx.fill();ctx.strokeStyle="#bd9bc9";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#49304e";ctx.fillRect(112,112,1376,60);ctx.fillStyle="#ecddeb";ctx.font="26px Arial";ctx.fillText(item.name,150,151);ctx.fillStyle="#d65a9f";ctx.beginPath();ctx.arc(1440,140,20,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="29px Arial";ctx.fillText("×",1431,150);
   const image=previewImages[program];if(image?.complete&&image.naturalWidth){const ratio=Math.min(490/image.naturalWidth,440/image.naturalHeight);const w=image.naturalWidth*ratio,h=image.naturalHeight*ratio;ctx.drawImage(image,420-w/2,440-h/2,w,h);}else{if(logo.complete&&logo.naturalWidth)ctx.drawImage(logo,250,300,320,212);}
-  const description=program==="book"?["¡Qué Embole!","Libro, juego y narrativa."]:program==="experience"?["Historias que conectan","Diseño de experiencias."]:program==="voice"?["Voz y expresión","Canto, escena y doblaje."]:program==="symbols"?["EVIGILA Tarot","Diseño de un sistema visual."]:["Detrás de la idea","Rocío Dopazo · Vision Builder"];
+  const description=program==="book"?["¡Qué Embole!","Libro, juego y narrativa."]:program==="experience"?["Historias que conectan","Diseño de experiencias."]:program==="voice"?["Voz y expresión","Canto, escena y doblaje."]:program==="symbols"?["EVIGILA Tarot","Diseño de un sistema visual."]:program==="music"?["Magia para Atrevidos","Composición y música · R.C. Dopazo"]:["Detrás de la idea","Rocío Dopazo · Vision Builder"];
   ctx.fillStyle="#f3e4ef";ctx.font="46px Georgia";ctx.fillText(description[0],760,350);ctx.fillStyle="#d5b7d6";ctx.font="25px Arial";ctx.fillText(description[1],760,410);ctx.font="21px Arial";ctx.fillText("Una puerta a mi proceso creativo.",760,465);ctx.fillStyle="#967b45";ctx.beginPath();ctx.roundRect(760,535,520,85,16);ctx.fill();ctx.fillStyle="#fff5ea";ctx.font="28px Arial";ctx.fillText("Abrir la selección",900,588);ctx.strokeStyle="#967b45";ctx.beginPath();ctx.roundRect(760,670,520,65,12);ctx.stroke();ctx.fillStyle="#d5bb85";ctx.font="25px Arial";ctx.fillText("Entrar al mundo creativo",875,713);
  }
  screenTexture.needsUpdate=true;}
@@ -74,16 +74,39 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  // A tactile studio surrounding the entrance.
  const deskBook=new THREE.Group();intro.add(deskBook);deskBook.position.set(-2.65,.16,.2);deskBook.rotation.set(-Math.PI/2,0,-.2);box(.78,1.08,.10,paper,deskBook);photo("/studio/que-embole-book-cover-v14.webp",.76,1.06,deskBook,[0,0,.065]);
  deskInteractive("book",deskBook);
- const deskCard=new THREE.Group();intro.add(deskCard);deskCard.position.set(-2.5,1.23,-.55);deskCard.rotation.set(-.03,.16,-.13);photo("/archive/evigila-card-original.png",.62,.91,deskCard,[0,0,0],gold);deskInteractive("symbols",deskCard);
- const lamp=new THREE.Group();lamp.position.set(2.65,0,-.9);intro.add(lamp);cyl(.34,.07,gold,lamp,[0,.05,0]);cyl(.035,1.65,gold,lamp,[0,.85,0]);const shade=mesh(new THREE.ConeGeometry(.38,.36,48,1,true),pinkMat,lamp,[0,1.63,0]);const lampBulb=new THREE.MeshStandardMaterial({color:0xffe9ca,emissive:0xffd7b3,emissiveIntensity:2});sphere(.12,lampBulb,lamp,[0,1.51,0]);
- const lampLight=new THREE.PointLight(0xffd4a4,7,6,2);lampLight.position.set(0,1.35,0);lamp.add(lampLight);deskInteractive("lamp",lamp);
+ const deskCard=new THREE.Group();intro.add(deskCard);deskCard.position.set(-2.5,1.23,-.55);deskCard.rotation.set(-.03,.16,-.13);photo("/archive/evigila-card-original.png",.62,.91,deskCard,[0,0,0],gold);deskInteractive("symbols",deskCard);deskCard.visible=false;
+ // A recognizable articulated studio lamp; the world uses this exact same model.
+ const lamp=new THREE.Group();lamp.position.set(2.62,0,-.52);intro.add(lamp);
+ cyl(.43,.10,plum,lamp,[0,.06,0]);cyl(.44,.025,gold,lamp,[0,.12,0]);
+ function lampArm(from:THREE.Vector3,to:THREE.Vector3){const arm=mesh(new THREE.CylinderGeometry(.048,.048,from.distanceTo(to),16),gold,lamp);arm.position.copy(from).add(to).multiplyScalar(.5);arm.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),to.clone().sub(from).normalize());}
+ const elbow=new THREE.Vector3(.26,1.04,0),head=new THREE.Vector3(-.27,1.98,0);
+ lampArm(new THREE.Vector3(0,.14,0),elbow);lampArm(elbow,head);sphere(.115,plum,lamp,elbow.toArray());sphere(.09,gold,lamp,head.toArray());
+ const lampHead=new THREE.Group();lampHead.position.copy(head);lampHead.rotation.z=-.24;lamp.add(lampHead);
+ const shade=mesh(new THREE.CylinderGeometry(.19,.49,.43,48,1,true),plum,lampHead,[0,-.19,0]);shade.material.side=THREE.DoubleSide;
+ const shadeRim=mesh(new THREE.TorusGeometry(.49,.025,12,48),gold,lampHead,[0,-.405,0]);shadeRim.rotation.x=Math.PI/2;
+ const lampBulb=new THREE.MeshStandardMaterial({color:0xffe9ca,emissive:0xffd7b3,emissiveIntensity:2});sphere(.145,lampBulb,lampHead,[0,-.36,0]);
+ const lampLight=new THREE.PointLight(0xffd4a4,7,6,2);lampLight.position.set(-.27,1.5,0);lamp.add(lampLight);deskInteractive("lamp",lamp);
  const mug=new THREE.Group();mug.position.set(2.55,.26,.75);intro.add(mug);cyl(.21,.35,lavender,mug);cyl(.215,.025,gold,mug,[0,.18,0]);cyl(.18,.018,mat("#392032",.1,.25),mug,[0,.2,0]);const handle=mesh(new THREE.TorusGeometry(.13,.035,12,32),gold,mug,[.23,.02,0]);handle.rotation.y=Math.PI/2;deskInteractive("mug",mug);
  const steam=new THREE.Group();mug.add(steam);for(let i=0;i<3;i++){const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.08+i*.08,.24,0),new THREE.Vector3(-.13+i*.09,.42,.02),new THREE.Vector3(.03+i*.07,.63,0),new THREE.Vector3(-.05+i*.08,.85,.03)]);mesh(new THREE.TubeGeometry(curve,24,.009,5,false),new THREE.MeshBasicMaterial({color:"#edd7f6",transparent:true,opacity:0}),steam);}
+ function createRecord(parent:THREE.Group,pos:number[]){const group=new THREE.Group();parent.add(group);group.position.set(pos[0],pos[1],pos[2]);
+ box(.93,.12,.86,plum,group,[0,0,0],.06);box(.88,.025,.81,gold,group,[0,.07,0],.02);
+ const disc=new THREE.Group();disc.position.y=.105;disc.rotation.x=-Math.PI/2;group.add(disc);
+ const silver=new THREE.MeshStandardMaterial({color:"#ccbad9",metalness:.9,roughness:.19,side:THREE.DoubleSide});mesh(new THREE.RingGeometry(.055,.35,64),silver,disc);
+ mesh(new THREE.RingGeometry(.058,.245,64),new THREE.MeshBasicMaterial({map:texture("/archive/magia-para-atrevidos-evigela-epa.jpg"),side:THREE.DoubleSide,toneMapped:false}),disc,[0,0,.004]);
+ box(.035,.035,.57,gold,group,[.37,.16,.05],.008);sphere(.035,pinkMat,group,[.36,.16,.33]);
+ const cover=new THREE.Group();cover.position.set(-.18,.53,-.35);cover.rotation.set(-.10,.10,-.06);group.add(cover);photo("/archive/magia-para-atrevidos-evigela-epa.jpg",.72,.72,cover,[0,0,0]);return{group,disc};}
+ const deskRecord=createRecord(intro,[-1.98,.24,1.12]);deskInteractive("music",deskRecord.group);
  const world=new THREE.Group();world.visible=false;scene.add(world);
  const island=cyl(4.25,.45,plum,world,[0,-.34,0]);island.scale.z=.72;cyl(4.29,.05,gold,world,[0,-.13,0]).scale.z=.72;
  const stage=cyl(4.18,.08,mat("#49304e",.25,.53),world,[0,-.06,0]);stage.scale.z=.72;
  const selects:THREE.Object3D[]=[];const animated:{group:THREE.Group;base:THREE.Vector3;offset:number}[]=[];
  function interactive(id:CreativeId,g:THREE.Group,floating=true){g.userData.id=id;g.traverse(o=>{if(o instanceof THREE.Mesh){o.userData.id=id;selects.push(o);}});if(floating)animated.push({group:g,base:g.position.clone(),offset:animated.length*1.8});}
+ const worldRecord=createRecord(world,[-1.05,.28,2.0]);worldRecord.group.rotation.y=.12;interactive("music",worldRecord.group,false);
+ cyl(.57,.15,lavender,world,[-1.05,.10,2.0]);
+ const worldCard=deskCard.clone(true);worldCard.position.set(-1.35,1.95,-.05);worldCard.rotation.set(-.05,.32,-.13);worldCard.scale.setScalar(1.2);world.add(worldCard);interactive("symbols",worldCard,false);
+ const cardGlow=new THREE.PointLight(0xd6a2ff,0,2,2);cardGlow.position.set(-1.35,1.95,.1);world.add(cardGlow);
+ const worldMug=mug.clone(true);worldMug.position.set(1.8,.30,2.05);worldMug.scale.setScalar(1.35);world.add(worldMug);worldMug.traverse(o=>{if(o instanceof THREE.Mesh){o.userData.id="mug";selects.push(o);}});
+ const worldSteam=worldMug.children.find(o=>o instanceof THREE.Group)!;
  // Central studio / threshold: a small architectural landscape, not a carousel.
  const pavilion=new THREE.Group();world.add(pavilion);pavilion.position.set(0,0,-1.55);box(2.4,.18,1.5,gold,pavilion,[0,.06,0]);box(2.25,.18,1.38,pinkMat,pavilion,[0,.17,0]);
  for(const x of [-1,1])box(.075,2.45,.075,gold,pavilion,[x,1.4,-.4]);
@@ -119,7 +142,7 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  const sealDormant=new THREE.Color("#f0e8d7"),sealAwake=new THREE.Color("#938293");
  const dayBackground=new THREE.Color("#eee4ed"),nightBackground=new THREE.Color("#1b102c"),dayFloor=new THREE.Color("#e4d8e6"),nightFloor=new THREE.Color("#281733");
  // A visible lamp beside the chest uses the same model and state as the desktop lamp.
- const worldLamp=lamp.clone(true);worldLamp.position.set(1.55,.02,1.15);worldLamp.scale.setScalar(.95);world.add(worldLamp);
+ const worldLamp=lamp.clone(true);worldLamp.position.set(3.65,.02,.65);worldLamp.scale.setScalar(1.12);world.add(worldLamp);
  const worldLampLights:THREE.PointLight[]=[];worldLamp.traverse(o=>{if(o instanceof THREE.Mesh){o.userData.id="lamp";selects.push(o);}if(o instanceof THREE.PointLight)worldLampLights.push(o);});
  // The user's ornate faceted reference is reconstructed as the hero surface of the relic.
  // The supplied MPA seal is already integrated once into the edited artwork.
@@ -167,13 +190,16 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
   else{let distance=mobile?15.8:11.2;if(phase==="entering"){const p=(progress-.48)/.52;distance*=.55+.45*(1-Math.pow(1-p,3));world.scale.setScalar(.65+.35*(1-Math.pow(1-p,3)));}else world.scale.setScalar(1);const a=.47+azimuth;arca.rotation.y=.32+azimuth*.55;camera.position.set(Math.sin(a)*distance, distance*.52,Math.cos(a)*distance);camera.lookAt(0,.8,0);}
   const night=!lampOn;
   const blend=.06;scene.background=(scene.background as THREE.Color).lerp(night?nightBackground:dayBackground,blend);(scene.fog as THREE.Fog).color.copy(scene.background as THREE.Color);floorMaterial.color.lerp(night?nightFloor:dayFloor,blend);
-  ambient.intensity+=((night?.48:2.1)-ambient.intensity)*blend;key.intensity+=((night?.8:5)-key.intensity)*blend;fill.intensity+=((night?1.4:2.4)-fill.intensity)*blend;lampLight.intensity+=((lampOn?7:0)-lampLight.intensity)*.15;lampBulb.emissiveIntensity=lampOn?2:0;worldLampLights.forEach(light=>{light.intensity=lampLight.intensity*.4;});sealLight.value+=((lampOn?0:1.25)-sealLight.value)*.07;sealMaterial.color.lerp(lampOn?sealDormant:sealAwake,.07);sealGlow.intensity+=((lampOn?0:.65)-sealGlow.intensity)*.08;
+  ambient.intensity+=((night?.48:2.1)-ambient.intensity)*blend;key.intensity+=((night?.8:5)-key.intensity)*blend;fill.intensity+=((night?1.4:2.4)-fill.intensity)*blend;lampLight.intensity+=((lampOn?7:0)-lampLight.intensity)*.15;lampBulb.emissiveIntensity=lampOn?2:0;lampBulb.color.set(lampOn?"#ffe9ca":"#56425a");worldLampLights.forEach(light=>{light.intensity=lampLight.intensity*.4;});sealLight.value+=((lampOn?0:1.25)-sealLight.value)*.07;sealMaterial.color.lerp(lampOn?sealDormant:sealAwake,.07);sealGlow.intensity+=((lampOn?0:.65)-sealGlow.intensity)*.08;
+  deskCard.visible=night;worldCard.visible=night;cardGlow.intensity+=((night?1.1:0)-cardGlow.intensity)*.08;worldCard.position.y=1.95+(motion?Math.sin(time*.8)*.07:0);worldCard.rotation.z=-.13+(motion?Math.sin(time*.45)*.025:0);
+  if(musicPlaying){deskRecord.disc.rotation.z-=.025;worldRecord.disc.rotation.z-=.025;}
   const mugAge=(now-mugStart)/1000,mugWave=mugAge<1.6?Math.sin(Math.min(1,mugAge/1.6)*Math.PI):0;mug.position.y=.26+mugWave*.32;mug.rotation.z=-mugWave*.17;mug.rotation.y=mugWave*.6;
-  steam.children.forEach((o,i)=>{const material=(o as THREE.Mesh).material as THREE.MeshBasicMaterial;material.opacity=Math.max(0,1-mugAge/5)*.55;o.position.y=motion?(time*.12+i*.1)% .25:0;});
+  worldMug.position.y=.30+mugWave*.32;worldMug.rotation.z=mug.rotation.z;
+  [...steam.children,...worldSteam.children].forEach((o,i)=>{const material=(o as THREE.Mesh).material as THREE.MeshBasicMaterial;material.opacity=Math.max(0,1-mugAge/5)*.55;o.position.y=motion?(time*.12+i*.1)% .25:0;});
   deskCard.position.y=1.23+(motion?Math.sin(time*.8)*.07:0);deskCard.rotation.z=-.13+(motion?Math.sin(time*.45)*.025:0);
   bookCover.rotation.y+=((hover==="book"?-.30:0)-bookCover.rotation.y)*.08;
   animated.forEach(({group,base,offset})=>{const over=group.userData.id===hover;const scale=over?1.055:1;group.scale.lerp(new THREE.Vector3(scale,scale,scale),.1);group.position.y=base.y+(motion?Math.sin(time*.9+offset)*.055:0)+(over?.045:0);});sparks.forEach((spark,i)=>{spark.position.y=spark.userData.y+(motion?Math.sin(time*.5+i)*.12:0);});if(motion)star.rotation.y=time*.3;renderer.render(scene,camera);
  }
  resize();raf=requestAnimationFrame(frame);
- return{enter,back,openProgram,closeProgram,toggleLamp,touchMug,setMotion:v=>{motion=v;},rotate:d=>{targetAzimuth=Math.max(-1.2,Math.min(1.2,targetAzimuth+d*.3));},dispose(){disposed=true;logo.onload=null;Object.values(previewImages).forEach(img=>{if(img)img.onload=null;});cancelAnimationFrame(raf);observer.disconnect();document.removeEventListener("visibilitychange",visibility);renderer.domElement.removeEventListener("pointerdown",down);renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("pointerup",up);renderer.domElement.removeEventListener("pointercancel",leave);renderer.domElement.removeEventListener("pointerleave",leave);scene.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>m.dispose());}});textures.forEach(t=>t.dispose());env.dispose();renderer.dispose();renderer.domElement.remove();}};
+ return{enter,back,openProgram,closeProgram,toggleLamp,touchMug,setMusicPlaying:v=>{musicPlaying=v;},setMotion:v=>{motion=v;},rotate:d=>{targetAzimuth=Math.max(-1.2,Math.min(1.2,targetAzimuth+d*.3));},dispose(){disposed=true;logo.onload=null;Object.values(previewImages).forEach(img=>{if(img)img.onload=null;});cancelAnimationFrame(raf);observer.disconnect();document.removeEventListener("visibilitychange",visibility);renderer.domElement.removeEventListener("pointerdown",down);renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("pointerup",up);renderer.domElement.removeEventListener("pointercancel",leave);renderer.domElement.removeEventListener("pointerleave",leave);scene.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.LineSegments){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>m.dispose());}});textures.forEach(t=>t.dispose());env.dispose();renderer.dispose();renderer.domElement.remove();}};
 }
