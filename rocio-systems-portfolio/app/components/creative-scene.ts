@@ -3,8 +3,9 @@ import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js"
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 import type {CreativeId} from "./creative-world-data";
 export type ScenePhase="computer"|"entering"|"world";
-export type SceneAPI={enter:()=>void;back:()=>void;setMotion:(value:boolean)=>void;rotate:(direction:number)=>void;dispose:()=>void};
-type Options={onPhase:(phase:ScenePhase)=>void;onSelect:(id:CreativeId)=>void;onHover:(id:CreativeId|null)=>void;onReady:()=>void;onError:()=>void};
+export type DeskTarget=CreativeId|"screen"|"lamp"|"mug";
+export type SceneAPI={openProgram:(id:CreativeId)=>void;closeProgram:()=>void;toggleLamp:()=>void;touchMug:()=>void;enter:()=>void;back:()=>void;setMotion:(value:boolean)=>void;rotate:(direction:number)=>void;dispose:()=>void};
+type Options={onPhase:(phase:ScenePhase)=>void;onSelect:(id:CreativeId)=>void;onHover:(id:DeskTarget|null)=>void;onProgram:(id:CreativeId|null)=>void;onLamp:(on:boolean)=>void;onMug:()=>void;onReady:()=>void;onError:()=>void};
 export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const scene=new THREE.Scene();scene.background=new THREE.Color("#eee4ed");scene.fog=new THREE.Fog("#eee4ed",17,34);
@@ -13,7 +14,7 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  host.appendChild(renderer.domElement);renderer.domElement.setAttribute("aria-hidden","true");
  const camera=new THREE.PerspectiveCamera(36,1,.1,80);
  const pmrem=new THREE.PMREMGenerator(renderer);const environment=new RoomEnvironment();const env=pmrem.fromScene(environment,.04);scene.environment=env.texture;environment.dispose();pmrem.dispose();
- scene.add(new THREE.HemisphereLight(0xffedf9,0x5a325c,2.1));
+ const ambient=new THREE.HemisphereLight(0xffedf9,0x5a325c,2.1);scene.add(ambient);
  const key=new THREE.DirectionalLight(0xffefd5,5);key.position.set(-4,9,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;key.shadow.normalBias=.035;key.shadow.bias=-.00015;key.shadow.radius=4;scene.add(key);
  const fill=new THREE.DirectionalLight(0xddb4ff,2.4);fill.position.set(6,4,-5);scene.add(fill);
  const pink=new THREE.PointLight(0xd65a9f,15,12,2);pink.position.set(-3,3,2);scene.add(pink);
@@ -23,7 +24,8 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  function box(w:number,h:number,d:number,m:THREE.Material,parent:THREE.Object3D,pos=[0,0,0],radius=.04){return mesh(new RoundedBoxGeometry(w,h,d,3,radius),m,parent,pos);}
  function cyl(r:number,h:number,m:THREE.Material,parent:THREE.Object3D,pos=[0,0,0]){return mesh(new THREE.CylinderGeometry(r,r,h,64),m,parent,pos);}
  function sphere(r:number,m:THREE.Material,parent:THREE.Object3D,pos=[0,0,0]){return mesh(new THREE.SphereGeometry(r,24,16),m,parent,pos);}
- const floor=mesh(new THREE.PlaneGeometry(200,200),mat("#e4d8e6",.08,.8),scene,[0,-.67,0]);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+ const floorMaterial=mat("#e4d8e6",.08,.8);
+ const floor=mesh(new THREE.PlaneGeometry(200,200),floorMaterial,scene,[0,-.67,0]);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
  const textures:THREE.Texture[]=[];let disposed=false;const manager=new THREE.LoadingManager(()=>{if(!disposed)options.onReady();});const loader=new THREE.TextureLoader(manager);
  function texture(url:string){const t=loader.load(url,()=>{if(disposed)t.dispose();},undefined,()=>{});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());textures.push(t);return t;}
  function photo(url:string,w:number,h:number,parent:THREE.Object3D,pos:number[],border=gold){box(w+.09,h+.09,.065,border,parent,pos);const p=mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texture(url),toneMapped:false}),parent,[pos[0],pos[1],pos[2]+.039]);p.castShadow=false;return p;}
@@ -43,17 +45,42 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  const screenCanvas=document.createElement("canvas");screenCanvas.width=1600;screenCanvas.height=920;const ctx=screenCanvas.getContext("2d")!;
  const screenTexture=new THREE.CanvasTexture(screenCanvas);screenTexture.colorSpace=THREE.SRGBColorSpace;textures.push(screenTexture);
  const screen=mesh(new THREE.PlaneGeometry(3.28,1.86),new THREE.MeshBasicMaterial({map:screenTexture,toneMapped:false}),lid,[0,1.19,.108]);screen.castShadow=false;
+ let program:CreativeId|null=null,lampOn=true,mugStart=-10000;
+ const deskObjects:THREE.Object3D[]=[];
+ function deskInteractive(id:DeskTarget,group:THREE.Object3D){group.traverse(o=>{if(o instanceof THREE.Mesh){o.userData.id=id;deskObjects.push(o);}});}
+ const icons=[
+  {name:"Mundo creativo",sub:"ABRIR EXPERIENCIA",x:90,y:145,color:"#967b45",id:"screen"},
+  {name:"Libro y mundos",sub:"NARRATIVA",x:345,y:145,color:"#ad70c7",id:"book"},
+  {name:"Experiencias",sub:"DISEÑO + COMUNICACIÓN",x:600,y:145,color:"#d65a9f",id:"experience"},
+  {name:"Voz y expresión",sub:"INTERPRETACIÓN",x:90,y:435,color:"#d65a9f",id:"voice"},
+  {name:"Símbolos",sub:"UNIVERSOS VISUALES",x:345,y:435,color:"#9162aa",id:"symbols"},
+  {name:"Créditos",sub:"DETRÁS DE LA IDEA",x:600,y:435,color:"#967b45",id:"credits"}
+ ] as const;
+ const previewImages:Partial<Record<CreativeId,HTMLImageElement>>={};
+ for(const [id,src] of Object.entries({book:"/studio/que-embole-book-cover-v14.webp",experience:"/archive/lamadrid-german-pradas-2026.png",voice:"/archive/rocio-voz-interpretacion.jpg"})){const img=new Image();img.onload=()=>{if(program===id)drawDesktop();};img.src=src;previewImages[id as CreativeId]=img;}
  const logo=new Image();logo.onload=()=>drawDesktop();logo.src="/rd-consulting-symbol.png";
  function drawDesktop(){const grad=ctx.createLinearGradient(0,0,1600,920);grad.addColorStop(0,"#190b2b");grad.addColorStop(.6,"#492255");grad.addColorStop(1,"#8b447f");ctx.fillStyle=grad;ctx.fillRect(0,0,1600,920);ctx.strokeStyle="#d89dcc33";ctx.lineWidth=2;for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(1100,460,430+i*100,260+i*60,-.5,0,Math.PI*2);ctx.stroke();}ctx.fillStyle="#10091dcc";ctx.fillRect(0,0,1600,55);ctx.fillStyle="#cfbdcf";ctx.font="20px Arial";ctx.fillText("RD  /  Creative OS",30,36);ctx.textAlign="right";ctx.fillText("VISIÓN · EXPERIENCIA · EXPRESIÓN",1570,36);ctx.textAlign="left";
  if(logo.complete&&logo.naturalWidth)ctx.drawImage(logo,1005,160,320,212);ctx.fillStyle="#f4dff0";ctx.font="72px Georgia";ctx.fillText("Un mundo",870,485);ctx.fillText("por abrir.",870,570);ctx.font="24px Arial";ctx.fillStyle="#d9b8d8";ctx.fillText("Rocío Dopazo · Vision Builder",875,630);
- const icons=[["Mundo creativo","ABRIR EXPERIENCIA",160,130,"#967b45"],["Libro & mundos","NARRATIVA",460,130,"#ad70c7"],["Voz & expresión","INTERPRETACIÓN",160,430,"#d65a9f"],["Créditos","DETRÁS DE LA IDEA",460,430,"#9162aa"]] as const;
- for(let i=0;i<icons.length;i++){const [name,sub,x,y,color]=icons[i];ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,130,115,20);ctx.fill();ctx.strokeStyle="#f5e8ef";ctx.lineWidth=4;if(i===0){ctx.strokeRect(x+29,y+25,72,52);ctx.beginPath();ctx.moveTo(x+65,y+77);ctx.lineTo(x+65,y+93);ctx.moveTo(x+42,y+93);ctx.lineTo(x+88,y+93);ctx.stroke();}else if(i===1){ctx.strokeRect(x+34,y+22,62,76);ctx.beginPath();ctx.moveTo(x+44,y+22);ctx.lineTo(x+44,y+98);ctx.stroke();}else if(i===2){ctx.beginPath();ctx.roundRect(x+51,y+20,28,52,14);ctx.stroke();ctx.beginPath();ctx.arc(x+65,y+57,25,0,Math.PI);ctx.moveTo(x+65,y+82);ctx.lineTo(x+65,y+98);ctx.stroke();}else{ctx.font="64px Georgia";ctx.fillStyle="#f5e8ef";ctx.fillText("✦",x+35,y+82);}ctx.fillStyle="#f1deef";ctx.font="25px Arial";ctx.fillText(name,x-15,y+154);ctx.font="13px Arial";ctx.fillStyle="#c5a6c7";ctx.fillText(sub,x-15,y+181);}
- ctx.fillStyle="#21112cc9";ctx.beginPath();ctx.roundRect(460,798,680,80,24);ctx.fill();ctx.fillStyle="#e5cede";ctx.font="20px Arial";ctx.fillText("↗  Tocá un programa. Descubrí una idea.",575,848);screenTexture.needsUpdate=true;}
+ for(const item of icons){const {name,sub,x,y,color,id}=item;ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,135,110,16);ctx.fill();ctx.fillStyle="#f2ddec";ctx.lineWidth=4;ctx.strokeStyle="#f2ddec";if(id==="screen"){ctx.strokeRect(x+32,y+22,70,47);ctx.beginPath();ctx.moveTo(x+67,y+69);ctx.lineTo(x+67,y+88);ctx.moveTo(x+44,y+88);ctx.lineTo(x+90,y+88);ctx.stroke();}else{ctx.beginPath();ctx.roundRect(x+24,y+29,87,57,7);ctx.fill();ctx.fillRect(x+24,y+20,38,18);ctx.fillStyle=color;ctx.font="27px Georgia";ctx.fillText(id==="book"?"▤":id==="voice"?"♪":id==="symbols"?"✦":id==="credits"?"i":"◇",x+57,y+70);}ctx.fillStyle="#f1deef";ctx.font="24px Arial";ctx.fillText(name,x-3,y+150);ctx.font="12px Arial";ctx.fillStyle="#c5a6c7";ctx.fillText(sub,x-3,y+176);}
+ ctx.fillStyle="#21112cc9";ctx.beginPath();ctx.roundRect(460,798,680,80,24);ctx.fill();ctx.fillStyle="#e5cede";ctx.font="20px Arial";ctx.fillText("Tocá una carpeta. Abrí otra posibilidad.",580,848);
+ if(program){
+  const item=icons.find(i=>i.id===program)!;ctx.fillStyle="#170b24f5";ctx.beginPath();ctx.roundRect(110,90,1380,725,24);ctx.fill();ctx.strokeStyle="#bd9bc9";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#49304e";ctx.fillRect(112,112,1376,60);ctx.fillStyle="#ecddeb";ctx.font="26px Arial";ctx.fillText(item.name,150,151);ctx.fillStyle="#d65a9f";ctx.beginPath();ctx.arc(1440,140,20,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.font="29px Arial";ctx.fillText("×",1431,150);
+  const image=previewImages[program];if(image?.complete&&image.naturalWidth){const ratio=Math.min(490/image.naturalWidth,440/image.naturalHeight);const w=image.naturalWidth*ratio,h=image.naturalHeight*ratio;ctx.drawImage(image,420-w/2,440-h/2,w,h);}else{if(logo.complete&&logo.naturalWidth)ctx.drawImage(logo,250,300,320,212);}
+  const description=program==="book"?["¡Qué Embole!","Libro, juego y narrativa."]:program==="experience"?["Historias que conectan","Diseño de experiencias."]:program==="voice"?["Voz y expresión","Canto, escena y doblaje."]:program==="symbols"?["EVIGILA Tarot","Diseño de un sistema visual."]:["Detrás de la idea","Rocío Dopazo · Vision Builder"];
+  ctx.fillStyle="#f3e4ef";ctx.font="46px Georgia";ctx.fillText(description[0],760,350);ctx.fillStyle="#d5b7d6";ctx.font="25px Arial";ctx.fillText(description[1],760,410);ctx.font="21px Arial";ctx.fillText("Una puerta a mi proceso creativo.",760,465);ctx.fillStyle="#967b45";ctx.beginPath();ctx.roundRect(760,535,520,85,16);ctx.fill();ctx.fillStyle="#fff5ea";ctx.font="28px Arial";ctx.fillText("Abrir la selección",900,588);
+ }
+ screenTexture.needsUpdate=true;}
  drawDesktop();sphere(.018,dark,lid,[0,2.18,.087]);
  // A tactile studio surrounding the entrance.
  const deskBook=new THREE.Group();intro.add(deskBook);deskBook.position.set(-2.65,.16,.2);deskBook.rotation.set(-Math.PI/2,0,-.2);box(.78,1.08,.10,paper,deskBook);photo("/studio/que-embole-book-cover-v14.webp",.76,1.06,deskBook,[0,0,.065]);
- const lamp=new THREE.Group();lamp.position.set(2.65,0,-.9);intro.add(lamp);cyl(.34,.07,gold,lamp,[0,.05,0]);cyl(.035,1.65,gold,lamp,[0,.85,0]);const shade=mesh(new THREE.ConeGeometry(.38,.36,48,1,true),pinkMat,lamp,[0,1.63,0]);sphere(.12,new THREE.MeshStandardMaterial({color:0xffe9ca,emissive:0xffd7b3,emissiveIntensity:2}),lamp,[0,1.51,0]);
- const mug=cyl(.19,.35,lavender,intro,[2.55,.26,.75]);const handle=mesh(new THREE.TorusGeometry(.12,.035,12,32),gold,intro,[2.77,.27,.75]);handle.rotation.y=Math.PI/2;
+ deskInteractive("book",deskBook);
+ const lamp=new THREE.Group();lamp.position.set(2.65,0,-.9);intro.add(lamp);cyl(.34,.07,gold,lamp,[0,.05,0]);cyl(.035,1.65,gold,lamp,[0,.85,0]);const shade=mesh(new THREE.ConeGeometry(.38,.36,48,1,true),pinkMat,lamp,[0,1.63,0]);const lampBulb=new THREE.MeshStandardMaterial({color:0xffe9ca,emissive:0xffd7b3,emissiveIntensity:2});sphere(.12,lampBulb,lamp,[0,1.51,0]);
+ const lampLight=new THREE.PointLight(0xffd4a4,7,6,2);lampLight.position.set(0,1.35,0);lamp.add(lampLight);deskInteractive("lamp",lamp);
+ const secret=new THREE.Group();intro.add(secret);secret.position.set(-2.1,1.35,-1.1);secret.visible=false;
+ const secretStar=mesh(new THREE.OctahedronGeometry(.22),new THREE.MeshStandardMaterial({color:"#d6b0fa",emissive:"#aa65dc",emissiveIntensity:1.6,metalness:.4}),secret);
+ const secretLabel=mesh(new THREE.PlaneGeometry(1.12,.56),new THREE.MeshBasicMaterial({map:textTexture("EVIGILA","OTRA FORMA DE MIRAR"),toneMapped:false}),secret,[0,-.55,0]);deskInteractive("symbols",secret);
+ const mug=new THREE.Group();mug.position.set(2.55,.26,.75);intro.add(mug);cyl(.21,.35,lavender,mug);cyl(.215,.025,gold,mug,[0,.18,0]);cyl(.18,.018,mat("#392032",.1,.25),mug,[0,.2,0]);const handle=mesh(new THREE.TorusGeometry(.13,.035,12,32),gold,mug,[.23,.02,0]);handle.rotation.y=Math.PI/2;deskInteractive("mug",mug);
+ const steam=new THREE.Group();mug.add(steam);for(let i=0;i<3;i++){const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.08+i*.08,.24,0),new THREE.Vector3(-.13+i*.09,.42,.02),new THREE.Vector3(.03+i*.07,.63,0),new THREE.Vector3(-.05+i*.08,.85,.03)]);mesh(new THREE.TubeGeometry(curve,24,.009,5,false),new THREE.MeshBasicMaterial({color:"#edd7f6",transparent:true,opacity:0}),steam);}
  const world=new THREE.Group();world.visible=false;scene.add(world);
  const island=cyl(4.25,.45,plum,world,[0,-.34,0]);island.scale.z=.72;cyl(4.29,.05,gold,world,[0,-.13,0]).scale.z=.72;
  const stage=cyl(4.18,.08,mat("#49304e",.25,.53),world,[0,-.06,0]);stage.scale.z=.72;
@@ -91,13 +118,23 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
  for(let i=0;i<10;i++){const t=i/9;const p=box(.2,.015,.12,i%3?paper:gold,world,[-1.8+t*3.2,.005,1.6+Math.sin(t*3.14)*.3],.01);p.rotation.y=-.2+t*.6;}
  const sparks:THREE.Mesh[]=[];for(let i=0;i<24;i++){const a=i*2.3999,r=1.5+(i%6)*.55;const spark=sphere(.018+i%3*.006,i%2?gold:pinkMat,world,[Math.cos(a)*r,.7+(i%7)*.37,Math.sin(a)*r*.65]);spark.userData.y=spark.position.y;sparks.push(spark);}
  const star=mesh(new THREE.OctahedronGeometry(.24),gold,world,[-1.1,2.9,-1.4]);
- const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let phase:ScenePhase="computer",motion=!reduced,hover:CreativeId|null=null,progress=0,start=0,azimuth=0,targetAzimuth=0,last=0,raf=0,dragging=false,dragStart={x:0,y:0},moved=false,visible=true;
- function hit(event:PointerEvent){const r=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const list=phase==="computer"?[screen]:selects;return raycaster.intersectObjects(list,false)[0];}
- function hoverChange(id:CreativeId|null){if(id!==hover){hover=id;options.onHover(id);renderer.domElement.style.cursor=id?"pointer":phase==="world"?"grab":"default";}}
+ const dayBackground=new THREE.Color("#eee4ed"),nightBackground=new THREE.Color("#1b102c"),dayFloor=new THREE.Color("#e4d8e6"),nightFloor=new THREE.Color("#281733");
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let phase:ScenePhase="computer",motion=!reduced,hover:DeskTarget|null=null,progress=0,start=0,azimuth=0,targetAzimuth=0,last=0,raf=0,dragging=false,dragStart={x:0,y:0},moved=false,visible=true;
+ function hit(event:PointerEvent){const r=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const list=phase==="computer"?[screen,...deskObjects]:selects;return raycaster.intersectObjects(list,false).find(({object})=>{for(let parent:THREE.Object3D|null=object;parent;parent=parent.parent)if(!parent.visible)return false;return true;});}
+ function hoverChange(id:DeskTarget|null){if(id!==hover){hover=id;options.onHover(id);renderer.domElement.style.cursor=id?"pointer":phase==="world"?"grab":"default";}}
  function down(e:PointerEvent){dragging=true;moved=false;dragStart={x:e.clientX,y:e.clientY};}
- function move(e:PointerEvent){if(dragging&&phase==="world"){const d=e.clientX-dragStart.x;if(Math.abs(d)>5){moved=true;targetAzimuth+=d*.003;targetAzimuth=Math.max(-1.2,Math.min(1.2,targetAzimuth));dragStart.x=e.clientX;}}if(!dragging){const intersection=hit(e);hoverChange(intersection?(phase==="computer"?"experience":intersection.object.userData.id):null);}}
- function up(e:PointerEvent){if(!dragging)return;dragging=false;if(moved||phase==="entering")return;const intersection=hit(e);if(!intersection)return;if(phase==="computer")enter();else options.onSelect(intersection.object.userData.id);}
- function enter(){if(phase!=="computer")return;phase="entering";start=performance.now();options.onPhase(phase);hoverChange(null);}
+ function move(e:PointerEvent){if(dragging&&phase==="world"){const d=e.clientX-dragStart.x;if(Math.abs(d)>5){moved=true;targetAzimuth+=d*.003;targetAzimuth=Math.max(-1.2,Math.min(1.2,targetAzimuth));dragStart.x=e.clientX;}}if(!dragging){const intersection=hit(e);hoverChange(intersection?(intersection.object===screen?"screen":intersection.object.userData.id):null);}}
+ function up(e:PointerEvent){if(!dragging)return;dragging=false;if(moved||phase==="entering")return;const intersection=hit(e);if(!intersection)return;if(phase==="computer"){
+  if(intersection.object===screen){const uv=intersection.uv!;const x=uv.x*1600,y=(1-uv.y)*920;
+   if(program){if(x>1395&&x<1480&&y>90&&y<180)closeProgram();else if(x>760&&x<1280&&y>535&&y<620)options.onSelect(program);}
+   else{const icon=icons.find(i=>x>i.x-20&&x<i.x+205&&y>i.y-15&&y<i.y+200);if(icon?.id==="screen")enter();else if(icon)openProgram(icon.id);}
+  }else{const id=intersection.object.userData.id as DeskTarget;if(id==="lamp")toggleLamp();else if(id==="mug")touchMug();else if(id!=="screen")options.onSelect(id);}
+ }else options.onSelect(intersection.object.userData.id);}
+ function openProgram(id:CreativeId){program=id;drawDesktop();options.onProgram(id);}
+ function closeProgram(){program=null;drawDesktop();options.onProgram(null);}
+ function toggleLamp(){lampOn=!lampOn;secret.visible=!lampOn;options.onLamp(lampOn);}
+ function touchMug(){mugStart=performance.now();options.onMug();}
+ function enter(){if(phase!=="computer")return;phase="entering";start=performance.now();closeProgram();options.onPhase(phase);hoverChange(null);}
  function back(){phase="computer";progress=0;intro.visible=true;world.visible=false;targetAzimuth=0;options.onPhase(phase);}
  function leave(){dragging=false;hoverChange(null);}
  renderer.domElement.addEventListener("pointerdown",down);renderer.domElement.addEventListener("pointermove",move);renderer.domElement.addEventListener("pointerup",up);renderer.domElement.addEventListener("pointercancel",leave);renderer.domElement.addEventListener("pointerleave",leave);
@@ -108,9 +145,14 @@ export function createCreativeScene(host:HTMLElement,options:Options):SceneAPI{
   if(phase==="entering"){progress=Math.min(1,(now-start)/(reduced?200:1700));if(progress>.48){intro.visible=false;world.visible=true;}if(progress===1){phase="world";options.onPhase(phase);}}
   if(phase==="computer"||phase==="entering"&&progress<.48){const p=phase==="entering"?progress/.48:0;const ease=p*p*(3-2*p);const from=new THREE.Vector3(mobile?6:6.1,mobile?4.5:4.3,mobile?11:8.7),to=new THREE.Vector3(.25,1.5,-.15);camera.position.lerpVectors(from,to,ease);camera.lookAt(new THREE.Vector3(mobile?0:-.75,1,0).lerp(new THREE.Vector3(.25,1.45,-.95),ease));laptop.rotation.y=-.13+(motion?Math.sin(time*.3)*.035:0);}
   else{let distance=mobile?15.8:11.2;if(phase==="entering"){const p=(progress-.48)/.52;distance*=.55+.45*(1-Math.pow(1-p,3));world.scale.setScalar(.65+.35*(1-Math.pow(1-p,3)));}else world.scale.setScalar(1);const a=.47+azimuth;camera.position.set(Math.sin(a)*distance, distance*.52,Math.cos(a)*distance);camera.lookAt(0,.8,0);}
+  const night=phase==="computer"&&!lampOn;
+  const blend=.06;scene.background=(scene.background as THREE.Color).lerp(night?nightBackground:dayBackground,blend);(scene.fog as THREE.Fog).color.copy(scene.background as THREE.Color);floorMaterial.color.lerp(night?nightFloor:dayFloor,blend);
+  ambient.intensity+=((night?.48:2.1)-ambient.intensity)*blend;key.intensity+=((night?.8:5)-key.intensity)*blend;fill.intensity+=((night?1.4:2.4)-fill.intensity)*blend;lampLight.intensity+=((lampOn?7:0)-lampLight.intensity)*.15;lampBulb.emissiveIntensity=lampOn?2:0;
+  const mugAge=(now-mugStart)/1000,mugWave=mugAge<1.6?Math.sin(Math.min(1,mugAge/1.6)*Math.PI):0;mug.position.y=.26+mugWave*.32;mug.rotation.z=-mugWave*.17;mug.rotation.y=mugWave*.6;
+  steam.children.forEach((o,i)=>{const material=(o as THREE.Mesh).material as THREE.MeshBasicMaterial;material.opacity=Math.max(0,1-mugAge/5)*.55;o.position.y=motion?(time*.12+i*.1)% .25:0;});secretStar.rotation.y=motion?time*.4:0;
   bookCover.rotation.y+=((hover==="book"?-.30:0)-bookCover.rotation.y)*.08;
   animated.forEach(({group,base,offset})=>{const over=group.userData.id===hover;const scale=over?1.055:1;group.scale.lerp(new THREE.Vector3(scale,scale,scale),.1);group.position.y=base.y+(motion?Math.sin(time*.9+offset)*.055:0)+(over?.045:0);});sparks.forEach((spark,i)=>{spark.position.y=spark.userData.y+(motion?Math.sin(time*.5+i)*.12:0);});if(motion)star.rotation.y=time*.3;renderer.render(scene,camera);
  }
  resize();raf=requestAnimationFrame(frame);
- return{enter,back,setMotion:v=>{motion=v;},rotate:d=>{targetAzimuth=Math.max(-1.2,Math.min(1.2,targetAzimuth+d*.3));},dispose(){disposed=true;logo.onload=null;cancelAnimationFrame(raf);observer.disconnect();document.removeEventListener("visibilitychange",visibility);renderer.domElement.removeEventListener("pointerdown",down);renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("pointerup",up);renderer.domElement.removeEventListener("pointercancel",leave);renderer.domElement.removeEventListener("pointerleave",leave);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>m.dispose());}});textures.forEach(t=>t.dispose());env.dispose();renderer.dispose();renderer.domElement.remove();}};
+ return{enter,back,openProgram,closeProgram,toggleLamp,touchMug,setMotion:v=>{motion=v;},rotate:d=>{targetAzimuth=Math.max(-1.2,Math.min(1.2,targetAzimuth+d*.3));},dispose(){disposed=true;logo.onload=null;Object.values(previewImages).forEach(img=>{if(img)img.onload=null;});cancelAnimationFrame(raf);observer.disconnect();document.removeEventListener("visibilitychange",visibility);renderer.domElement.removeEventListener("pointerdown",down);renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("pointerup",up);renderer.domElement.removeEventListener("pointercancel",leave);renderer.domElement.removeEventListener("pointerleave",leave);scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>m.dispose());}});textures.forEach(t=>t.dispose());env.dispose();renderer.dispose();renderer.domElement.remove();}};
 }
