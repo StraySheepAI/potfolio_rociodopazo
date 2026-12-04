@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
+import { JourneySoundControl } from "./PortfolioExperience";
 import JourneyConstellation from "./JourneyConstellation";
 import sourceCases from "./journey-cases.json";
 import s from "./journey.module.css";
@@ -93,9 +94,9 @@ export default function SystemsJourney({ lang, mode, onModeChange, onSound, defe
         { title: { es: "Hacer crecer", en: "Help it grow" }, text: { es: "En Arbusta, integré aprendizaje, criterios de testing y liderazgo para recuperar el delivery y desarrollar autonomía.", en: "At Arbusta, I brought together learning, testing criteria and leadership to recover delivery and develop autonomy." }, evidence: { es: "2 cuentas recuperadas · 5 líderes", en: "2 accounts recovered · 5 leaders" }, index: 3 },
         { title: { es: "Hacer sostenible", en: "Make it sustainable" }, text: { es: "En OMINT, institucionalicé la gobernanza del delivery. Desde RD Consulting, diseño arquitecturas operativas y soluciones digitales.", en: "At OMINT, I institutionalized delivery governance. Through RD Consulting, I design operating architectures and digital solutions." }, evidence: { es: "25+ iniciativas simultáneas en OMINT", en: "25+ concurrent initiatives at OMINT" }, index: 4 },
       ].map(item => <article key={item.index}><h3>{t(item.title)}</h3><p>{t(item.text)}</p><strong>{t(item.evidence)}</strong><button onClick={() => { select(item.index); onModeChange("explore"); }}>{lang === "es" ? "Investigar este tramo" : "Explore this stage"}</button></article>)}</div>
-      <div className={s.quickLinks}><Link href="/cv">{lang === "es" ? "Ver CV y experiencia completa" : "View CV and full experience"}</Link><Link href="/portfolio#cases">{lang === "es" ? "Ir a los casos documentados" : "Go to documented cases"}</Link></div>
+      <div className={s.quickLinks}><Link href="/cv">{lang === "es" ? "Ver CV y experiencia completa" : "View CV and full experience"}</Link><Link href="/portfolio#cases">{lang === "es" ? "Ir a los casos documentados" : "Go to documented cases"}</Link><JourneySoundControl/></div>
     </div> : <div className={s.explorer}>
-      <div className={s.mapTop}><p>{lang === "es" ? "Elegí cualquier estación. Mirá el contexto, descubrí mi decisión y observá qué cambió." : "Choose any station. See the context, discover my decision and observe what changed."}</p><Link href="/cv">{lang === "es" ? "Ir directo al CV" : "Go straight to CV"}</Link></div>
+      <div className={s.mapTop}><p>{lang === "es" ? "Elegí cualquier estación. Mirá el contexto, descubrí mi decisión y observá qué cambió." : "Choose any station. See the context, discover my decision and observe what changed."}</p><Link href="/cv">{lang === "es" ? "Ir directo al CV" : "Go straight to CV"}</Link><JourneySoundControl/></div>
       <JourneyConstellation stations={stops} active={active} traced={traced} lang={lang} onSelect={index => select(index,true)}/>
       <nav className={s.stationIndex} aria-label={lang === "es" ? "Acceso directo a cada historia" : "Go directly to a story"}>{stops.map((stop,index)=><button key={stop.id} aria-pressed={active===index} onClick={()=>select(index,true)}>{stop.org}{traced.includes(stop.id) && " ✦"}</button>)}</nav>
       {detailsOpen&&<article className={s.chapter} aria-labelledby="chapter-title">

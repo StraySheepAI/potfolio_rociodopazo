@@ -43,6 +43,7 @@ export default function TrainingCourses({ lang }: { lang: Lang }) {
     <section className="course-catalog" aria-label={lang === "es" ? "Cursos y formaciones complementarias" : "Courses and additional training"}>
       <h3>{lang === "es" ? "Cursos y formaciones complementarias" : "Courses and additional training"}</h3>
       <p>{lang === "es" ? "Un recorrido que conecta diseño, experiencia de usuario y transformación digital con datos, inteligencia artificial, agentes y flujos de trabajo." : "A learning journey connecting design, user experience and digital transformation with data, artificial intelligence, agents and workflows."}</p>
+      <details className="training-photo-evidence"><summary>{lang === "es" ? "Ver registro de formación · Design Thinking, 2019" : "View training record · Design Thinking, 2019"}</summary><figure><img src="/archive/rocio-design-thinking-2019.jpg" alt={lang === "es" ? "Rocío Dopazo con su certificado de Design Thinking de EducacionIT" : "Rocío Dopazo holding her EducacionIT Design Thinking certificate"} width="3000" height="5333" loading="lazy"/><figcaption>Design Thinking · EducacionIT · 18 {lang === "es" ? "horas" : "hours"} · 2019</figcaption></figure></details>
       <div className="credential-groups">
         {groups.map(group => (
           <section className="credential-group" key={group.id}>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import s from "./journey.module.css";
 
-const photographs = ["/portfolio-licencias-quilmes.webp", "/portfolio-quilmes-taller.webp", "/portfolio-gcba-sistemas-procesos.webp", "/studio/portfolio-arbusta-equipo.webp", "/studio/dashboard-transformacion-v16.webp", "/studio/portal-experiencias-anonimo-v16.webp"];
+const photographs = ["/portfolio-licencias-quilmes.webp", "/portfolio-quilmes-taller.webp", "/portfolio-gcba-sistemas-procesos.webp", "/studio/portfolio-arbusta-equipo.webp", "/archive/equipo-omint-2021.jpg", "/studio/portal-experiencias-anonimo-v16.webp"];
 
 export default function JourneyConstellation({ stations, active, traced, lang, onSelect }: {
   stations: { id: string; org: string; verb: { es: string; en: string } }[];
@@ -42,7 +42,7 @@ export default function JourneyConstellation({ stations, active, traced, lang, o
       {stations.map((station, index) => {
         const theta = index / stations.length * Math.PI * 2 + angle * Math.PI / 180 - Math.PI / 2;
         return <button key={station.id} className={`${s.orbitStation} ${traced.includes(station.id) ? s.orbitTraced : ""}`} aria-pressed={active === index} aria-label={`${lang === "es" ? "Explorar" : "Explore"} ${station.org}: ${station.verb[lang]}`} onClick={() => onSelect(index)} style={{ "--x": Math.cos(theta), "--y": Math.sin(theta), "--tilt": `${Math.cos(theta) * 7}deg`, zIndex: Math.round((Math.sin(theta) + 1) * 5) + 3 } as CSSProperties}>
-          <span className={s.orbitPhoto}><>{index===4?<span className={s.deliveryMini}><strong>25+</strong><small>{lang==="es"?"iniciativas":"initiatives"}</small><span>5 {lang==="es"?"proveedores":"vendors"} · 40+ stakeholders</span></span>:<img src={photographs[index]} alt="" loading="lazy" draggable={false}/>}</><i aria-hidden="true">{traced.includes(station.id) ? "✦" : "+"}</i></span><b>{station.verb[lang]}</b><small>{station.org}</small>
+          <span className={s.orbitPhoto}><img src={photographs[index]} alt="" loading="lazy" draggable={false}/><i aria-hidden="true">{traced.includes(station.id) ? "⚑" : "+"}</i></span><b>{station.verb[lang]}</b><small>{station.org}</small>
         </button>;
       })}
     </div>

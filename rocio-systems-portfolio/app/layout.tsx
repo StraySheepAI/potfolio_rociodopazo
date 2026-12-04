@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import PortfolioExperience from "./components/PortfolioExperience";
 
 export const metadata: Metadata = {
   title: "Rocío Dopazo — Systems & Change Architect",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body><PortfolioExperience>{children}</PortfolioExperience></body>
     </html>
   );
 }
