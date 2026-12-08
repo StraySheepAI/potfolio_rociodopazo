@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import s from "./journey.module.css";
 
-const photographs:Record<string,string>={ai:"/archive/ai-fluency-rocio-dopazo-2026.png",licences:"/portfolio-licencias-quilmes.webp",academic:"/portfolio-congreso-2014.webp",continuous:"/archive/rocio-design-thinking-2019.jpg",quilmes:"/portfolio-quilmes-taller.webp",support:"/portfolio-gcba-sistemas-procesos.webp",people:"/studio/portfolio-arbusta-equipo.webp",delivery:"/archive/equipo-omint-2021.jpg",architecture:"/archive/rd-consulting-web-2026.png"};
+export const photographs:Record<string,string>={ai:"/archive/ai-fluency-rocio-dopazo-2026.png",licences:"/portfolio-licencias-quilmes.webp",academic:"/portfolio-congreso-2014.webp",continuous:"/archive/rocio-design-thinking-2019.jpg",quilmes:"/portfolio-quilmes-taller.webp",support:"/portfolio-gcba-sistemas-procesos.webp",people:"/studio/portfolio-arbusta-equipo.webp",delivery:"/archive/equipo-omint-2021.jpg",architecture:"/archive/rd-consulting-web-2026.png"};
 
 // Uniform distance around a tall ellipse keeps adjacent stations apart on phones.
 const mobileArc = (()=>{const points=[{theta:0,length:0}];let length=0;for(let i=1;i<=720;i++){const theta=i/720*Math.PI*2,previous=(i-1)/720*Math.PI*2;length+=Math.hypot(.28*(Math.cos(theta)-Math.cos(previous)),Math.sin(theta)-Math.sin(previous));points.push({theta,length});}return points.map(point=>({...point,length:point.length/length}));})();

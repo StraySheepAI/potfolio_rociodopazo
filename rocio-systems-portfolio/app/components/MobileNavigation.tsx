@@ -11,7 +11,7 @@ export default function MobileNavigation({ lang = "es" }: { lang?: "es" | "en" }
     { href: "/cv", es: "CV", en: "CV" },
     { href: "/#profile", es: "Sobre mí", en: "About" },
     { href: "/#contact", es: "Contacto", en: "Contact" },
-    { href: "https://mpaflow.com/", es: "RD Consulting", en: "RD Consulting" },
+    { href: "https://consulting.rociodopazo.com/", es: "RD Consulting", en: "RD Consulting" },
   ];
 
   return <details className="mobile-navigation">

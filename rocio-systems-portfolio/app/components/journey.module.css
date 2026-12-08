@@ -36,3 +36,6 @@
 
 .corePlinth{top:62px;height:70px;background:radial-gradient(ellipse at 50% 5%,#a973b84d,#32123e 55%,#190824 78%);box-shadow:0 16px 25px #08031066}.corePlinth:after{bottom:0;height:24px}
 @media(max-width:700px){.corePlinth{top:45px;height:48px}.corePlinth:after{height:19px}}
+
+.storyPhoto{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:12px;border:1px solid #967b4540;margin:0 0 22px;box-shadow:0 18px 50px #0006;animation:storyPhotoIn .6s ease}@keyframes storyPhotoIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:700px){.storyPhoto{max-height:200px}}
+.bridge{background:radial-gradient(ellipse at 95% 40%,#E3A7BC14,transparent 55%),radial-gradient(ellipse at 5% 60%,#8f35a21c,transparent 55%)}.bridge .node i{border-color:#E3A7BC88}.bridge .connected .node i,.bridge.connected .node i{border-color:#E3A7BC}.bridge .phases button[aria-pressed=true]{color:#E3A7BC;border-bottom-color:#E3A7BC}.bridgeLink{display:inline-block;margin:0 34px 22px;color:#E3A7BC!important;border-bottom:1px solid #E3A7BC66;padding-bottom:4px}@media(max-width:700px){.bridgeLink{margin:0 18px 20px}}
