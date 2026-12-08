@@ -190,6 +190,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
   }
 ];
   const chapter=chapters[storyStep];
+  useEffect(()=>{if(!integratedHome||typeof IntersectionObserver==="undefined")return;const els=Array.from(document.querySelectorAll<HTMLElement>(".integrated-home > section > *, .integrated-home > .home-journey > *, .integrated-home > section .container > *, .integrated-home > section [class*=\"card\"]"));els.forEach(el=>{el.classList.add("rv");const sib=el.parentElement?Array.from(el.parentElement.children).indexOf(el):0;el.style.transitionDelay=`${Math.min(sib,5)*90}ms`});const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("rv-in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});els.forEach(el=>io.observe(el));return()=>io.disconnect()},[integratedHome]);
   useEffect(()=>{const requested=new URLSearchParams(window.location.search).get("lang");const saved=window.localStorage.getItem("mpa-lang");const initial=requested==="en"||requested==="es"?requested:saved;if(initial==="en"||initial==="es"){setLang(initial);document.documentElement.lang=initial;window.localStorage.setItem("mpa-lang",initial)}},[]);
   useEffect(()=>{
     if(!window.location.hash.startsWith("#project-"))return;
