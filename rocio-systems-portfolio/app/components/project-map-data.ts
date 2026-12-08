@@ -51,7 +51,7 @@ export const MAP_DATA = {
   "ff": "<path d=\"M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h10\"/>",
   "taller": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M6 11a6 6 0 0 0 12 0M12 17v4\"/>",
   "onb": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M16 11l2 2 4-4\"/>",
-  "wa": "<path d=\"M4 5h16v11H9l-5 4z\"/>",
+  "wa": "<rect x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"3\"/><path d=\"M12 4v4M9 13h.01M15 13h.01M9.5 16h5M3 12v3M21 12v3\"/><circle cx=\"12\" cy=\"3.5\" r=\"1\"/>",
   "atlas": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>",
   "dash": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>",
   "juegos": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"11\" rx=\"4\"/><path d=\"M8 11v3M6.5 12.5h3\"/><circle cx=\"16\" cy=\"11.5\" r=\".8\"/><circle cx=\"17.5\" cy=\"14\" r=\".8\"/>",
@@ -61,7 +61,7 @@ export const MAP_DATA = {
   {
    "id": "knowing",
    "x": 45,
-   "y": 56,
+   "y": 51,
    "center": 1,
    "v": [
     "p",
@@ -110,8 +110,8 @@ export const MAP_DATA = {
   },
   {
    "id": "onb",
-   "x": 22,
-   "y": 78,
+   "x": 17,
+   "y": 75,
    "v": [
     "p",
     "t"
@@ -184,8 +184,8 @@ export const MAP_DATA = {
   },
   {
    "id": "wa",
-   "x": 70,
-   "y": 69,
+   "x": 72,
+   "y": 70,
    "v": [
     "t",
     "p"
@@ -310,8 +310,8 @@ export const MAP_DATA = {
   },
   {
    "id": "atlas",
-   "x": 55,
-   "y": 80,
+   "x": 60,
+   "y": 81,
    "v": [
     "t",
     "p"
@@ -350,19 +350,19 @@ export const MAP_DATA = {
   },
   {
    "id": "dash",
-   "x": 86,
-   "y": 72,
+   "x": 31,
+   "y": 79,
    "v": [
     "t",
-    "c"
+    "p"
    ],
    "title": {
     "es": "Del diagnóstico a una transformación trazable",
     "en": "From diagnosis to traceable transformation"
    },
    "org": {
-    "es": "Dashboard de transformación operativa",
-    "en": "Operational transformation dashboard"
+    "es": "Inmobiliaria · transformación operativa",
+    "en": "Real estate agency · operational transformation"
    },
    "label": {
     "es": "Dashboard",
@@ -390,8 +390,8 @@ export const MAP_DATA = {
   },
   {
    "id": "juegos",
-   "x": 39,
-   "y": 70,
+   "x": 44,
+   "y": 68,
    "v": [
     "p",
     "t"
