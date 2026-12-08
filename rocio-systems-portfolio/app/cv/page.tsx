@@ -24,24 +24,39 @@ const results = [
 ];
 
 const workTools = [
-  {name:"Jira", mark:"JI", logo:"https://commons.wikimedia.org/wiki/Special:FilePath/Jira_Logo.svg"},
-  {name:"Confluence", mark:"CO", logo:"https://commons.wikimedia.org/wiki/Special:FilePath/Atlassian_Confluence_2017_logo.svg"},
-  {name:"MantisBT", mark:"MB", logo:"https://mantisbt.org/images/favicon.ico"},
-  {name:"Slack", mark:"SL", logo:"https://api.iconify.design/logos:slack-icon.svg"},
-  {name:"Microsoft Teams", mark:"MT", logo:"https://api.iconify.design/logos:microsoft-teams.svg"},
-  {name:"Bizagi", mark:"BZ", logo:"https://www.bizagi.com/favicon.ico"},
-  {name:"Microsoft Visio", mark:"VI", logo:"https://api.iconify.design/logos:microsoft-visio.svg"},
+  {name:"Jira", mark:"JI", logo:"/logos/jira.svg"},
+  {name:"Confluence", mark:"CO", logo:"/logos/confluence.svg"},
+  {name:"MantisBT", mark:"MB", logo:""},
+  {name:"Slack", mark:"SL", logo:"/logos/slack.svg"},
+  {name:"Microsoft Teams", mark:"MT", logo:"/logos/teams.svg"},
+  {name:"Bizagi", mark:"BZ", logo:""},
+  {name:"Microsoft Visio", mark:"VI", logo:"/logos/visio.svg"},
+  {name:"Notion", mark:"NO", logo:"/logos/notion.svg"},
+  {name:"Miro", mark:"MI", logo:"/logos/miro.svg"},
 ];
 const systems = [
-  {name:"Microsoft Dynamics 365", mark:"D365", logo:"https://commons.wikimedia.org/wiki/Special:FilePath/Microsoft_Dynamics_365_Logo_(2021%E2%80%93present).svg"},
-  {name:"Microsoft 365", mark:"M365", logo:"https://api.iconify.design/logos:microsoft-icon.svg"},
-  {name:"Microsoft Azure", mark:"AZ", logo:"https://api.iconify.design/logos:microsoft-azure.svg"},
-  {name:"Attio", mark:"AT", logo:"https://attio.com/brand/v1/attio-logomark.svg"},
-  {name:"HighLevel (GHL)", mark:"GHL", logo:"https://api.iconify.design/simple-icons:gohighlevel.svg?color=%232162ff"},
-  {name:"Podium", mark:"PO", logo:"https://www.podium.com/favicon.ico"},
-  {name:"CallTrackingMetrics (CTM)", mark:"CTM", logo:"https://www.calltrackingmetrics.com/favicon.ico"},
+  {name:"Microsoft Dynamics 365", mark:"D365", logo:"/logos/dynamics365.svg"},
+  {name:"Microsoft 365", mark:"M365", logo:"/logos/m365.svg"},
+  {name:"Microsoft Azure", mark:"AZ", logo:"/logos/azure.svg"},
+  {name:"Attio", mark:"AT", logo:""},
+  {name:"HighLevel (GHL)", mark:"GHL", logo:""},
+  {name:"Podium", mark:"PO", logo:""},
+  {name:"CallTrackingMetrics (CTM)", mark:"CTM", logo:""},
 ];
-const technologies = ["SQL", "APIs", "IA generativa aplicada", "Automatización", "Digitalización de procesos"];
+const automationAI = [
+  {name:"n8n", mark:"N8N", logo:"/logos/n8n.svg"},
+  {name:"Make", mark:"MK", logo:"/logos/make.svg"},
+  {name:"Zapier", mark:"ZP", logo:"/logos/zapier.svg"},
+  {name:"WhatsApp Business API", mark:"WA", logo:"/logos/whatsapp.svg"},
+  {name:"Google Sheets", mark:"GS", logo:"/logos/sheets.svg"},
+  {name:"Airtable", mark:"AT", logo:"/logos/airtable.svg"},
+  {name:"Supabase", mark:"SB", logo:"/logos/supabase.svg"},
+  {name:"Claude", mark:"CL", logo:"/logos/claude.svg"},
+  {name:"ChatGPT", mark:"GPT", logo:"/logos/openai.svg"},
+  {name:"Lovable", mark:"LV", logo:"/logos/lovable.svg"},
+  {name:"Cursor", mark:"CU", logo:"/logos/cursor.svg"},
+];
+const technologies = ["SQL", "APIs", "IA generativa aplicada", "Automatización", "Agentes de IA", "MCP (Model Context Protocol)", "RAG (Retrieval-Augmented Generation)", "Digitalización de procesos"];
 
 const transformations = [
   {
@@ -150,8 +165,9 @@ export default function CVPage(){
     <section className="cv-results" aria-label={lang==="es"?"Resultados destacados":"Selected results"}>{results.map(item=><div key={item.value}><strong>{item.value}</strong><span>{item.label[lang]}</span></div>)}</section>
     <div className="cv-grid"><aside className="cv-sidebar">
       <section><h2>{lang==="es"?"Lo que integro":"What I bring together"}</h2><ul>{(lang==="es"?["IT Delivery y gestión de servicios","Gobernanza, portfolio y demanda","Equipos, clientes y proveedores","Arquitectura de sistemas y gestión del cambio organizacional","Planeamiento estratégico y diseño de información","Formulación, diseño y evaluación de proyectos","Análisis funcional y procesos","Agile · Scrum · Kanban · Product Ownership","Facilitación, coaching y PNL"]:["IT delivery and service management","Governance, portfolio and demand","Teams, clients and vendors","Systems architecture & organizational change","Strategic planning and information design","Project formulation, design and evaluation","Functional analysis and processes","Agile · Scrum · Kanban · Product Ownership","Facilitation, coaching and NLP"]).map(item=><li key={item}>{item}</li>)}</ul></section>
-      <section className="cv-ecosystem"><h2>{lang==="es"?"Herramientas de trabajo":"Work tools"}</h2><div className="cv-logo-list">{workTools.map(item=><div className="cv-logo-item" key={item.name}><span className="cv-logo-mark"><b>{item.mark}</b><img src={item.logo} alt="" loading="lazy" onError={event=>{event.currentTarget.style.display="none"}}/></span><span>{item.name}</span></div>)}</div></section>
-      <section className="cv-ecosystem"><h2>{lang==="es"?"Sistemas y plataformas":"Systems & platforms"}</h2><div className="cv-logo-list">{systems.map(item=><div className="cv-logo-item" key={item.name}><span className="cv-logo-mark"><b>{item.mark}</b><img src={item.logo} alt="" loading="lazy" onError={event=>{event.currentTarget.style.display="none"}}/></span><span>{item.name}</span></div>)}</div><p className="cv-ecosystem-note">{lang==="es"?"También trabajé en integraciones con SAP y Softland Logic.":"I have also worked on integrations with SAP and Softland Logic."}</p></section>
+      <section className="cv-ecosystem"><h2>{lang==="es"?"Herramientas de trabajo":"Work tools"}</h2><div className="cv-logo-list">{workTools.map(item=><div className="cv-logo-item" key={item.name}><span className="cv-logo-mark"><b>{item.mark}</b>{item.logo&&<img src={item.logo} alt="" loading="lazy" onError={event=>{event.currentTarget.style.display="none"}}/>}</span><span>{item.name}</span></div>)}</div></section>
+      <section className="cv-ecosystem"><h2>{lang==="es"?"Automatización, IA y datos":"Automation, AI & data"}</h2><div className="cv-logo-list">{automationAI.map(item=><div className="cv-logo-item" key={item.name}><span className="cv-logo-mark"><b>{item.mark}</b>{item.logo&&<img src={item.logo} alt="" loading="lazy" onError={event=>{event.currentTarget.style.display="none"}}/>}</span><span>{item.name}</span></div>)}</div></section>
+      <section className="cv-ecosystem"><h2>{lang==="es"?"Sistemas y plataformas":"Systems & platforms"}</h2><div className="cv-logo-list">{systems.map(item=><div className="cv-logo-item" key={item.name}><span className="cv-logo-mark"><b>{item.mark}</b>{item.logo&&<img src={item.logo} alt="" loading="lazy" onError={event=>{event.currentTarget.style.display="none"}}/>}</span><span>{item.name}</span></div>)}</div><p className="cv-ecosystem-note">{lang==="es"?"También trabajé en integraciones con SAP y Softland Logic.":"I have also worked on integrations with SAP and Softland Logic."}</p></section>
       <section><h2>{lang==="es"?"Tecnologías":"Technologies"}</h2><div className="cv-tools">{technologies.map(item=><span key={item}>{item}</span>)}</div></section>
     </aside><div className="cv-experience" id="transformaciones"><p className="cv-section-number">01 / {lang==="es"?"RECORRIDO":"CAREER"}</p><h2>{lang==="es"?"Experiencia seleccionada":"Selected experience"}</h2>{roles.map(role=><article className="cv-entry" key={role.org}><small>{role.period} · {role.org}</small><h3>{role.title[lang]}</h3><p><MetricText text={role.summary[lang]}/></p><div className="cv-role-transformations">{transformations.filter(item=>item.org===role.org).map(item=><TransformationCase key={item.id} item={item} lang={lang}/>)}</div></article>)}<div className="cv-end">{lang==="es"?"Esta es una síntesis, no un inventario. Los contextos y decisiones detrás de cada resultado se entienden mejor en conversación.":"This is a selection, not an inventory. The context and decisions behind each result are best explored in conversation."} <a href="mailto:rc@rociodopazo.com">{lang==="es"?"Conversemos ↗":"Let's talk ↗"}</a></div></div></div>
     <div className="cv-education"><section><h2>{lang==="es"?"Estudios de posgrado":"Postgraduate studies"}</h2><p>{lang==="es"?"Especialización en Gestión de la Tecnología y la Innovación · UNSAM":"Specialization studies in Technology & Innovation Management · UNSAM"}</p><p>{lang==="es"?"Maestría en Gobierno Local · UVQ":"Master’s studies in Local Government · UVQ"}</p><h2 style={{marginTop:28}}>{lang==="es"?"Formación académica":"Academic education"}</h2><p>{lang==="es"?"Licenciatura en Humanidades y Ciencias Sociales con orientación en Políticas Públicas · UNQ":"Bachelor's in Humanities and Social Sciences with a concentration in Public Policy · UNQ"}</p><p>{lang==="es"?"Más de seis años de experiencia en investigación aplicada a instrumentos de financiamiento alternativo para gobiernos locales, con foco en bonos y fideicomisos municipales.":"More than six years of applied research experience in alternative financing instruments for local governments, focused on municipal bonds and trusts."}</p></section><section><h2>{lang==="es"?"Formación complementaria":"Additional training"}</h2><p>{lang==="es"?"Coach Ontológico Profesional · Axon Training":"Professional Ontological Coach · Axon Training"}</p><p>{lang==="es"?"Formación en análisis funcional, procesos y sistemas":"Training in functional analysis, processes and systems"}</p><p>{lang==="es"?"Programación Neurolingüística (PNL)":"Neuro-Linguistic Programming (NLP)"}</p></section><section><h2>{lang==="es"?"Idiomas":"Languages"}</h2><p>{lang==="es"?"Español nativo · Inglés profesional (B2)":"Native Spanish · Professional English (B2)"}</p></section></div>
