@@ -37,3 +37,15 @@
 @media(max-width:900px){.stage{grid-template-columns:1fr}.panel{min-height:0}}
 @media(max-width:600px){.wrap{padding:36px 18px 70px}.map{aspect-ratio:1/1.6}.center .orb{width:44px;height:44px}.proj span{font-size:12px;white-space:normal;max-width:96px}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none}.orb{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;max-width:900px}
+.chips span{font-size:13px;color:#e1d4e6;border:1px solid #967b4555;border-radius:18px;padding:6px 12px;background:#967b450a}
+.links{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}
+.links a,.maplink{color:var(--g);border-bottom:1px solid #967b4566;padding-bottom:3px;text-decoration:none;font-size:14px}
+.cards{display:grid;gap:12px;align-content:start}
+.card{display:flex;align-items:center;gap:14px;text-align:left;background:#1d1024;border:1px solid #967b4530;border-radius:14px;padding:16px 18px;color:var(--tx);cursor:pointer;font:inherit}
+.card[aria-pressed=true]{border-color:var(--g);background:#26142f}
+.card i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font:600 12px 'Cormorant Garamond',serif;color:#1b0f22}
+.card i svg{width:19px;height:19px}
+.card b{display:block;font:400 22px/1.15 'Cormorant Garamond',Georgia,serif}
+.card small{display:block;color:var(--mu);font-size:13px;margin-top:4px}
+.maplink{justify-self:start;margin-top:8px}
