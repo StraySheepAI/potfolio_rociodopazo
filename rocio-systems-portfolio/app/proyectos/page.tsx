@@ -1,2 +1,2 @@
-import ProjectGallery from "../components/ProjectGallery";
-export default function ProjectsPage(){return <ProjectGallery/>;}
+import ProjectMap from "../components/ProjectMap";
+export default function ProjectsPage(){return <ProjectMap/>;}
