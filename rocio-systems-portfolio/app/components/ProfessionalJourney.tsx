@@ -216,7 +216,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
           <h1>Rocío Dopazo</h1>
           <p className="eyebrow home-hero-professional">Head of IT Delivery · Senior IT Project Manager · Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI Automation"} · Capability Building</p>
         </div>
-        <figure className="hero-portrait"><img src="/rocio-portrait-rd-consulting-v2.jpeg" alt={lang==="es"?"Retrato profesional de Rocío Dopazo":"Professional portrait of Rocío Dopazo"}/></figure>
+        <figure className="hero-portrait"><img src="/rocio-portrait-rd-consulting-v2.jpeg" alt={lang==="es"?"Retrato profesional de Rocío Dopazo":"Professional portrait of Rocío Dopazo"}/><figcaption>Systems &amp; Change Architect</figcaption></figure>
       </>}
       <div className="hero-content">
         {!integratedHome&&<><p className="eyebrow">Head of IT Delivery · Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI Automation"}</p><h1>Rocío Dopazo</h1><p className="hero-role" style={{marginTop:8}}>Head of IT Delivery <span>·</span> Senior IT Project Manager <span>·</span> Systems &amp; Change Architect <span>·</span> Capability Building <span>·</span> {lang==="es"?"Automatización con IA":"AI Automation"}</p></>}

@@ -30,7 +30,7 @@
 body main.integrated-home header.hero{min-height:0!important;padding-top:26px!important;padding-bottom:18px!important}.hero-profile-details{margin:14px 0;color:#c9b6d0;font:400 14px/1.6 Arial,sans-serif}.hero-profile-details summary{cursor:pointer;color:#b69a64;text-underline-offset:4px}.hero-profile-details[open]{padding:12px 16px;border:1px solid #967b4545;border-radius:10px;background:#180a25bb}.hero-profile-details .hero-role{font-size:12px!important}.hero-profile-details .availability{font-size:14px!important}.hero-profile-details .hero-location{margin:8px 0!important}@media(max-width:700px){body main.integrated-home header.hero{padding-top:20px!important}}
 
 /* Framing for the cover portrait. The source photo is not retouched. */
-.integrated-home .hero-portrait > img{position:absolute;width:160%;height:160%;max-width:none;left:-42%;top:-29%;object-fit:cover;object-position:60% 0;filter:none}
+.integrated-home .hero-portrait > img{position:absolute;width:160%;height:160%;max-width:none;left:-51%;top:-29%;object-fit:cover;object-position:60% 0;filter:none}
 
 /* Portfolio home hierarchy: one professional line; portrait before copy on mobile. */
 .integrated-home header.hero .hero-layout{grid-template-areas:"identity portrait" "description portrait";grid-template-rows:auto auto;row-gap:16px;align-items:start}
