@@ -46,6 +46,7 @@ export const MAP_DATA = {
   ]
  },
  "ICON": {
+  "skill": "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4\"/>",
   "knowing": "<path d=\"M4 6h16M4 12h16M4 18h10\"/>",
   "omint": "<circle cx=\"6\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"M8 11l8-4M8 13l8 4\"/>",
   "ff": "<path d=\"M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h10\"/>",
@@ -58,6 +59,23 @@ export const MAP_DATA = {
   "leo": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2\"/>"
  },
  "P": [
+  {
+   "id": "skill",
+   "noMap": true,
+   "x": 0,
+   "y": 0,
+   "v": ["t", "p"],
+   "title": {"es": "SkillPath Flow", "en": "SkillPath Flow"},
+   "org": {"es": "Producto propio · plataforma gamificada con IA", "en": "Own product · AI-powered gamified platform"},
+   "label": {"es": "SkillPath Flow", "en": "SkillPath Flow"},
+   "ctx": {"es": "Las habilidades blandas se declaran en un CV, pero casi nunca se pueden observar ni validar.", "en": "Soft skills are claimed on a CV, but they can rarely be observed or validated."},
+   "dec": {"es": "Co-creé y lideré el diseño conceptual y funcional de una plataforma gamificada con IA que entrena, observa y valida habilidades blandas en escenarios simulados, con un consejero de IA integrado vía la API de Claude.", "en": "I co-created and led the conceptual and functional design of an AI-powered gamified platform that trains, observes and validates soft skills in simulated scenarios, with an AI advisor integrated through the Claude API."},
+   "res": {"es": "2.º puesto en AI Weekend San Rafael 2026. El prototipo sigue en desarrollo.", "en": "2nd place at AI Weekend San Rafael 2026. The prototype is still in development."},
+   "status": {"es": "🏆 2.º puesto · AI Weekend San Rafael 2026", "en": "🏆 2nd place · AI Weekend San Rafael 2026"},
+   "link": "https://skillpathflow.com",
+   "media": ["/proyectos/skillpath.webp", "/skillpath-flow-journey-v11.png"],
+   "tabs": {"es": ["Prototipo", "Premio"], "en": ["Prototype", "Award"]}
+  },
   {
    "id": "knowing",
    "x": 45,

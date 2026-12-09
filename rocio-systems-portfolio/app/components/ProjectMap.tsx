@@ -45,7 +45,7 @@ export default function ProjectMap() {
             <div className={s.vlabel} style={{ left: "50%", top: 0, color: "#c9ae78" }}>{t.vC}</div>
             <div className={s.vlabel} style={{ left: "10%", top: "93%", color: "#E3A7BC" }}>{t.vP}</div>
             <div className={s.vlabel} style={{ left: "90%", top: "93%", color: "#B98AE0" }}>{t.vT}</div>
-            {D.P.map((x: any) => (
+            {D.P.filter((x: any) => !x.noMap).map((x: any) => (
               <button key={x.id} className={`${s.proj} ${x.center ? s.center : ""}`} aria-pressed={cur === x.id}
                 style={{ left: x.x + "%", top: x.y + "%", ["--c" as any]: D.V[x.v[0]][0] }} onClick={() => pick(x.id)}>
                 <i className={s.orb}>{!x.center && <svg viewBox="0 0 24 24" fill="none" stroke="#1b0f22" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: D.ICON[x.id] }} />}</i>

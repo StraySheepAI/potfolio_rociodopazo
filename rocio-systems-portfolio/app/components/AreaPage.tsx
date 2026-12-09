@@ -20,7 +20,7 @@ const AREAS: Record<string, { kick: Copy; h1: Copy; lead: Copy; chips: Copy[]; i
     h1: { es: "Automatización con IA y prototipado de soluciones.", en: "AI automation and solution prototyping." },
     lead: { es: "Diseño sistemas que automatizan el trabajo repetitivo y prototipo soluciones con IA, siempre con evaluación y revisión humana. La tecnología es un medio, nunca un fin.", en: "I design systems that automate repetitive work and prototype AI solutions, always with evaluation and human review. Technology is a means, never an end." },
     chips: [{ es: "n8n · Make · Zapier", en: "n8n · Make · Zapier" }, { es: "Agentes de IA", en: "AI agents" }, { es: "API de WhatsApp Business", en: "WhatsApp Business API" }, { es: "MCP (Model Context Protocol)", en: "MCP (Model Context Protocol)" }, { es: "RAG con información propia", en: "RAG with your own data" }, { es: "Prototipado con Lovable, Claude y Cursor", en: "Prototyping with Lovable, Claude and Cursor" }, { es: "Evaluación y revisión humana", en: "Evaluation and human review" }, { es: "AI Fluency · Anthropic", en: "AI Fluency · Anthropic" }],
-    ids: ["wa", "atlas", "juegos"],
+    ids: ["wa", "skill", "atlas", "juegos"],
   },
   comcap: {
     kick: { es: "Comunicación y capacitación", en: "Communication & training" },
@@ -71,6 +71,7 @@ export default function AreaPage({ area }: { area: "cambio" | "tecnologia" | "co
             {media.length > 0 && <div className={s.media}><a href={media[p.tabs ? tab : 0]} target="_blank" rel="noreferrer"><img src={media[p.tabs ? tab : 0]} alt="" style={p.fit || p.tabs ? { objectFit: "contain", maxHeight: "none" } : undefined} /></a></div>}
             <div className={s.steps}><p><b>{t.ctx}</b>{p.ctx[lang]}</p><p><b>{t.dec}</b>{p.dec[lang]}</p><p><b>{t.res}</b>{p.res[lang]}</p></div>
             {p.status && <div className={s.status}>{p.status[lang]}</div>}
+            {p.link && <a href={p.link} target="_blank" rel="noreferrer" style={{display:"inline-block",marginTop:14,color:"#967B45",fontWeight:700}}>{lang === "es" ? "Abrir el prototipo ↗" : "Open the prototype ↗"}</a>}
           </div>
         </article>
       </div>

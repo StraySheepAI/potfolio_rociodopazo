@@ -26,10 +26,10 @@ const results = [
 const workTools = [
   {name:"Jira", mark:"JI", logo:"/logos/jira.svg"},
   {name:"Confluence", mark:"CO", logo:"/logos/confluence.svg"},
-  {name:"MantisBT", mark:"MB", logo:""},
+  {name:"MantisBT", mark:"MB", logo:"/logos/mantis.png"},
   {name:"Slack", mark:"SL", logo:"/logos/slack.svg"},
   {name:"Microsoft Teams", mark:"MT", logo:"/logos/teams.svg"},
-  {name:"Bizagi", mark:"BZ", logo:""},
+  {name:"Bizagi", mark:"BZ", logo:"/logos/bizagi.svg"},
   {name:"Microsoft Visio", mark:"VI", logo:"/logos/visio.svg"},
   {name:"Notion", mark:"NO", logo:"/logos/notion.svg"},
   {name:"Miro", mark:"MI", logo:"/logos/miro.svg"},
@@ -38,10 +38,10 @@ const systems = [
   {name:"Microsoft Dynamics 365", mark:"D365", logo:"/logos/dynamics365.svg"},
   {name:"Microsoft 365", mark:"M365", logo:"/logos/m365.svg"},
   {name:"Microsoft Azure", mark:"AZ", logo:"/logos/azure.svg"},
-  {name:"Attio", mark:"AT", logo:""},
-  {name:"HighLevel (GHL)", mark:"GHL", logo:""},
-  {name:"Podium", mark:"PO", logo:""},
-  {name:"CallTrackingMetrics (CTM)", mark:"CTM", logo:""},
+  {name:"Attio", mark:"AT", logo:"/logos/attio.svg"},
+  {name:"HighLevel (GHL)", mark:"GHL", logo:"/logos/ghl.png"},
+  {name:"Podium", mark:"PO", logo:"/logos/podium.png"},
+  {name:"CallTrackingMetrics (CTM)", mark:"CTM", logo:"/logos/ctm.png"},
 ];
 const automationAI = [
   {name:"n8n", mark:"N8N", logo:"/logos/n8n.svg"},
