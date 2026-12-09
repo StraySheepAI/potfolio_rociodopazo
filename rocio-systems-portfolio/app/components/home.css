@@ -35,16 +35,15 @@ body main.integrated-home header.hero{min-height:0!important;padding-top:26px!im
 /* Portfolio home hierarchy: one professional line; portrait before copy on mobile. */
 .integrated-home header.hero .hero-layout{grid-template-areas:"identity portrait" "description portrait";grid-template-rows:auto auto;row-gap:16px;align-items:start}
 .integrated-home header.hero .home-hero-identity{grid-area:identity;min-width:0}
-.integrated-home header.hero .home-hero-identity h1{margin:0 0 14px;color:#c45acb}
-.integrated-home header.hero .home-hero-professional{margin:0;color:#e1c58e;font:600 14px/1.55 Arial,sans-serif;letter-spacing:.015em;overflow-wrap:break-word}
+.integrated-home header.hero .home-hero-identity h1{margin:0 0 14px}
+.integrated-home header.hero .home-hero-professional{margin:0;white-space:normal;line-height:1.5}
 .integrated-home header.hero .hero-content{grid-area:description;min-width:0}
-.integrated-home header.hero .hero-promise{color:#f3ebf4}
 .integrated-home header.hero .hero-portrait{grid-area:portrait;align-self:center}
 @media(max-width:900px){
   .integrated-home header.hero .hero-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"identity" "portrait" "description";grid-template-rows:auto auto auto;row-gap:21px}
-  .integrated-home header.hero .home-hero-identity h1{font-size:clamp(42px,12vw,62px);line-height:1.04;margin-bottom:13px}
+  .integrated-home header.hero .home-hero-identity h1{margin-bottom:13px}
   .integrated-home header.hero .hero-content{padding:0;background:none}
   .integrated-home header.hero .hero-portrait{width:min(100%,260px);height:auto;aspect-ratio:260/322;margin:0 auto}
   .integrated-home header.hero .hero-portrait > img{top:-21%}
-  .integrated-home header.hero .hero-content .hero-promise{margin:0 0 16px;font-size:16px;line-height:1.5}
+  .integrated-home header.hero .hero-content .hero-promise{margin:0 0 16px}
 }

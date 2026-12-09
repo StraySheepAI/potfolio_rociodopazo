@@ -214,7 +214,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
       {integratedHome&&<>
         <div className="home-hero-identity">
           <h1>Rocío Dopazo</h1>
-          <p className="home-hero-professional">Head of IT Delivery · Senior IT Project Manager · Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI Automation"} · Capability Building</p>
+          <p className="eyebrow home-hero-professional">Head of IT Delivery · Senior IT Project Manager · Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI Automation"} · Capability Building</p>
         </div>
         <figure className="hero-portrait"><img src="/rocio-portrait-rd-consulting-v2.jpeg" alt={lang==="es"?"Retrato profesional de Rocío Dopazo":"Professional portrait of Rocío Dopazo"}/></figure>
       </>}
