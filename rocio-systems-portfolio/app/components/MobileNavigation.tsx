@@ -5,6 +5,7 @@ export default function MobileNavigation({ lang = "es" }: { lang?: "es" | "en" }
     { href: "/", es: "Inicio", en: "Home" },
     { href: "/#journey", es: "Mi recorrido", en: "My journey" },
     { href: "/#proyectos", es: "Proyectos", en: "Projects" },
+    { href: "/creativo", es: "Espacio creativo", en: "Creative space" },
     { href: "/capacitacion", es: "Capacitación", en: "Training" },
     { href: "/comunicacion", es: "Estrategia y comunicación", en: "Strategy & communication" },
     { href: "/cv", es: "CV", en: "CV" },
@@ -22,12 +23,6 @@ export default function MobileNavigation({ lang = "es" }: { lang?: "es" | "en" }
         onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
         {link[lang]}
       </a>)}
-      <details className="creative-mobile-more">
-        <summary>{lang === "es" ? "Más" : "More"}</summary>
-        <a href="https://www.rociodopazo.com/portfolio-creativo" onClick={e => e.currentTarget.closest(".mobile-navigation")?.removeAttribute("open")}>
-          {lang === "es" ? "Espacio creativo" : "Creative space"} ↗
-        </a>
-      </details>
     </nav>
   </details>;
 }
