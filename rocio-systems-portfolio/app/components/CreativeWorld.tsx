@@ -28,7 +28,7 @@ export default function CreativeWorld(){
   <div className={s.canvas} ref={host}/>
   <div className={s.stageHeading}><p className={s.eyebrow}>ROCÍO DOPAZO · VISION BUILDER</p><h1 id="creative-world-title">{phase==="computer"?<>Un mundo <br/>dentro de <em>una idea.</em></>:<>Estás en mi <br/><em>mundo creativo.</em></>}</h1><p>{phase==="computer"?"La pantalla es la puerta. La imaginación hace el resto.":"Tocá un objeto. Abrí una historia. Cambiá el punto de vista."}</p>
   {phase==="computer"?<button className={s.launch} aria-label="Abrir programa Mundo creativo" onClick={launch} disabled={!ready||error}>{!ready?"Preparando el escritorio…":"Abrir programa · Mundo creativo"}<span aria-hidden="true">↗</span></button>:<button className={s.back} onClick={()=>scene.current?.back()} disabled={phase==="entering"}>Volver a la computadora</button>}
-  <a className={s.skip} href="#creative-selection">Ver selección directamente</a></div>
+  <a className={s.skip} href="#creative-selection">Ver selección directamente</a><a className={s.skip} href="https://www.rociodopazo.com/portfolio-creativo">Ver portfolio creativo ↗</a></div>
   <div className={s.topControls}><button aria-pressed={motion} onClick={()=>setMotion(value=>!value)}>{motion?"Pausar movimiento":"Activar movimiento"}</button><button onClick={()=>open("credits")}>Créditos</button>{phase==="world"&&<button onClick={()=>scene.current?.toggleLamp()} aria-pressed={lampOn}>{lampOn?"Apagar lámpara":"Encender lámpara"}</button>}</div>
   {phase==="entering"&&<div className={s.transition} role="status"><span>Entrando al mundo creativo</span><i/></div>}
   {error&&<p className={s.fallback}>Podés explorar las obras en la selección de abajo.</p>}
