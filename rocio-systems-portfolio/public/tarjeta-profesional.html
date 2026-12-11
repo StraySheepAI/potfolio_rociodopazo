@@ -3,34 +3,36 @@
 <meta name="description" content="Portfolio, LinkedIn y contacto profesional de Rocío Dopazo.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#09030f;--panel:#180a22;--silver:#ebe4ef;--text:#dbd0df;--violet:#9c4dff;--pink:#ed9ce7;--gold:#967b45;--gold-light:#dfc58e}
+:root{color-scheme:dark;--base:#09030f;--ink:#ede2ef;--muted:#c9afd5;--rose:#e3a7bc;--violet:#9c4dff;--gold:#967B45;--line:rgba(150,123,69,.39)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,4vw,32px);font:600 17px/1.35 Rajdhani,system-ui,sans-serif;color:var(--silver);background:radial-gradient(ellipse at 75% 14%,#9c4dff42,transparent 57%),linear-gradient(180deg,#09030fc4,#09030f68 56%,#09030fe8),url('/mar-del-plata-night.png') center 68%/cover no-repeat,var(--bg)}
-main{width:min(100%,27rem);min-width:0;text-align:center;padding:clamp(19px,5vw,32px);border:1px solid #c45ad359;border-radius:24px;background:linear-gradient(145deg,#281a35e6,#100319f2);box-shadow:0 24px 65px #030006b3,0 0 42px #9c4dff26}
-.label{margin:0;color:var(--gold-light);font-size:.75rem;letter-spacing:.20em;text-transform:uppercase}
-h1{margin:.28rem 0 .6rem;color:var(--pink);font:600 clamp(2.35rem,9vw,3.35rem)/1 'Cormorant Garamond',Georgia,serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:clamp(12px,4vw,32px);font:16px/1.5 Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 72% 15%,#9c4dff21,transparent 53%),linear-gradient(180deg,#09030fae,#09030f55 58%,#09030fda),url('/mar-del-plata-night.png') center 68%/cover no-repeat,var(--base)}
+main{isolation:isolate;position:relative;width:min(100%,32rem);min-width:0;padding:clamp(18px,5vw,36px);text-align:center;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#250d30e8,#12051eea 76%);box-shadow:0 22px 54px -20px #030006a0,inset 0 1px 0 #967b452b}
+main>img{display:block;width:87px;height:auto;margin:0 auto .37rem;filter:drop-shadow(0 0 11px #967b4528)}
+.label{margin:0;color:var(--muted);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase}
+h1{margin:.25rem 0 .4rem;color:var(--rose);font:500 clamp(2.42rem,8.5vw,3.5rem)/1 'Cormorant Garamond',Georgia,serif}
 p{margin:0}
-.role{color:var(--silver);font:600 1.23rem/1.15 'Cormorant Garamond',Georgia,serif}
-.summary{color:var(--text);font-size:.98rem;margin:.35rem 0 0}
+.summary{max-width:26rem;margin:.25rem auto 0;color:var(--ink);font:400 1.07rem/1.35 'Cormorant Garamond',Georgia,serif}
 .professional-title span{white-space:nowrap}
-.vision{margin:.38rem 0 .9rem;color:var(--gold-light);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
-.actions{display:grid;gap:.5rem}
+.vision{margin:.55rem 0 .9rem;color:var(--muted);font-size:.69rem;letter-spacing:.17em;text-transform:uppercase}
+.actions{display:grid;gap:4px}
 a{color:inherit}
-.actions a{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.34rem .6rem;text-decoration:none;border:1px solid #c45ad359;border-radius:999px;font-weight:700}
+.actions a{display:flex;align-items:center;justify-content:center;gap:.48rem;min-height:44px;text-decoration:none}
 .actions a:hover,.foot:hover{text-decoration:underline;text-underline-offset:.22em}
-.actions .primary{background:#7130c4;border-color:#b07af4;color:#fff}
-.icons{width:1rem;height:1rem;flex:none}
-.links{display:grid;grid-template-columns:1.25fr 1fr;gap:.5rem}
-.actions .consulting{justify-self:center;border-color:transparent;color:var(--gold-light);font-size:.96rem}
-.consulting img{width:38px;height:27px;object-fit:contain}
-a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-.qr{width:min(100%,14.4rem);margin:.85rem auto .2rem;padding:6px;border:1px solid #c45ad365;border-radius:14px;background:#29163a;box-shadow:0 0 32px #9c4dff30}
-.qr svg{display:block;width:100%;height:auto;border-radius:7px}
-.foot{display:inline-flex;align-items:center;min-height:44px;color:var(--pink);font-size:.92rem;text-underline-offset:.2em}
+.actions .primary{min-height:48px;border:1px solid #b98ae09c;border-radius:10px;background:linear-gradient(129deg,#2d1344,#432052 53%,#301340);color:#f4e5f7;font-size:.9rem;box-shadow:inset 0 1px 0 #d8b9f335,0 5px 16px #07030c50}
+.icons{width:1.12rem;height:1.12rem;flex:none}
+.links{display:flex;justify-content:center;flex-wrap:wrap;column-gap:1.25rem}
+.links a{color:var(--muted);font-size:.82rem}
+footer{margin-top:.38rem;padding-top:.3rem;border-top:1px solid #967b453a}
+.actions .consulting{justify-self:center;color:var(--ink);font:500 1rem 'Cormorant Garamond',Georgia,serif}
+.consulting img{width:35px;height:27px;object-fit:contain}
+a:focus-visible{outline:2px solid #c9afd5;outline-offset:3px}
+.qr{width:min(100%,14.7rem);margin:.95rem auto .2rem;padding:7px;border:1px solid var(--gold);border-radius:11px;background:linear-gradient(145deg,#351443a8,#180a22);box-shadow:0 6px 24px #9c4dff26}
+.qr svg{display:block;width:100%;height:auto;border-radius:5px}
+.foot{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.82rem;text-underline-offset:.23em}
 [hidden]{display:none!important}
-@media(max-width:330px){.links{grid-template-columns:1fr}}
 </style>
 </head><body><main>
+<img src="/rd-consulting-symbol.png" alt="" width="896" height="592">
 <p class="label">RD Profesional</p>
 <h1>Rocío Dopazo</h1>
 <section id="qr" aria-label="Código QR">
@@ -44,7 +46,7 @@ a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 <div class="actions">
 <a class="primary" href="/rocio-dopazo-profesional.vcf"><svg class="icons" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2 M19 8v6 M16 11h6"/></svg>Guardar contacto</a>
 <div class="links"><a href="/?lang=es">Portfolio profesional</a><a href="https://www.linkedin.com/in/rociodopazo">LinkedIn</a></div>
-<a class="consulting" href="https://consulting.rociodopazo.com/"><img src="/rd-consulting-symbol.png" alt="" width="38" height="27">RD Consulting <span aria-hidden="true">↗</span></a>
+<footer><a class="consulting" href="https://consulting.rociodopazo.com/"><img src="/rd-consulting-symbol.png" alt="" width="38" height="27">RD Consulting <span aria-hidden="true">↗</span></a></footer>
 </div>
 </section>
 </main><script>
