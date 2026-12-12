@@ -34,7 +34,7 @@ const AREAS: Record<string, { kick: Copy; h1: Copy; lead: Copy; chips: Copy[]; i
     lead: { es: "Estrategia, comunicación y capacitación atraviesan todo lo que hago: para que un cambio se entienda, se adopte y deje capacidad instalada.", en: "Strategy, communication and training run through everything I do: so change is understood, adopted and leaves lasting capability." },
     chips: [{ es: "Estrategia de lanzamiento", en: "Launch strategy" }, { es: "Comunicación institucional y comercial", en: "Institutional and commercial communication" }, { es: "Diseño de capacitaciones", en: "Training design" }, { es: "Juegos para capacitar", en: "Games for training" }, { es: "Facilitación", en: "Facilitation" }],
     ids: ["ff", "taller", "leo", "juegos"],
-    links: [{ href: "/comunicacion", label: { es: "Estrategia y comunicación →", en: "Strategy & communication →" } }, { href: "/capacitacion", label: { es: "Capacitación y formación →", en: "Training and education →" } }],
+    links: [{ href: "/comunicacion", label: { es: "Estrategia y comunicación →", en: "Strategy & communication →" } }, { href: "/capacitacion", label: { es: "Capacitación y formación →", en: "Training and education →" } }, { href: "/capacitacion#fotos-capacitacion", label: { es: "Fotos de capacitación →", en: "Training photos →" } }],
   },
 };
 

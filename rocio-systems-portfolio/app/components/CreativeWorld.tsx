@@ -1,5 +1,6 @@
 "use client";
 import LocalizedContent from "./LocalizedContent";
+import { CreativeOpening } from "./SectionOpening";
 import {usePortfolioExperience} from "./PortfolioExperience";
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import type {SceneAPI,ScenePhase,DeskTarget} from "./creative-scene";
@@ -26,7 +27,7 @@ export default function CreativeWorld(){
  return <LocalizedContent><main className={s.world} data-creative-phase={phase} data-desk-light={lampOn?"on":"off"} data-world-light={lampOn?"on":"off"}>
  <section className={`${s.stage} ${phase!=="computer"?s.inWorld:""}`} aria-labelledby="creative-world-title">
   <div className={s.canvas} ref={host}/>
-  <div className={s.stageHeading}><p className={s.eyebrow}>ROCÍO DOPAZO · VISION BUILDER</p><h1 id="creative-world-title">{phase==="computer"?<>Un mundo <br/>dentro de <em>una idea.</em></>:<>Estás en mi <br/><em>mundo creativo.</em></>}</h1><p>{phase==="computer"?"La pantalla es la puerta. La imaginación hace el resto.":"Tocá un objeto. Abrí una historia. Cambiá el punto de vista."}</p>
+  <div className={s.stageHeading}><p className={s.eyebrow}>ROCÍO DOPAZO · VISION BUILDER</p><h1 id="creative-world-title">{phase==="computer"?<CreativeOpening/>:<>Estás en mi <br/><em>mundo creativo.</em></>}</h1><p>{phase==="computer"?"La pantalla es la puerta. La imaginación hace el resto.":"Tocá un objeto. Abrí una historia. Cambiá el punto de vista."}</p>
   {phase==="computer"?<button className={s.launch} aria-label="Abrir programa Mundo creativo" onClick={launch} disabled={!ready||error}>{!ready?"Preparando el escritorio…":"Abrir programa · Mundo creativo"}<span aria-hidden="true">↗</span></button>:<button className={s.back} onClick={()=>scene.current?.back()} disabled={phase==="entering"}>Volver a la computadora</button>}
   <a className={s.skip} href="#creative-selection">Ver selección directamente</a><a className={s.skip} href="https://www.rociodopazo.com/portfolio-creativo">Ver portfolio creativo ↗</a></div>
   <div className={s.topControls}><button aria-pressed={motion} onClick={()=>setMotion(value=>!value)}>{motion?"Pausar movimiento":"Activar movimiento"}</button><button onClick={()=>open("credits")}>Créditos</button>{phase==="world"&&<button onClick={()=>scene.current?.toggleLamp()} aria-pressed={lampOn}>{lampOn?"Apagar lámpara":"Encender lámpara"}</button>}</div>

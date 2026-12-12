@@ -1,3 +1,4 @@
+import { SectionOpening } from "../components/SectionOpening";
 import LocalizedContent from "../components/LocalizedContent";
 import Link from "next/link";
 import ExperiencePath from "../components/ExperiencePath";
@@ -24,7 +25,7 @@ export default function ComunicacionPage() {
   return <LocalizedContent><main className="training-page communication-page">
 
 
-    <header className="training-hero"><div className="training-hero-copy"><p className="section-kicker">Estrategia y comunicación · Dirección creativa</p><h1>Siempre pensé en <em>cómo llegar.</em></h1><p className="training-dek">En una conversación, en un informe para la dirección, en un escenario o detrás de una cámara. Hoy pongo esa pregunta en el centro de mi trabajo: diseñar cómo llega un mensaje a quien tiene que recibirlo.</p><div className="training-actions"><Link className="button primary" href="#contacto">Conversar</Link><Link className="button secondary" href="/">Volver al inicio</Link></div></div><figure className="training-portrait"><img src="/assets/communication/rocio-microfono-editorial.png" alt="Rocío Dopazo con auriculares y micrófono en una sesión de locución"/><figcaption>Voz · Locución · Comunicación</figcaption></figure></header>
+    <header className="training-hero"><div className="training-hero-copy"><p className="section-kicker">Estrategia y comunicación · Dirección creativa</p><SectionOpening section="communication"/><div className="training-actions"><Link className="button primary" href="#contacto">Conversar</Link><Link className="button secondary" href="/">Volver al inicio</Link></div></div><figure className="training-portrait"><img src="/assets/communication/rocio-microfono-editorial.png" alt="Rocío Dopazo con auriculares y micrófono en una sesión de locución"/><figcaption>Voz · Locución · Comunicación</figcaption></figure></header>
 
     <ExperiencePath kind="communication"/>
     <section className="training-intro"><p className="section-kicker">Qué hago</p><h2>Una estrategia clara encuentra su forma.</h2><p>Trabajo en la intersección entre pensamiento estratégico, sensibilidad creativa y lectura de audiencias. Cada pieza tiene un propósito: orientar, explicar, convocar o hacer que algo se mueva.</p></section>

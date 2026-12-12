@@ -53,7 +53,7 @@ export default function usePortfolioAudio(pathname: string) {
   function type(){
     if(!wanted.current||suspended.current||ctx.current?.state!=="running"||!samples.current.length)return;
     const now=performance.now();
-    if(now-lastKey.current<145)return;
+    if(now-lastKey.current<95)return;
     lastKey.current=now;
     const c=ctx.current;
     const source=c.createBufferSource(),gain=c.createGain();
