@@ -5,6 +5,12 @@ import { usePortfolioExperience } from "./PortfolioExperience";
 import { MAP_DATA } from "./project-map-data";
 import s from "./project-map.module.css";
 
+import { ChapterHeading, ExploreCases, PortfolioWelcome } from "./PortfolioWelcome";
+const welcomes = {
+ cambio: {es:"Primero miro cómo se trabaja hoy. Después diseño el cambio para que el equipo pueda sostenerlo en el día a día.",en:"I look at how work happens today, then design a change the team can sustain day to day."},
+ tecnologia: {es:"Antes de elegir una herramienta, miro qué trabajo puede ahorrar. Después, lo llevo a un prototipo que se pueda probar.",en:"Before choosing a tool, I look at the work it could save. Then I build a prototype we can actually test."},
+ comcap: {es:"Si un cambio no se entiende, es difícil llevarlo a la práctica. Por eso diseño formas de explicarlo, probarlo y aprender en equipo.",en:"If people cannot understand a change, it is hard to put into practice. I design ways for teams to explain it, test it and learn together."},
+} as const;
 const D: any = MAP_DATA;
 type Copy = { es: string; en: string };
 const AREAS: Record<string, { kick: Copy; h1: Copy; lead: Copy; chips: Copy[]; ids: string[]; links?: { href: string; label: Copy }[] }> = {
@@ -45,13 +51,14 @@ export default function AreaPage({ area }: { area: "cambio" | "tecnologia" | "co
   const media = Array.isArray(p.media) ? p.media : [];
   return (
     <main className={s.wrap}>
-      <header>
+      <header><ChapterHeading lang={lang}>
         <p className={s.kick}>{A.kick[lang]}</p>
-        <h1 className={s.h1}>{A.h1[lang]}</h1>
+        <h1 className={s.h1}><PortfolioWelcome lines={[A.h1[lang],welcomes[area][lang]]}/></h1>
         <p className={s.lead}>{A.lead[lang]}</p>
         <div className={s.chips}>{A.chips.map((c) => <span key={c.es}>{c[lang]}</span>)}</div>
         {A.links && <div className={s.links}>{A.links.map((x) => <Link key={x.href} href={x.href}>{x.label[lang]}</Link>)}</div>}
-      </header>
+      </ChapterHeading></header>
+      <ExploreCases label={lang === "es" ? "Explorar " + A.kick.es.toLowerCase() : "Explore " + A.kick.en.toLowerCase()}>
       <div className={s.stage}>
         <div className={s.cards}>
           {projects.map((x: any) => (
@@ -75,6 +82,7 @@ export default function AreaPage({ area }: { area: "cambio" | "tecnologia" | "co
           </div>
         </article>
       </div>
+      </ExploreCases>
     </main>
   );
 }

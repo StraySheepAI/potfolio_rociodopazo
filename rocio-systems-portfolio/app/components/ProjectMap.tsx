@@ -4,6 +4,8 @@ import { usePortfolioExperience } from "./PortfolioExperience";
 import { MAP_DATA } from "./project-map-data";
 import s from "./project-map.module.css";
 
+import { ChapterHeading, PortfolioWelcome, ExploreCases } from "./PortfolioWelcome";
+
 type Lang = "es" | "en";
 const D: any = MAP_DATA;
 
@@ -20,11 +22,12 @@ export default function ProjectMap() {
   const media = Array.isArray(p.media) ? p.media : [];
   return (
     <main className={s.wrap}>
-      <header>
+      <header><ChapterHeading lang={lang}>
         <p className={s.kick}>{t.kick}</p>
         <h1 className={s.h1}>{lang === "es" ? "Proyectos." : "Projects."}<br /><em>{lang === "es" ? "Una misma forma de mirar." : "One way of seeing."}</em></h1>
-        <p className={s.lead}>{t.lead}</p>
-      </header>
+        <PortfolioWelcome className={s.lead} lines={lang === "es" ? ["Distintos proyectos, una misma forma de mirar.",t.lead] : ["Different projects, one way of seeing.",t.lead]}/>
+      </ChapterHeading></header>
+      <ExploreCases label={lang === "es" ? "Explorar proyectos" : "Explore projects"}>
       <div className={s.stage}>
         <div>
           <div className={s.map}>
@@ -71,6 +74,7 @@ export default function ProjectMap() {
           </div>
         </article>
       </div>
+      </ExploreCases>
     </main>
   );
 }

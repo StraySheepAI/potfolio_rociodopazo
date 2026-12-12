@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { PortfolioWelcome, TypedText } from "./PortfolioWelcome";
 import LocalizedContent from "./LocalizedContent";
 import { usePortfolioExperience } from "./PortfolioExperience";
 
@@ -213,20 +215,27 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
     <header id="top" className="hero"><img className="hero-city" src="/mar-del-plata-night.png" alt="" aria-hidden="true"/><div className="container hero-layout">
       {integratedHome&&<>
         <div className="home-hero-identity">
-          <h1>Rocío Dopazo</h1>
-          <p className="eyebrow home-hero-professional">Head of IT Delivery · Senior IT Project Manager · Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI\u00a0Automation"} · Capability Building</p>
+          <h1><TypedText text="Rocío Dopazo" start={160} step={55}/></h1>
+          <p className="eyebrow home-hero-professional"><TypedText start={980} step={24} text={`Head of IT Delivery · Senior IT Project Manager · Systems & Change Architect · ${lang==="es"?"Automatización con IA":"AI Automation"} · Capability Building`}/></p>
         </div>
         <figure className="hero-portrait"><img src="/rocio-portrait-rd-consulting-v2.jpeg" alt={lang==="es"?"Retrato profesional de Rocío Dopazo":"Professional portrait of Rocío Dopazo"}/><figcaption>Systems &amp; Change Architect</figcaption></figure>
       </>}
       <div className="hero-content">
         {!integratedHome&&<><p className="eyebrow">Head of IT Delivery · Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI Automation"}</p><h1>Rocío Dopazo</h1><p className="hero-role" style={{marginTop:8}}>Head of IT Delivery <span>·</span> Senior IT Project Manager <span>·</span> Systems &amp; Change Architect <span>·</span> Capability Building <span>·</span> {lang==="es"?"Automatización con IA":"AI Automation"}</p></>}
         {integratedHome?<>
-          <p className="hero-promise">{lang==="es"?"Diseño y transformo sistemas organizacionales integrando estrategia, procesos, personas y tecnología para resolver problemas complejos y desarrollar capacidades sostenibles.":"I design and transform organizational systems, integrating strategy, processes, people and technology to solve complex problems and build sustainable capabilities."}</p>
-          <p className="hero-tagline">{lang==="es"?"La tecnología siempre es un medio, nunca un fin en sí mismo.":"Technology is always a means, never an end in itself."}</p>
+          <PortfolioWelcome className="hero-promise" start={4200} step={27} hold={2550} lines={lang==="es"?[
+            "Qué bueno que estés acá. Diseño y transformo sistemas organizacionales. Mi trabajo empieza por mirar cómo se conectan la estrategia, los procesos, las personas y la tecnología.",
+            "Para mí, la tecnología es un medio, no un fin en sí mismo. Por eso, antes de automatizar, miro cómo funciona el sistema.",
+            "Porque si no ves el sistema, podés automatizar el caos.",
+          ]:[
+            "I’m glad you’re here. I design and transform organizational systems. My work starts by looking at how strategy, processes, people and technology connect.",
+            "For me, technology is a means, not an end in itself. Before automating, I look at how the system actually works.",
+            "If you don’t see the system, you can automate the chaos.",
+          ]}/>
         </>:<><p className="hero-tagline">{lang==="es"?"La tecnología siempre es un medio, nunca un fin en sí mismo.":"Technology is always a means, never an end in itself."}</p><p className="hero-promise">{lang==="es"?"Diseño y transformo sistemas organizacionales integrando estrategia, procesos, personas y tecnología para resolver problemas complejos y desarrollar capacidades sostenibles.":"I design and transform organizational systems, integrating strategy, processes, people and technology to solve complex problems and build sustainable capabilities."}</p></>}
         <details className="hero-profile-details"><summary>{lang==="es"?"Mi actividad actual y perfil profesional":"Current work and professional profile"}</summary><p className="hero-role">{integratedHome?(lang==="es"?"Gestión del cambio":"Change Management"):<>Systems &amp; Change Architect <span>·</span> IT Delivery <span>·</span> Change Management</>}</p><p className="hero-location">Buenos Aires, Argentina</p>
         <p className="availability">{lang==="es"?"Actualmente lidero RD Consulting y desarrollo proyectos de sistemas y transformación tecnológica.":"Open to remote roles and hybrid opportunities. I currently lead my own consultancy, RD Consulting, developing systems and technology transformation projects."}</p></details>
-        <div className="hero-actions" style={{marginBottom:14}}><a className="button secondary" href="/cambio">{lang==="es"?"Cambio organizacional":"Organizational change"}</a><a className="button secondary" href="/tecnologia">{lang==="es"?"Tecnología e IA":"Technology & AI"}</a><a className="button secondary" href="/comunicacion-capacitacion">{lang==="es"?"Comunicación y capacitación":"Communication & training"}</a></div><div className="hero-actions"><a className="button primary" href="/recorrido">{lang==="es"?"Explorar mi recorrido":"Explore my journey"}</a><a className="button secondary" href="/cv/CV-Rocio-C-Dopazo.pdf" download>{lang==="es"?"Descargar CV":"Download CV"} ↓</a><a className="hero-consulting-link" href="https://consulting.rociodopazo.com/" target="_blank" rel="noreferrer"><span>03</span>{lang==="es"?"Conocer mi consultora · RD Consulting":"Explore my consultancy · RD Consulting"}<b aria-hidden="true">↗</b></a></div>
+        <div className="hero-actions" style={{marginBottom:14}}><Link className="button secondary" href="/cambio">{lang==="es"?"Cambio organizacional":"Organizational change"}</Link><Link className="button secondary" href="/tecnologia">{lang==="es"?"Tecnología e IA":"Technology & AI"}</Link><Link className="button secondary" href="/comunicacion-capacitacion">{lang==="es"?"Comunicación y capacitación":"Communication & training"}</Link></div><div className="hero-actions"><Link className="button primary" href="/recorrido">{lang==="es"?"Explorar mi recorrido":"Explore my journey"}</Link><a className="button secondary" href="/cv/CV-Rocio-C-Dopazo.pdf" download>{lang==="es"?"Descargar CV":"Download CV"} ↓</a><a className="hero-consulting-link" href="https://consulting.rociodopazo.com/" target="_blank" rel="noreferrer"><span>03</span>{lang==="es"?"Si querés saber más, conocé RD Consulting":"To learn more, explore RD Consulting"}<b aria-hidden="true">↗</b></a></div>
       </div>
       {!integratedHome&&<figure className="hero-portrait"><img src="/rocio-portrait-final-v7.jpeg" alt="Retrato profesional de Rocío Dopazo"/><figcaption>Systems &amp; Change Architect</figcaption></figure>}
     </div></header>
@@ -234,7 +243,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
     <section className="entry-portals" aria-label={lang==="es"?"Explorá las páginas del portfolio":"Explore the portfolio pages"}>
       <a href="/proyectos#project-gallery"><span>{lang==="es"?"PROYECTOS E IMÁGENES":"PROJECTS & IMAGES"}</span><strong>{lang==="es"?"Portfolio con fotos":"Photo portfolio"}</strong><p>{lang==="es"?"La galería completa de productos, sistemas y experiencias.":"The full gallery of products, systems and experiences."}</p></a>
       <a href="/recorrido#journey"><span>{lang==="es"?"EXPLORACIÓN INTERACTIVA":"INTERACTIVE EXPLORATION"}</span><strong>{lang==="es"?"El mapa de mi trayectoria":"My career map"}</strong><p>{lang==="es"?"Mové el mapa y conectá las capacidades que fui construyendo.":"Move the map and connect the capabilities I built."}</p></a>
-      <a href="https://www.rociodopazo.com/portfolio-creativo"><span>{lang==="es"?"ARTE, VOZ Y NARRATIVA":"ART, VOICE & NARRATIVE"}</span><strong>{lang==="es"?"Espacio creativo":"Creative space"}</strong><p>{lang==="es"?"Obras y proyectos en una galería visual en movimiento.":"Works and projects in a moving visual gallery."}</p></a>
+      <a href="/creativo"><span>{lang==="es"?"ARTE, VOZ Y NARRATIVA":"ART, VOICE & NARRATIVE"}</span><strong>{lang==="es"?"Espacio creativo":"Creative space"}</strong><p>{lang==="es"?"Obras y proyectos en una galería visual en movimiento.":"Works and projects in a moving visual gallery."}</p></a>
     </section>
     <aside className="metrics-ticker" aria-label={lang==="es"?"Experiencia profesional":"Professional experience"}><div className="ticker-track">{[0,1,2,3].map(copy=><div className="ticker-set" aria-hidden={copy!==0} key={copy}>{[
       {n:"19+",es:"Trayectoria",en:"Track record"},{n:"25+",es:"Iniciativas tech",en:"Tech initiatives"},{n:"30+",es:"Profesionales liderados",en:"Professionals led"},{n:"3",es:"Soluciones AI en producción",en:"AI solutions in production"},{n:"2°",es:"Premio AI Weekend 2026",en:"AI Weekend 2026 award"},{n:"",es:"Universidad · Cámara de Diputados — docencia y capacitación",en:"University · Chamber of Deputies — teaching and training"}

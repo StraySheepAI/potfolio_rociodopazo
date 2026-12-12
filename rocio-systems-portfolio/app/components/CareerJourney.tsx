@@ -1,4 +1,5 @@
 "use client";
+import { ChapterHeading, PortfolioWelcome } from "./PortfolioWelcome";
 import LocalizedContent from "./LocalizedContent";
 import { usePortfolioExperience } from "./PortfolioExperience";
 
@@ -649,7 +650,7 @@ export default function CareerJourney(){
   const [activeStage,setActiveStage]=useState(0);
   const chooseCase=(index:number)=>{setActiveCase(index);setActiveStage(0)};
   return <LocalizedContent><main className="portfolio-page">
-    <header className="route-intro"><p className="section-kicker">{lang==="es"?"Mi recorrido":"My journey"}</p><h1>{lang==="es"?"Una trayectoria que conecta disciplinas.":"A career connecting disciplines."}</h1><p>{lang==="es"?"Investigación, formación y experiencia organizacional: el criterio que hoy aplico a sistemas, tecnología e inteligencia artificial.":"Research, education and organizational experience: the judgment I now apply to systems, technology and artificial intelligence."}</p><nav className="route-index" aria-label="En esta página"><a href="#journey">{lang==="es"?"Mapa":"Map"}</a><a href="#investigacion">{lang==="es"?"Investigación":"Research"}</a><a href="#formation">{lang==="es"?"Formación":"Education"}</a><a href="#ia">{lang==="es"?"Inteligencia artificial":"Artificial intelligence"}</a><a href="#cases">{lang==="es"?"Casos":"Cases"}</a></nav></header>
+    <header className="route-intro"><ChapterHeading lang={lang}><p className="section-kicker">{lang==="es"?"Mi recorrido":"My journey"}</p><h1><PortfolioWelcome lines={lang==="es"?["Mi recorrido no fue una línea recta.","Una trayectoria que conecta disciplinas."]:["My career wasn’t a straight line.","A career connecting disciplines."]}/></h1><p>{lang==="es"?"Investigación, formación y experiencia organizacional: el criterio que hoy aplico a sistemas, tecnología e inteligencia artificial.":"Research, education and organizational experience: the judgment I now apply to systems, technology and artificial intelligence."}</p><nav className="route-index" aria-label="En esta página"><a href="#journey">{lang==="es"?"Mapa":"Map"}</a><a href="#investigacion">{lang==="es"?"Investigación":"Research"}</a><a href="#formation">{lang==="es"?"Formación":"Education"}</a><a href="#ia">{lang==="es"?"Inteligencia artificial":"Artificial intelligence"}</a><a href="#cases">{lang==="es"?"Casos":"Cases"}</a></nav></ChapterHeading></header>
     <HomeJourney lang={lang}/><CareerFoundations lang={lang}/>
     <details className="career-origin"><summary>{lang==="es"?"El origen: el primer sistema que diseñé":"The beginning: the first system I designed"}</summary>
     <section id="origin" className="portfolio-explorer" style={{scrollMarginTop:88}}>
