@@ -58,7 +58,7 @@ test('Academic experience and AI are stations in both rotating career maps',()=>
  assert.ok(pages.get('/proyectos').includes('OFFICINA · Oficina reconfigurable'));
  assert.ok(pages.get('/proyectos').includes('Taller de comunicación'));
  assert.ok(pages.get('/proyectos').includes('Automatización e IA · Grupo OMINT'));
- assert.ok(pages.get('/creativo').includes('https://mpaflow.com/'));
+ assert.ok(pages.get('/creativo').includes('https://consulting.rociodopazo.com/'));
 });
 
 test('Results and three capabilities lead the home, with a distinct graphic design exhibition',()=>{
