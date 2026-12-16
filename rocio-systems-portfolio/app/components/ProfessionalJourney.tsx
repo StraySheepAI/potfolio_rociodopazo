@@ -352,7 +352,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
     </details></div></section>
     </>}
     <section id="contact" className="section contact-section"><div className="container narrow"><p className="section-kicker">{lang==="es"?"Contacto":"Contact"}</p><h2>{lang==="es"?"Conversemos sobre tu sistema":"Let's talk about your system"}</h2><p className="contact-intro">{lang==="es"?"Escribime si querés revisar la fricción de tus procesos, sistemas o equipos.":"Write to me if you want to look at the friction in your processes, systems or teams."}</p><div className="contact-cards"><a href="mailto:rc@rociodopazo.com" className="contact-card"><span>Email</span><strong>rc@rociodopazo.com</strong></a><a href="https://www.linkedin.com/in/rociodopazo" target="_blank" rel="noreferrer" className="contact-card"><span>LinkedIn</span><strong>linkedin.com/in/rociodopazo</strong></a><a href="https://calendar.app.google/bXkUipGGjhYoKkbZ6" target="_blank" rel="noreferrer" className="contact-card"><span>{lang==="es"?"Agendar llamada":"Book a call"}</span><strong>{lang==="es"?"30 min · Google Meet":"30 min · Google Meet"}</strong></a><a href="https://consulting.rociodopazo.com/" target="_blank" rel="noreferrer" className="contact-card brand-card"><img src="/rd-consulting-symbol.png" alt="RD Consulting"/><span><small>{lang==="es"?"Práctica profesional":"Professional practice"}</small><strong>RD Consulting</strong></span></a></div></div></section>
-    <footer>© 2026 Rocío Dopazo · RD Consulting — MPA Flow</footer>
+    <footer>© 2026 Rocío Dopazo · RD Consulting</footer>
   </main></LocalizedContent>
 }
 
