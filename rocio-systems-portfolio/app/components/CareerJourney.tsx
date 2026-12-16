@@ -534,7 +534,7 @@ const cases = [
   {
     "id": "architecture",
     "number": "11",
-    "organization": "MPA FLOW · THE KNOWING AGENCY",
+    "organization": "RD CONSULTING · THE KNOWING AGENCY",
     "year": "2026",
     "image": "/system-atlas-v16.png",
     "imageAlt": {
