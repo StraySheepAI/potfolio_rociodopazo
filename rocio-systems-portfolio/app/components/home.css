@@ -47,3 +47,6 @@ body main.integrated-home header.hero{min-height:0!important;padding-top:26px!im
   .integrated-home header.hero .hero-portrait > img{top:-11%}
   .integrated-home header.hero .hero-content .hero-promise{margin:0 0 16px}
 }
+
+/* Frase de criterio sobre IA (Rocío, 18/12/2026) */
+.home-approach .home-approach-quote{margin:0 0 28px;padding:4px 0 4px 22px;border-left:2px solid #967b45;font:italic 400 clamp(20px,1.9vw,24px)/1.45 'Cormorant Garamond',Georgia,serif;color:#e2d3e8}
