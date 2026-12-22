@@ -1,0 +1,46 @@
+/* Portada: decisiones de Rocío, 22/12/2026. El dorado sale de medir su logo (#75571f a #fef4b9) y siempre lleva luz y sombra: nunca un tono parejo. El nombre va en su rosa. */
+.integrated-home,.portfolio-header{--oro:linear-gradient(172deg,#fbeab0 4%,#e3c57e 26%,#b38d47 50%,#f2d893 63%,#c9a45a 80%,#94712f 100%);--oro-chico:linear-gradient(100deg,#c9a45a,#f2d893 28%,#c39d54 52%,#f6e2a4 74%,#c9a45a);--rosa:linear-gradient(176deg,#ffd3e8 6%,#f08fc0 30%,#ce4a92 56%,#f3a0ca 72%,#c2438a 100%)}
+.integrated-home header.hero .home-hero-identity h1 [class*=char]{background:var(--rosa);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;padding:.08em .02em .2em;margin:-.08em -.02em -.2em}
+.integrated-home header.hero .home-hero-identity h1{text-shadow:none;filter:drop-shadow(0 2px 10px #0a0210cc)}
+.integrated-home #resultados .evidence-grid strong,.integrated-home h2 em{background:var(--oro);background-size:100% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+.integrated-home h2 em{background-image:var(--oro-chico);background-size:180% 100%}
+.portfolio-header small,.integrated-home .home-section-heading>div:first-child>p:first-child,.integrated-home .home-creative-copy>p:first-child,.integrated-home .home-approach>div:first-child>p:first-child,.integrated-home .contact-card>span:not(:has(small)),.integrated-home .contact-card small{background:var(--oro-chico);background-clip:text;-webkit-background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;width:fit-content}
+.integrated-home .home-section-heading a,.integrated-home .home-creative-copy>a,.integrated-home .home-approach-links a,.integrated-home .hero-profile-details summary,.integrated-home .home-approach summary{color:#dcbf7c}
+.integrated-home .hero-actions .button.secondary{color:#ecd194;border-color:#c9a45a88}
+.integrated-home .hero-actions .button.primary{background:linear-gradient(111deg,#fff0 42%,#fff5db88 54%,#fff0 63%),linear-gradient(174deg,#f2d893,#d8b76c 28%,#b38d47 60%,#e3c57e);color:#1c0a26;text-shadow:none;border-color:#f2d893}
+/* letras de la consultora: Cormorant + Inter */
+.integrated-home,.portfolio-header,.integrated-home :is(p,a,li,button,summary,small,span,figcaption,label,b),.portfolio-header :is(nav a,button,summary,small){font-family:Inter,system-ui,sans-serif}
+.integrated-home :is(h1,h2,h3) :is(span,b){font-family:inherit}
+.integrated-home header.hero .home-hero-phrase{font:italic 400 clamp(30px,3.5vw,46px)/1.1 'Cormorant Garamond',Georgia,serif;color:#f6dfe9;margin:0 0 16px;max-width:15em;text-shadow:0 2px 16px #07020c}
+.integrated-home header.hero p.home-hero-professional{font:500 15px/1.65 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:#eadfd0}
+.integrated-home .hero-actions .button{font-size:14px;letter-spacing:.05em}
+/* ciclo de MPA Flow */
+.mpa-cycle{list-style:none;display:flex;flex-wrap:wrap;gap:8px 0;margin:26px 0 0;padding:0}
+.mpa-cycle li{font:400 24px/1.2 'Cormorant Garamond',Georgia,serif;color:#f1e4f3}
+.mpa-cycle li:not(:last-child)::after{content:"→";margin:0 12px;color:#dcbf7c}
+.integrated-home .mpa-cycle-note{font-size:16px;color:#c9b6d0;margin:10px 0 0}
+.integrated-home .home-approach details{margin:0 0 22px}.integrated-home .home-approach details>p{margin-top:14px}
+.integrated-home .home-approach summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:16px}
+/* contacto */
+.integrated-home .contact-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.integrated-home .contact-card{min-height:118px;padding:22px 26px;margin:0}
+.integrated-home .contact-card strong{overflow-wrap:anywhere}
+.portfolio-header .portfolio-more,.portfolio-header .portfolio-more>summary{margin-top:0;margin-bottom:0;align-self:center}
+@media(max-width:700px){.integrated-home .contact-cards{grid-template-columns:1fr;gap:12px}.integrated-home .contact-card{min-height:92px}}
+/* resto de letras a Inter, y nada por debajo de 14 */
+.integrated-home :is(.evidence-heading,.capability-paths,.home-section-heading,.home-project,.home-creative-copy,.home-approach) p,.integrated-home .evidence-grid :is(span,small),.integrated-home .home-project :is(span,small),.integrated-home .capability-paths span,.integrated-home .home-approach p strong,.integrated-home [class*=coreEvidence] :is(strong,span,button),.portfolio-utilities a{font-family:Inter,system-ui,sans-serif!important}
+.portfolio-header .portfolio-identity small,.portfolio-header .portfolio-sound span,.portfolio-header :is(.portfolio-language,.portfolio-utilities>a,.portfolio-more>summary,.portfolio-more a),.integrated-home .hero-portrait figcaption,.integrated-home .hero-role,.integrated-home .hero-location,.integrated-home .hero-consulting-link,.integrated-home .hero-consulting-link b,.integrated-home .section-kicker,.integrated-home .evidence-grid small,.integrated-home .home-section-heading>div:first-child>p:first-child,.integrated-home .home-project small,.integrated-home [class*=journey_kicker],.integrated-home [class*=coreEvidence] :is(strong,span,button),.integrated-home [class*=orbitStation] small,.integrated-home [class*=cosmicControls] button,.integrated-home [class*=stationIndex] button,.integrated-home .home-creative-copy>p:first-child,.integrated-home .home-approach>div:first-child>p:first-child,.integrated-home .systems-banner span,.integrated-home .contact-card>span:not(:has(small)),.integrated-home .contact-card small,.integrated-home footer{font-size:14px!important}
+.integrated-home .hero-portrait figcaption,.integrated-home .section-kicker{letter-spacing:.14em}
+/* mapa y cierre: el mismo dorado trabajado */
+.integrated-home .home-journey h2 em,.integrated-home [class*=cosmicCore] em{background:var(--oro-chico)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.integrated-home [class*=orbitStation] b{text-shadow:none!important;background:var(--oro)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.integrated-home .systems-banner span{background:var(--oro-chico);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:Inter,system-ui,sans-serif!important}
+.integrated-home .systems-banner p{font-family:Inter,system-ui,sans-serif!important}
+.integrated-home .home-journey button[aria-pressed=true]:not([class*=orbitStation]){background:linear-gradient(174deg,#f2d893,#d8b76c 28%,#b38d47 62%,#e3c57e)!important;color:#1c0a26!important}
+.portfolio-header .portfolio-utilities>a{color:#e3c57e}
+.portfolio-header .portfolio-more{border-bottom:0!important;padding-bottom:0!important}
+@media(max-width:700px){.integrated-home .hero-portrait figcaption{letter-spacing:.03em}}
+.integrated-home .home-journey [class*=journey_kicker],.integrated-home .home-journey a:not([class*=orbit]),.integrated-home .home-journey [class*=ound]{color:#dcbf7c}
+.integrated-home :is(.home-projects,.home-creative) h2 em{background:var(--oro-chico) 0 0/180% 100%!important;background-clip:text!important;-webkit-background-clip:text!important}
+.integrated-home header.hero .hero-profile-details .hero-role,.integrated-home header.hero .hero-role span,.integrated-home .home-journey [class*=stationIndex] button span{font-size:14px!important}
+.integrated-home .home-project small{color:#dcbf7c}

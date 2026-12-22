@@ -37,7 +37,7 @@ test('The home portrait and author phrases are retained and communication has th
  const home=pages.get('/');
  assert.ok(home.includes('/rocio-portrait-final-v7.jpeg'));
  assert.ok(home.includes('La tecnología siempre es un medio, nunca un fin en sí mismo.'));
- assert.ok(home.includes('Si no ves el sistema, lo más probable es que automatices el caos.'));
+ assert.ok(home.includes('Si no ves el sistema, automatizás el caos.'));
  assert.ok(!home.includes('Construyo sistemas. No dependencias.'));
  const communication=pages.get('/comunicacion');
  assert.equal([...communication.matchAll(/src="\/assets\/communication\/rocio-microfono-editorial.png"/g)].length,1);

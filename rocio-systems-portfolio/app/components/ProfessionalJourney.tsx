@@ -11,7 +11,7 @@ import { groups } from "./portfolio-projects";
 import CareerFoundations from "./CareerFoundations";
 import HomeJourney from "./HomeJourney";
 import HomeOverview from "./HomeOverview";
-import HomeSections from "./HomeSections";
+import HomeSections,{HomeProjects} from "./HomeSections";
 import "./home.css";
 
 type Lang = "es" | "en";
@@ -223,23 +223,22 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
       <div className="hero-content">
         {!integratedHome&&<><p className="eyebrow">Head of IT Delivery · Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI Automation"}</p><h1>Rocío Dopazo</h1><p className="hero-role" style={{marginTop:8}}>Head of IT Delivery <span>·</span> Senior IT Project Manager <span>·</span> Systems &amp; Change Architect <span>·</span> Capability Building <span>·</span> {lang==="es"?"Automatización con IA":"AI Automation"}</p></>}
         {integratedHome?<>
+          <p className="home-hero-phrase">{lang==="es"?"Si no ves el sistema, automatizás el caos.":"If you don’t see the system, you automate the chaos."}</p>
           <PortfolioWelcome className="hero-promise" start={4200} step={27} hold={2550} lines={lang==="es"?[
             "Qué bueno que estés acá. Diseño y transformo sistemas organizacionales. Mi trabajo empieza por mirar cómo se conectan la estrategia, los procesos, las personas y la tecnología.",
             "Para mí, la tecnología es un medio, no un fin en sí mismo. Por eso, antes de automatizar, miro cómo funciona el sistema.",
-            "Porque si no ves el sistema, podés automatizar el caos.",
           ]:[
             "I’m glad you’re here. I design and transform organizational systems. My work starts by looking at how strategy, processes, people and technology connect.",
             "For me, technology is a means, not an end in itself. Before automating, I look at how the system actually works.",
-            "If you don’t see the system, you can automate the chaos.",
           ]}/>
         </>:<><p className="hero-tagline">{lang==="es"?"La tecnología siempre es un medio, nunca un fin en sí mismo.":"Technology is always a means, never an end in itself."}</p><p className="hero-promise">{lang==="es"?"Diseño y transformo sistemas organizacionales integrando estrategia, procesos, personas y tecnología para resolver problemas complejos y desarrollar capacidades sostenibles.":"I design and transform organizational systems, integrating strategy, processes, people and technology to solve complex problems and build sustainable capabilities."}</p></>}
         <details className="hero-profile-details"><summary>{lang==="es"?"Mi actividad actual y perfil profesional":"Current work and professional profile"}</summary><p className="hero-role">{integratedHome?(lang==="es"?"Gestión del cambio":"Change Management"):<>Systems &amp; Change Architect <span>·</span> IT Delivery <span>·</span> Change Management</>}</p><p className="hero-location">Buenos Aires, Argentina</p>
         <p className="availability">{lang==="es"?"Actualmente lidero RD Consulting y desarrollo proyectos de sistemas y transformación tecnológica.":"Open to remote roles and hybrid opportunities. I currently lead my own consultancy, RD Consulting, developing systems and technology transformation projects."}</p></details>
-        <div className="hero-actions" style={{marginBottom:14}}><Link className="button secondary" href="/cambio">{lang==="es"?"Cambio organizacional":"Organizational change"}</Link><Link className="button secondary" href="/tecnologia">{lang==="es"?"Tecnología e IA":"Technology & AI"}</Link><Link className="button secondary" href="/comunicacion-capacitacion">{lang==="es"?"Comunicación y capacitación":"Communication & training"}</Link></div><div className="hero-actions"><Link className="button primary" href="/recorrido">{lang==="es"?"Explorar mi recorrido":"Explore my journey"}</Link><a className="button secondary" href="/cv/CV-Rocio-C-Dopazo.pdf" download>{lang==="es"?"Descargar CV":"Download CV"} ↓</a><a className="hero-consulting-link" href="https://consulting.rociodopazo.com/" target="_blank" rel="noreferrer"><span>03</span>{lang==="es"?"Si querés saber más, conocé RD Consulting":"To learn more, explore RD Consulting"}<b aria-hidden="true">↗</b></a></div>
+        {!integratedHome&&<div className="hero-actions" style={{marginBottom:14}}><Link className="button secondary" href="/cambio">{lang==="es"?"Cambio organizacional":"Organizational change"}</Link><Link className="button secondary" href="/tecnologia">{lang==="es"?"Tecnología e IA":"Technology & AI"}</Link><Link className="button secondary" href="/comunicacion-capacitacion">{lang==="es"?"Comunicación y capacitación":"Communication & training"}</Link></div>}<div className="hero-actions"><Link className="button primary" href="/recorrido">{lang==="es"?"Explorar mi recorrido":"Explore my journey"}</Link><a className="button secondary" href="/cv/CV-Rocio-C-Dopazo.pdf" download>{lang==="es"?"Descargar CV":"Download CV"} ↓</a><a className="hero-consulting-link" href="https://consulting.rociodopazo.com/" target="_blank" rel="noreferrer">{lang==="es"?"Si querés saber más, conocé RD Consulting":"To learn more, explore RD Consulting"}<b aria-hidden="true">↗</b></a></div>
       </div>
       {!integratedHome&&<figure className="hero-portrait"><img src="/rocio-portrait-final-v7.jpeg" alt="Retrato profesional de Rocío Dopazo"/><figcaption>Systems &amp; Change Architect</figcaption></figure>}
     </div></header>
-    {integratedHome?<><HomeOverview lang={lang} metrics={profileMetrics}/><HomeJourney lang={lang}/><HomeSections lang={lang} projects={homeProjects}/></>:<>
+    {integratedHome?<><HomeOverview lang={lang} metrics={profileMetrics}/><HomeProjects lang={lang} projects={homeProjects}/><HomeJourney lang={lang}/><HomeSections lang={lang}/></>:<>
     <section className="entry-portals" aria-label={lang==="es"?"Explorá las páginas del portfolio":"Explore the portfolio pages"}>
       <a href="/proyectos#project-gallery"><span>{lang==="es"?"PROYECTOS E IMÁGENES":"PROJECTS & IMAGES"}</span><strong>{lang==="es"?"Portfolio con fotos":"Photo portfolio"}</strong><p>{lang==="es"?"La galería completa de productos, sistemas y experiencias.":"The full gallery of products, systems and experiences."}</p></a>
       <a href="/recorrido#journey"><span>{lang==="es"?"EXPLORACIÓN INTERACTIVA":"INTERACTIVE EXPLORATION"}</span><strong>{lang==="es"?"El mapa de mi trayectoria":"My career map"}</strong><p>{lang==="es"?"Mové el mapa y conectá las capacidades que fui construyendo.":"Move the map and connect the capabilities I built."}</p></a>
