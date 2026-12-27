@@ -64,11 +64,11 @@
 @media(max-width:600px){.executive-cv-role summary{align-items:start;gap:9px}.executive-cv-role summary em{font-size:11px;width:94px}.executive-cv-role summary b{font-size:15px}.executive-cv-role summary small{font-size:12px}.executive-cv-role ul{margin-left:12px}}
 
 /* Local C: bronze metallic button, champagne text; pink brand identity unchanged. */
-:root{--rd-champagne:#D9BF8A;--rd-button-gold:#967B45}
+:root{--rd-champagne:#D9BF8A;--rd-button-gold:#967B45;--rd-gold-metallic:linear-gradient(111deg,#fff0 42%,#fff5db70 54%,#fff0 63%),linear-gradient(174deg,#CDB479,#BDA064 28%,var(--rd-button-gold) 60%,#C2A775)}
 .rd-hero-metrics b,.executive-card-number,.executive-card-unit,.executive-more a,.executive-cases-header nav a,.executive-case-metric,.executive-case-metric b,.executive-case-metric span,.executive-case-steps h3,.executive-dashboard h3,.executive-measure summary,.executive-measure dt,.executive-cv-role summary,.executive-cv-role summary::after,.executive-cv-role summary em,.executive-case-footer>a:last-child{color:var(--rd-champagne)!important}
 .integrated-home .hero-profile-details summary,.home-overview .metric-number,.portfolio-primary a[aria-current="page"],.executive-cases .section-kicker{color:var(--rd-champagne)!important}
 .integrated-home .hero-actions .button.primary,.button.primary{
- background:linear-gradient(111deg,#fff0 42%,#fff5db70 54%,#fff0 63%),linear-gradient(174deg,#CDB479,#BDA064 28%,var(--rd-button-gold) 60%,#C2A775);
+ background:var(--rd-gold-metallic);
  border-color:var(--rd-button-gold);color:#10021a;text-shadow:none
 }
 .integrated-home .hero-actions .button.secondary,.button.secondary{border-color:var(--rd-button-gold);color:var(--rd-champagne);background:transparent}
@@ -386,3 +386,37 @@
  .executive-dashboard[data-model-entered=true] .executive-dashboard-grid>figure:nth-child(3){animation-delay:.24s}
  .executive-dashboard[data-model-entered=true] .executive-model-link{animation:rdCaseAppear .34s ease-out .28s both;transition:filter .2s ease}
 }
+
+/* Portfolio color consistency: same established metallic highlight for selected controls.
+   Keep card meaning, journey phases and the independent creative chapter palettes intact. */
+.experience-tabs button[aria-pressed=true],
+.experience-node[aria-pressed=true],
+.digital-evidence-filters button[aria-pressed=true],
+[class*="project-map_gtabs"] button[aria-pressed=true],
+[class*="journey_modes"] button[aria-pressed=true],
+.integrated-home [class*="journey_modes"] button[aria-pressed=true],
+[class*="journey_cosmicControls"] button[aria-pressed=true],
+.integrated-home [class*="journey_cosmicControls"] button[aria-pressed=true],
+[class*="journey_action"]{
+ background:var(--rd-gold-metallic)!important;
+ border-color:var(--rd-button-gold);
+ color:#10021a!important;
+}
+.experience-node:not([aria-pressed=true]),
+.journey-sound-control,
+[class*="journey_cosmicControls"] button:not([aria-pressed=true]),
+.portfolio-primary a[aria-current],.portfolio-primary a:hover,
+.portfolio-mobile-primary a[aria-current],.portfolio-utilities>a,
+.route-index a,.route-next a,
+.foundation-paths span,.foundation-award>span,.foundation-award a,.foundation-section summary,.career-origin>summary,
+.project-catalog-card small,.project-open,.project-text-visual,.project-dialog-copy summary,.project-status,
+.experience-narrative>span,.experience-narrative>a,.communication-language-panel>span,
+.case-more>summary,.section-kicker,[class*="project-map_kick"],
+[class*="journey_kicker"],[class*="journey_quickLinks"] a,[class*="journey_mapTop"] a,
+[class*="journey_chapterHead"]>p,[class*="journey_research"] h4,[class*="journey_research"] a,
+[class*="journey_legacyShelf"] button,[class*="journey_stationCredentials"] a{
+ color:var(--rd-champagne)!important;
+}
+.experience-tabs button[aria-pressed=true]:hover,.experience-node[aria-pressed=true]:hover,
+.digital-evidence-filters button[aria-pressed=true]:hover,[class*="project-map_gtabs"] button[aria-pressed=true]:hover,
+[class*="journey_modes"] button[aria-pressed=true]:hover,[class*="journey_cosmicControls"] button[aria-pressed=true]:hover{filter:brightness(1.08)}

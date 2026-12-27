@@ -68,7 +68,7 @@ function FlowField(){
 const heroPhrases:Copy[]=[
   {es:"Si no ves el sistema, automatizás el caos.",en:"If you don’t see the system, you automate the chaos."},
   {es:"La tecnología es un medio, no un fin en sí mismo.",en:"Technology is a means, not an end in itself."},
-  {es:"Dejo capacidad instalada: sistemas reutilizables y equipos autónomos.",en:"I leave lasting capability: reusable systems and autonomous teams."},
+  {es:"Construyo sistemas reutilizables y equipos autónomos.",en:"I build reusable systems and autonomous teams."},
 ];
 function HeroPhraseCarousel({lang}:{lang:Lang}){
   const [current,setCurrent]=useState(0);

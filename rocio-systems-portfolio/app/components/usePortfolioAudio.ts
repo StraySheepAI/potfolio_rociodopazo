@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const preferenceKey = "rd-portfolio-sound";
 const exploredKey = "rd-portfolio-explored";
-const routes = new Set(["/cambio","/tecnologia","/comunicacion-capacitacion","/recorrido","/proyectos","/comunicacion","/capacitacion"]);
+const routes = new Set(["/casos","/cambio","/tecnologia","/comunicacion-capacitacion","/recorrido","/proyectos","/comunicacion","/capacitacion"]);
 function stored(storage: "localStorage" | "sessionStorage", key: string, value?: string) {
   try {
     if (value === undefined) return window[storage].getItem(key);

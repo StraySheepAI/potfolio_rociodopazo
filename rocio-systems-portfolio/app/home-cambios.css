@@ -36,7 +36,7 @@
 .integrated-home [class*=orbitStation] b{text-shadow:none!important;background:var(--oro)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
 .integrated-home .systems-banner span{background:var(--oro-chico);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:Inter,system-ui,sans-serif!important}
 .integrated-home .systems-banner p{font-family:Inter,system-ui,sans-serif!important}
-.integrated-home .home-journey button[aria-pressed=true]:not([class*=orbitStation]){background:linear-gradient(174deg,#f2d893,#d8b76c 28%,#b38d47 62%,#e3c57e)!important;color:#1c0a26!important}
+.integrated-home .home-journey button[aria-pressed=true]:not([class*=orbitStation]){background:var(--rd-gold-metallic)!important;color:#10021a!important}
 .portfolio-header .portfolio-utilities>a{color:#e3c57e}
 .portfolio-header .portfolio-more{border-bottom:0!important;padding-bottom:0!important}
 @media(max-width:700px){.integrated-home .hero-portrait figcaption{letter-spacing:.03em}}
