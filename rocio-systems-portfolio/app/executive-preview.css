@@ -64,11 +64,11 @@
 @media(max-width:600px){.executive-cv-role summary{align-items:start;gap:9px}.executive-cv-role summary em{font-size:11px;width:94px}.executive-cv-role summary b{font-size:15px}.executive-cv-role summary small{font-size:12px}.executive-cv-role ul{margin-left:12px}}
 
 /* Local C: bronze metallic button, champagne text; pink brand identity unchanged. */
-:root{--rd-champagne:#D9BF8A;--rd-button-gold:#967B45}
+:root{--rd-champagne:#D9BF8A;--rd-button-gold:#967B45;--rd-gold-metallic:linear-gradient(111deg,#fff0 42%,#fff5db70 54%,#fff0 63%),linear-gradient(174deg,#CDB479,#BDA064 28%,var(--rd-button-gold) 60%,#C2A775)}
 .rd-hero-metrics b,.executive-card-number,.executive-card-unit,.executive-more a,.executive-cases-header nav a,.executive-case-metric,.executive-case-metric b,.executive-case-metric span,.executive-case-steps h3,.executive-dashboard h3,.executive-measure summary,.executive-measure dt,.executive-cv-role summary,.executive-cv-role summary::after,.executive-cv-role summary em,.executive-case-footer>a:last-child{color:var(--rd-champagne)!important}
 .integrated-home .hero-profile-details summary,.home-overview .metric-number,.portfolio-primary a[aria-current="page"],.executive-cases .section-kicker{color:var(--rd-champagne)!important}
 .integrated-home .hero-actions .button.primary,.button.primary{
- background:linear-gradient(111deg,#fff0 42%,#fff5db70 54%,#fff0 63%),linear-gradient(174deg,#CDB479,#BDA064 28%,var(--rd-button-gold) 60%,#C2A775);
+ background:var(--rd-gold-metallic);
  border-color:var(--rd-button-gold);color:#10021a;text-shadow:none
 }
 .integrated-home .hero-actions .button.secondary,.button.secondary{border-color:var(--rd-button-gold);color:var(--rd-champagne);background:transparent}
@@ -303,3 +303,149 @@
 @media(max-width:560px){.digital-evidence-grid{grid-template-columns:1fr}.digital-evidence-filters{gap:7px}.digital-evidence-filters button{font-size:12px;padding:9px 12px}.digital-evidence-card{padding:16px}.digital-evidence-card h4{font-size:22px}}
 .digital-evidence-intro{scroll-margin-top:145px}
 @media(max-width:900px){.digital-evidence-intro{scroll-margin-top:105px}}
+
+/* Preview only: reposition the existing signature phrase above the executive value. */
+.integrated-home header.hero#top .home-hero-phrase{
+ position:relative;display:block;width:fit-content;max-width:min(100% - 9px,640px);
+ padding:11px 20px 12px;border-radius:28px;
+ border:1px solid #967b4565;
+ background:linear-gradient(120deg,rgba(51,22,66,.48),rgba(22,9,32,.33));
+ box-shadow:0 5px 24px #08021030;
+ font-size:clamp(24px,2.1vw,29px)!important;line-height:1.19;
+ margin:0 0 17px!important;opacity:1;
+}
+.integrated-home header.hero#top .home-hero-phrase::after{
+ content:"";position:absolute;right:-6px;top:50%;width:10px;height:10px;
+ border-top:1px solid #967b4565;border-right:1px solid #967b4565;
+ background:rgba(35,15,46,.9);transform:translateY(-50%) rotate(45deg);
+}
+@media(max-width:900px){
+ .integrated-home header.hero#top .hero-layout{grid-template-areas:"identity identity" "phrase phrase" "value portrait" "experience experience" "metrics metrics" "note note" "profile profile" "actions actions";}
+ .integrated-home header.hero#top .home-hero-phrase{grid-area:phrase;max-width:calc(100% - 9px);justify-self:start;font-size:clamp(20px,5.8vw,24px)!important;padding:10px 16px 11px;border-radius:24px;margin:0!important;line-height:1.2}
+}
+
+/* Frame the same waterfront landmark on narrow screens, without touching the portrait. */
+@media(max-width:900px){.integrated-home header.hero#top .hero-city{object-position:45% 72%}}
+
+/* Three approved statements: common measured grid prevents vertical layout shift. */
+.integrated-home header.hero#top .rd-hero-phrase-carousel{padding:10px 20px 6px}
+.rd-hero-phrase-stack{display:grid;min-width:0;align-items:center}
+.integrated-home header.hero#top .rd-hero-phrase-item{grid-area:1/1;min-width:0;font:inherit!important;color:inherit;margin:0!important;visibility:hidden;opacity:0;transition:opacity .34s ease,visibility 0s linear .34s;pointer-events:none}
+.integrated-home header.hero#top .rd-hero-phrase-item[data-active=true]{visibility:visible;opacity:1;transition:opacity .34s ease,visibility 0s;pointer-events:auto}
+.rd-hero-phrase-controls{display:flex;justify-content:flex-end;gap:1px;align-items:center;margin-top:1px}
+.rd-hero-phrase-controls button,.rd-phrase-reduced{display:grid;place-items:center;width:26px;height:25px;padding:0;border:0;background:none;color:var(--rd-champagne);font:500 14px/1 Inter,sans-serif;cursor:pointer;border-radius:99px}
+.rd-hero-phrase-controls button:focus-visible{outline:2px solid var(--rd-champagne);outline-offset:1px}
+.rd-hero-phrase-controls .rd-phrase-dot span{width:6px;height:6px;border:1px solid var(--rd-champagne);border-radius:50%;opacity:.6}
+.rd-hero-phrase-controls .rd-phrase-dot[aria-pressed=true] span{width:8px;height:8px;background:var(--rd-champagne);opacity:1}
+.rd-phrase-reduced{cursor:default;opacity:.6}
+@media(max-width:900px){
+ .integrated-home header.hero#top .rd-hero-phrase-carousel{padding:9px 16px 5px;font-size:clamp(19px,5.2vw,22px)!important}
+ .rd-hero-phrase-controls button,.rd-phrase-reduced{width:28px;height:26px}
+}
+@media(prefers-reduced-motion:reduce){.integrated-home header.hero#top .rd-hero-phrase-item{transition:none}}
+
+/* Preserve the waterfront and raise the skyline behind the identity. */
+.integrated-home header.hero#top .hero-city{inset:-3% -3% auto;width:106%;height:85%;object-position:50% 88%;background-image:none;mask-image:linear-gradient(to bottom,#000 0%,#000 79%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 79%,transparent 100%)}
+@media(max-width:900px){.integrated-home header.hero#top .hero-city{height:67%;object-position:45% 68%}}
+/* Desktop: exactly the existing original photograph and mobile matte, no frame, no crop. */
+@media(min-width:901px){
+ .integrated-home header.hero#top .hero-portrait{width:min(100%,455px);height:auto;aspect-ratio:1045/1505;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none;background:none;filter:none;mask-image:none;-webkit-mask-image:none;animation:none;align-self:center}
+ .integrated-home header.hero#top .hero-portrait::after{content:none;box-shadow:none}
+ .integrated-home header.hero#top .hero-portrait>img{
+  display:block;position:relative;inset:auto;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;aspect-ratio:1045/1505;transform:none;filter:none;
+  --rd-desk-mask:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 0%,#000 83%,rgba(0,0,0,.72) 91%,transparent 100%),radial-gradient(ellipse 39% 23% at 21% 81%,#000 21%,rgba(0,0,0,.88) 48%,rgba(0,0,0,.35) 80%,transparent 100%),radial-gradient(ellipse 26% 15% at 84% 93%,#000 20%,rgba(0,0,0,.75) 54%,rgba(0,0,0,.25) 80%,transparent 100%),radial-gradient(ellipse 50% 50% at 54% 45%,rgba(0,0,0,.12) 20%,rgba(0,0,0,.05) 60%,transparent 100%);
+  mask-image:url('/rd-portfolio-mobile-alpha.png'),var(--rd-desk-mask);-webkit-mask-image:url('/rd-portfolio-mobile-alpha.png'),var(--rd-desk-mask);
+  mask-composite:add,intersect,intersect,add,add;-webkit-mask-composite:source-over,source-in,source-in,source-over,source-over;mask-mode:alpha
+ }
+ .integrated-home header.hero#top .hero-portrait figcaption{display:none}
+}
+@media(min-width:901px){
+ .integrated-home header.hero#top .hero-portrait>img{mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
+}
+
+/* Cases entry: type the five headings as they enter the viewport; keep all data readable. */
+@media(prefers-reduced-motion:no-preference){
+ .executive-case[data-case-entered=true] .executive-case-steps>section{animation:rdCaseAppear .34s ease-out both}
+ .executive-case[data-case-entered=true] .executive-case-steps>section:nth-child(1){animation-delay:.12s}
+ .executive-case[data-case-entered=true] .executive-case-steps>section:nth-child(2){animation-delay:.20s}
+ .executive-case[data-case-entered=true] .executive-case-steps>section:nth-child(3){animation-delay:.28s}
+ .executive-case[data-case-entered=true]:focus-within .executive-case-steps>section{animation:none}
+}
+@keyframes rdCaseAppear{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* Keep both label and arrow inside the same rounded button at narrow/zoomed widths. */
+.executive-dashboard .executive-model-link{display:inline-flex;align-items:center;justify-content:center;gap:.5em;box-sizing:border-box;min-width:0;width:fit-content;max-width:100%;white-space:normal;line-height:1.4}
+.executive-dashboard .executive-model-link>span:first-child{min-width:0;overflow-wrap:anywhere}
+.executive-dashboard .executive-model-link>span:last-child{flex:none;white-space:nowrap}
+@media(max-width:440px){.executive-dashboard .executive-model-link{padding:12px 15px;max-width:100%;width:100%}}
+.executive-dashboard .executive-model-link:hover{filter:brightness(1.10)}
+.executive-dashboard .executive-model-link:focus-visible{outline:2px solid var(--rd-champagne);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .executive-dashboard[data-model-entered=true] .executive-dashboard-grid>figure{animation:rdCaseAppear .42s ease-out both}
+ .executive-dashboard[data-model-entered=true] .executive-dashboard-grid>figure:nth-child(1){animation-delay:.08s}
+ .executive-dashboard[data-model-entered=true] .executive-dashboard-grid>figure:nth-child(2){animation-delay:.16s}
+ .executive-dashboard[data-model-entered=true] .executive-dashboard-grid>figure:nth-child(3){animation-delay:.24s}
+ .executive-dashboard[data-model-entered=true] .executive-model-link{animation:rdCaseAppear .34s ease-out .28s both;transition:filter .2s ease}
+}
+
+/* Portfolio color consistency: same established metallic highlight for selected controls.
+   Keep card meaning, journey phases and the independent creative chapter palettes intact. */
+.experience-tabs button[aria-pressed=true],
+.experience-node[aria-pressed=true],
+.digital-evidence-filters button[aria-pressed=true],
+[class*="project-map_gtabs"] button[aria-pressed=true],
+[class*="journey_modes"] button[aria-pressed=true],
+.integrated-home [class*="journey_modes"] button[aria-pressed=true],
+[class*="journey_cosmicControls"] button[aria-pressed=true],
+.integrated-home [class*="journey_cosmicControls"] button[aria-pressed=true],
+[class*="journey_action"]{
+ background:var(--rd-gold-metallic)!important;
+ border-color:var(--rd-button-gold);
+ color:#10021a!important;
+}
+.experience-node:not([aria-pressed=true]),
+.journey-sound-control,
+[class*="journey_cosmicControls"] button:not([aria-pressed=true]),
+.portfolio-primary a[aria-current],.portfolio-primary a:hover,
+.portfolio-mobile-primary a[aria-current],.portfolio-utilities>a,
+.route-index a,.route-next a,
+.foundation-paths span,.foundation-award>span,.foundation-award a,.foundation-section summary,.career-origin>summary,
+.project-catalog-card small,.project-open,.project-text-visual,.project-dialog-copy summary,.project-status,
+.experience-narrative>span,.experience-narrative>a,.communication-language-panel>span,
+.case-more>summary,.section-kicker,[class*="project-map_kick"],
+[class*="journey_kicker"],[class*="journey_quickLinks"] a,[class*="journey_mapTop"] a,
+[class*="journey_chapterHead"]>p,[class*="journey_research"] h4,[class*="journey_research"] a,
+[class*="journey_legacyShelf"] button,[class*="journey_stationCredentials"] a{
+ color:var(--rd-champagne)!important;
+}
+.experience-tabs button[aria-pressed=true]:hover,.experience-node[aria-pressed=true]:hover,
+.digital-evidence-filters button[aria-pressed=true]:hover,[class*="project-map_gtabs"] button[aria-pressed=true]:hover,
+[class*="journey_modes"] button[aria-pressed=true]:hover,[class*="journey_cosmicControls"] button[aria-pressed=true]:hover{filter:brightness(1.08)}
+
+/* Case hierarchy: reuse the exact text-gold treatments already approved on Home.
+   Numbers, section labels and gold subheads have a metallic surface; small support
+   labels retain the contrasting champagne and body copy remains pearl grey. */
+.executive-cases{
+ --oro:linear-gradient(172deg,#fbeab0 4%,#e3c57e 26%,#b38d47 50%,#f2d893 63%,#c9a45a 80%,#94712f 100%);
+ --oro-chico:linear-gradient(100deg,#c9a45a,#f2d893 28%,#c39d54 52%,#f6e2a4 74%,#c9a45a);
+}
+.executive-cases .executive-case-metric b{
+ background:var(--oro);background-size:100% 100%;
+ background-clip:text;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ width:fit-content;align-self:flex-end;
+}
+.executive-cases .section-kicker,
+.executive-cases .executive-case-steps h3,
+.executive-cases .executive-dashboard h3{
+ background:var(--oro-chico);background-size:100% 100%;
+ background-clip:text;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ width:fit-content;
+}
+@media(max-width:900px){.executive-cases .executive-case-metric b{align-self:flex-start}}
+@media(forced-colors:active){
+ .executive-cases .executive-case-metric b,.executive-cases .section-kicker,
+ .executive-cases .executive-case-steps h3,.executive-cases .executive-dashboard h3{
+ background:none;color:CanvasText!important;-webkit-text-fill-color:CanvasText
+ }
+}

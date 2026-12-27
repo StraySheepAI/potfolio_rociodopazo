@@ -65,6 +65,31 @@ function FlowField(){
   return <canvas ref={ref} className="flow-field" aria-hidden="true"/>;
 }
 
+const heroPhrases:Copy[]=[
+  {es:"Si no ves el sistema, automatizás el caos.",en:"If you don’t see the system, you automate the chaos."},
+  {es:"La tecnología es un medio, no un fin en sí mismo.",en:"Technology is a means, not an end in itself."},
+  {es:"Construyo sistemas reutilizables y equipos autónomos.",en:"I build reusable systems and autonomous teams."},
+];
+function HeroPhraseCarousel({lang}:{lang:Lang}){
+  const [current,setCurrent]=useState(0);
+  const [paused,setPaused]=useState(false);
+  const [reduced,setReduced]=useState(false);
+  const [hovered,setHovered]=useState(false);
+  const [focused,setFocused]=useState(false);
+  useEffect(()=>{const m=window.matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>setReduced(m.matches);sync();m.addEventListener("change",sync);return()=>m.removeEventListener("change",sync)},[]);
+  useEffect(()=>{if(paused||reduced||hovered||focused)return;const id=window.setInterval(()=>{if(!document.hidden)setCurrent(i=>(i+1)%heroPhrases.length)},6500);return()=>window.clearInterval(id)},[paused,reduced,hovered,focused]);
+  return <div className="home-hero-phrase rd-hero-phrase-carousel" role="group" aria-label={lang==="es"?"Frases de posicionamiento":"Positioning statements"} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}>
+    <div className="rd-hero-phrase-stack">
+      {heroPhrases.map((phrase,i)=><p key={i} className="rd-hero-phrase-item" data-active={i===current} aria-hidden={i!==current}>{phrase[lang]}</p>)}
+    </div>
+    <div className="rd-hero-phrase-controls" role="group" aria-label={lang==="es"?"Elegir frase o pausar la rotación":"Choose a statement or pause rotation"}>
+      {heroPhrases.map((_,i)=><button key={i} type="button" className="rd-phrase-dot" aria-label={lang==="es"?"Frase "+(i+1)+" de 3":"Statement "+(i+1)+" of 3"} aria-pressed={i===current} onClick={()=>{setCurrent(i);setPaused(true)}}><span aria-hidden="true"/></button>)}
+      {!reduced&&<button type="button" className="rd-phrase-pause" aria-label={lang==="es"?(paused?"Reanudar rotación":"Pausar rotación"):(paused?"Resume rotation":"Pause rotation")} aria-pressed={paused} onClick={()=>setPaused(p=>!p)}><span aria-hidden="true">{paused?"▶":"Ⅱ"}</span></button>}
+      {reduced&&<span className="rd-phrase-reduced" aria-label={lang==="es"?"Rotación automática desactivada":"Automatic rotation off"}>Ⅱ</span>}
+    </div>
+  </div>
+}
+
 export default function Home({integratedHome=false}:{integratedHome?:boolean}){
   const {lang,setLang}=usePortfolioExperience();
   const [aboutExpanded,setAboutExpanded]=useState(false);
@@ -213,7 +238,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
       {integratedHome&&<a className="home-nav-cv" href="/cv">CV</a>}
       <div className="language"><a className={lang==="es"?"active":""} href="/?lang=es" onClick={()=>changeLanguage("es")} aria-current={lang==="es"?"true":undefined}>ES</a><a className={lang==="en"?"active":""} href="/?lang=en" onClick={()=>changeLanguage("en")} aria-current={lang==="en"?"true":undefined}>EN</a></div>
     </div></nav>
-    <header id="top" className="hero"><img className="hero-city" src="/mar-del-plata-night.png" alt="" aria-hidden="true"/><div className="container hero-layout">
+    <header id="top" className="hero"><img className="hero-city" src="/puerto-madero-noche-rd-original.png" alt="" aria-hidden="true"/><div className="container hero-layout">
       {integratedHome&&<>
         <div className="home-hero-identity">
           <h1>Rocío Dopazo</h1>
@@ -224,6 +249,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
       <div className="hero-content">
         {!integratedHome&&<><p className="eyebrow">Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI Automation"}</p><h1>Rocío Dopazo</h1><p className="hero-role" style={{marginTop:8}}>{cv.headline}</p></>}
         {integratedHome?<>
+          <HeroPhraseCarousel lang={lang}/>
           <p className="rd-executive-value"><span className="rd-value-lead">{lang==="es"?"19 años de trayectoria. Convierto oportunidades de mejora en estrategia, arquitectura y soluciones end-to-end":"19 years of professional experience. I turn improvement opportunities into strategy, architecture and end-to-end solutions"}</span><span className="rd-value-desktop">{lang==="es"?", con más de 10 años en implementación y adopción tecnológica y más de 3 en automatización e IA generativa.":", with 10+ years in technology implementation and adoption and 3+ in automation and generative AI."}</span><span className="rd-value-mobile" aria-hidden="true">.</span></p><p className="rd-executive-experience rd-value-mobile">{lang==="es"?"Más de 10 años en implementación y adopción tecnológica y más de 3 en automatización e IA generativa.":"10+ years in technology implementation and adoption and 3+ in automation and generative AI."}</p>
           <div className="rd-hero-metrics" aria-label={lang==="es"?"Resultados ejecutivos":"Executive outcomes"}>
             <div><b>25+</b><span>{lang==="es"?"iniciativas simultáneas":"concurrent initiatives"}</span></div>
@@ -231,7 +257,6 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
             <div><b>30+</b><span>{lang==="es"?"profesionales liderados · 7 células":"professionals led · 7 teams"}</span></div>
             <div><b>{lang==="es"?"1.000":"1,000"}</b><span>{lang==="es"?"trámites públicos digitalizados¹":"public procedures digitized¹"}</span></div>
           </div>
-          <p className="home-hero-phrase">{lang==="es"?"Si no ves el sistema, automatizás el caos.":"If you don’t see the system, you automate the chaos."}</p>
           <span style={{display:"block",fontSize:11,color:"#cfbed5",marginBottom:5}}>{lang==="es"?"¹ Contribuí a digitalizar 700 + 300 trámites públicos.":"¹ I contributed to digitizing 700 + 300 public procedures."}</span>
         </>:<><p className="hero-tagline">{lang==="es"?"La tecnología siempre es un medio, nunca un fin en sí mismo.":"Technology is always a means, never an end in itself."}</p><p className="hero-promise">{lang==="es"?"Diseño y transformo sistemas organizacionales integrando estrategia, procesos, personas y tecnología para resolver problemas complejos y desarrollar capacidades sostenibles.":"I design and transform organizational systems, integrating strategy, processes, people and technology to solve complex problems and build sustainable capabilities."}</p></>}
         <details className="hero-profile-details"><summary>{lang==="es"?"Mi actividad actual y perfil profesional":"Current work and professional profile"}</summary><p className="hero-role">{integratedHome?(lang==="es"?"Gestión del cambio":"Change Management"):<>Systems &amp; Change Architect <span>·</span> IT Delivery <span>·</span> Change Management</>}</p><p className="hero-location">Buenos Aires, Argentina</p>

@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import {useEffect,useRef,useState} from "react";
+import {PortfolioWelcome,TypedText} from "./PortfolioWelcome";
 import {usePortfolioExperience} from "./PortfolioExperience";
 import DigitalEvidence, {DigitalEvidenceBanner} from "./DigitalEvidence";
 export {DigitalEvidenceBanner};
@@ -30,13 +32,28 @@ const proposedMeasures=[
  {es:["Reaperturas y recurrencia","Incidentes reabiertos o repetidos; historial, categoría y causa."],en:["Reopened and recurring incidents","Reopened or recurring incidents; history, categories and causes."]},
  {es:["Adopción y resultado esperado","Uso acordado y logro del objetivo de cambio; línea base, objetivo y medición posterior."],en:["Adoption and intended outcomes","Agreed usage and achievement of change goals; baseline, target and follow-up measurement."]},
 ];
+function useCaseEntrance(){
+ const ref=useRef<HTMLElement>(null);
+ const [entered,setEntered]=useState(false);
+ useEffect(()=>{
+  const el=ref.current;if(!el)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!window.IntersectionObserver)return;
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){setEntered(true);observer.disconnect()}
+  },{rootMargin:"0px 0px -5% 0px",threshold:0.01});
+  observer.observe(el);
+  return ()=>observer.disconnect();
+ },[]);
+ return {ref,entered};
+}
 function DashboardEvidence({lang}:{lang:Lang}){
+ const {ref,entered}=useCaseEntrance();
  const screens=[{name:"Radar_Iniciativas_Anonimizado",es:"Iniciativas · prioridades, capacidad y bloqueos",en:"Initiatives · priorities, capacity and blockers"},{name:"Radar_Soporte_Bugs_Anonimizado",es:"Soporte / bugs · criticidad y resolución",en:"Support / bugs · severity and resolution"},{name:"Kanban_Delivery_Anonimizado",es:"Kanban · estados personalizados y flujo",en:"Kanban · custom stages and flow"}];
- return <section className="executive-dashboard" aria-labelledby="evidence-model">
-  <div className="rd-executive-label">{copy(lang,"EVIDENCIA DE DISEÑO OPERATIVO","OPERATING MODEL EVIDENCE")}</div><h3 id="evidence-model">{copy(lang,"Dos radares. Dos flujos. Una gobernanza.","Two radars. Two workflows. One governance model.")}</h3>
+ return <section ref={ref} data-model-entered={entered} className="executive-dashboard" aria-labelledby="evidence-model">
+  <div className="rd-executive-label">{copy(lang,"EVIDENCIA DE DISEÑO OPERATIVO","OPERATING MODEL EVIDENCE")}</div><h3 id="evidence-model">{entered?<TypedText key={lang} text={copy(lang,"Dos radares. Dos flujos. Una gobernanza.","Two radars. Two workflows. One governance model.")} start={180} step={30}/>:copy(lang,"Dos radares. Dos flujos. Una gobernanza.","Two radars. Two workflows. One governance model.")}</h3>
   <p>{copy(lang,"Reconstrucción ilustrativa del modelo diseñado, sin datos operativos ni capturas internas. Todos los tickets, nombres, SLA y números de los tableros son ficticios. Los resultados históricos están en el caso, no en la simulación.","Illustrative reconstruction of the designed model, without internal data or screenshots. All tickets, names, SLAs and dashboard figures are fictional. Historical outcomes are stated in the case, not the simulation.")}</p>
   <div className="executive-dashboard-grid">{screens.map(s=><figure key={s.name}><div className="executive-thumb"><img src={evidenceImg(lang,s.name)} alt={s[lang]} loading="lazy" width="1440" height="1250"/></div><figcaption>{s[lang]}</figcaption></figure>)}</div>
-  <a className="button secondary" href={evidenceDir+(lang==="en"?"index-en.html":"index.html")} target="_blank" rel="noopener noreferrer">{copy(lang,"Ver modelo ilustrativo ↗","Explore illustrative model ↗")}</a>
+  <a className="button primary executive-model-link" href={evidenceDir+(lang==="en"?"index-en.html":"index.html")} target="_blank" rel="noopener noreferrer"><span>{copy(lang,"Ver modelo ilustrativo","Explore illustrative model")}</span><span aria-hidden="true">↗</span></a>
   <details className="executive-measure"><summary>{copy(lang,"Qué medía y cómo diseñaría la medición hoy","What I measured and how I would design measurement today")}</summary>
     <h4>{copy(lang,"Capacidades de medición que ejercí","Measurement capabilities I practiced")}</h4><p>{copy(lang,"Estos indicadores corresponden a actividades realizadas; no se publican valores históricos.","These indicators reflect activities I actually performed; historical values are not published.")}</p><dl>{historicalMeasures.map(x=><div key={x.es[0]}><dt>{x[lang][0]}</dt><dd>{x[lang][1]}</dd></div>)}</dl>
     <h4>{copy(lang,"Extensión posible del diseño (propuesta, no resultado histórico)","Potential design extension (proposal, not historical results)")}</h4><dl>{proposedMeasures.map(x=><div key={x.es[0]}><dt>{x[lang][0]}</dt><dd>{x[lang][1]}</dd></div>)}</dl>
@@ -50,9 +67,14 @@ export function ExecutiveFeatured({lang}:{lang:Lang}){
   <div className="executive-more"><Link href={"/casos?lang="+lang+"#case-public"}>{copy(lang,"1.000 trámites públicos · reingeniería e indicadores →","1,000 public procedures · redesign and indicators →")}</Link><Link href={"/casos?lang="+lang+"#case-knowing"}>{copy(lang,"Consultoría internacional · Knowing LLC →","International consulting · Knowing LLC →")}</Link></div>
  </section>
 }
+/* The existing typewriter pattern, triggered once per visible case. Full content remains accessible. */
+function CaseArticle({c,lang}:{c:typeof cases[number];lang:Lang}){
+ const {ref,entered}=useCaseEntrance();
+ return <article ref={ref} className="executive-case" data-case-entered={entered} id={"case-"+c.id}><div className="executive-case-head"><div><p className="section-kicker">{c.org}</p><h2>{entered?<TypedText key={lang} text={c.title[lang]} start={180} step={30}/>:c.title[lang]}</h2></div><div className="executive-case-metric"><b>{c.metric}</b><span>{c.label[lang]}</span></div></div><div className="executive-case-steps"><section><h3>{copy(lang,"El contexto","The context")}</h3><p>{c.context[lang]}</p></section><section><h3>{copy(lang,"La decisión y la solución","The decision and solution")}</h3><p>{c.decision[lang]}</p></section><section><h3>{copy(lang,"El resultado","The outcome")}</h3><p>{c.result[lang]}</p></section></div>{c.id==="governance"&&<DashboardEvidence lang={lang}/>}</article>
+}
 export default function ExecutiveCases(){
  const {lang}=usePortfolioExperience();
- return <main className="executive-cases" id="cases"><header className="executive-cases-header"><p className="section-kicker">{copy(lang,"TRAYECTORIA EJECUTIVA · CASOS","EXECUTIVE CAREER · CASES")}</p><h1>{copy(lang,"Lo que cambia cuando un sistema se transforma.","What changes when a system is transformed.")}</h1><p>{copy(lang,"Casos seleccionados por resultados, decisión y capacidad instalada. La evidencia operativa se presenta con un nivel de detalle que protege la confidencialidad.","Cases selected by outcomes, decisions and installed capabilities. Operating evidence is shown at a level that protects confidentiality.")}</p><nav aria-label={copy(lang,"Casos","Cases")}>{cases.map(c=><a key={c.id} href={"#case-"+c.id}>{c.org}</a>)}<a href="#soluciones-digitales">{copy(lang,"15 casos digitales","15 digital cases")}</a></nav></header>
- {cases.map(c=><article className="executive-case" key={c.id} id={"case-"+c.id}><div className="executive-case-head"><div><p className="section-kicker">{c.org}</p><h2>{c.title[lang]}</h2></div><div className="executive-case-metric"><b>{c.metric}</b><span>{c.label[lang]}</span></div></div><div className="executive-case-steps"><section><h3>{copy(lang,"El contexto","The context")}</h3><p>{c.context[lang]}</p></section><section><h3>{copy(lang,"La decisión y la solución","The decision and solution")}</h3><p>{c.decision[lang]}</p></section><section><h3>{copy(lang,"El resultado","The outcome")}</h3><p>{c.result[lang]}</p></section></div>{c.id==="governance"&&<DashboardEvidence lang={lang}/>}</article>)}
+ return <main className="executive-cases" id="cases"><header className="executive-cases-header"><p className="section-kicker">{copy(lang,"TRAYECTORIA EJECUTIVA · CASOS","EXECUTIVE CAREER · CASES")}</p><h1 key={lang}><PortfolioWelcome lines={[copy(lang,"Lo que cambia cuando un sistema se transforma.","What changes when a system is transformed.")]}/></h1><p>{copy(lang,"Casos seleccionados por resultados, decisión y capacidad instalada. La evidencia operativa se presenta con un nivel de detalle que protege la confidencialidad.","Cases selected by outcomes, decisions and installed capabilities. Operating evidence is shown at a level that protects confidentiality.")}</p><nav aria-label={copy(lang,"Casos","Cases")}>{cases.map(c=><a key={c.id} href={"#case-"+c.id}>{c.org}</a>)}<a href="#soluciones-digitales">{copy(lang,"15 casos digitales","15 digital cases")}</a></nav></header>
+ {cases.map(c=><CaseArticle key={c.id+"-"+lang} c={c} lang={lang}/>)}
  <DigitalEvidence lang={lang}/><footer className="executive-case-footer"><Link className="button primary" href={"/cv?lang="+lang}>{copy(lang,"Ver CV ejecutivo","View executive CV")}</Link><Link className="button secondary" href="/#contact">{copy(lang,"Contactarme","Contact me")}</Link><Link href="/proyectos">{copy(lang,"Explorar mapa completo de proyectos →","Explore full project map →")}</Link></footer></main>
 }
