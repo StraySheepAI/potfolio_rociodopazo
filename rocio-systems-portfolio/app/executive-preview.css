@@ -326,3 +326,39 @@
 
 /* Frame the same waterfront landmark on narrow screens, without touching the portrait. */
 @media(max-width:900px){.integrated-home header.hero#top .hero-city{object-position:45% 72%}}
+
+/* Three approved statements: common measured grid prevents vertical layout shift. */
+.integrated-home header.hero#top .rd-hero-phrase-carousel{padding:10px 20px 6px}
+.rd-hero-phrase-stack{display:grid;min-width:0;align-items:center}
+.integrated-home header.hero#top .rd-hero-phrase-item{grid-area:1/1;min-width:0;font:inherit!important;color:inherit;margin:0!important;visibility:hidden;opacity:0;transition:opacity .34s ease,visibility 0s linear .34s;pointer-events:none}
+.integrated-home header.hero#top .rd-hero-phrase-item[data-active=true]{visibility:visible;opacity:1;transition:opacity .34s ease,visibility 0s;pointer-events:auto}
+.rd-hero-phrase-controls{display:flex;justify-content:flex-end;gap:1px;align-items:center;margin-top:1px}
+.rd-hero-phrase-controls button,.rd-phrase-reduced{display:grid;place-items:center;width:26px;height:25px;padding:0;border:0;background:none;color:var(--rd-champagne);font:500 14px/1 Inter,sans-serif;cursor:pointer;border-radius:99px}
+.rd-hero-phrase-controls button:focus-visible{outline:2px solid var(--rd-champagne);outline-offset:1px}
+.rd-hero-phrase-controls .rd-phrase-dot span{width:6px;height:6px;border:1px solid var(--rd-champagne);border-radius:50%;opacity:.6}
+.rd-hero-phrase-controls .rd-phrase-dot[aria-pressed=true] span{width:8px;height:8px;background:var(--rd-champagne);opacity:1}
+.rd-phrase-reduced{cursor:default;opacity:.6}
+@media(max-width:900px){
+ .integrated-home header.hero#top .rd-hero-phrase-carousel{padding:9px 16px 5px;font-size:clamp(19px,5.2vw,22px)!important}
+ .rd-hero-phrase-controls button,.rd-phrase-reduced{width:28px;height:26px}
+}
+@media(prefers-reduced-motion:reduce){.integrated-home header.hero#top .rd-hero-phrase-item{transition:none}}
+
+/* Preserve the waterfront and raise the skyline behind the identity. */
+.integrated-home header.hero#top .hero-city{inset:-3% -3% auto;width:106%;height:85%;object-position:50% 88%;background-image:none;mask-image:linear-gradient(to bottom,#000 0%,#000 79%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 79%,transparent 100%)}
+@media(max-width:900px){.integrated-home header.hero#top .hero-city{height:67%;object-position:45% 68%}}
+/* Desktop: exactly the existing original photograph and mobile matte, no frame, no crop. */
+@media(min-width:901px){
+ .integrated-home header.hero#top .hero-portrait{width:min(100%,455px);height:auto;aspect-ratio:1045/1505;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none;background:none;filter:none;mask-image:none;-webkit-mask-image:none;animation:none;align-self:center}
+ .integrated-home header.hero#top .hero-portrait::after{content:none;box-shadow:none}
+ .integrated-home header.hero#top .hero-portrait>img{
+  display:block;position:relative;inset:auto;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;aspect-ratio:1045/1505;transform:none;filter:none;
+  --rd-desk-mask:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,#000 0%,#000 83%,rgba(0,0,0,.72) 91%,transparent 100%),radial-gradient(ellipse 39% 23% at 21% 81%,#000 21%,rgba(0,0,0,.88) 48%,rgba(0,0,0,.35) 80%,transparent 100%),radial-gradient(ellipse 26% 15% at 84% 93%,#000 20%,rgba(0,0,0,.75) 54%,rgba(0,0,0,.25) 80%,transparent 100%),radial-gradient(ellipse 50% 50% at 54% 45%,rgba(0,0,0,.12) 20%,rgba(0,0,0,.05) 60%,transparent 100%);
+  mask-image:url('/rd-portfolio-mobile-alpha.png'),var(--rd-desk-mask);-webkit-mask-image:url('/rd-portfolio-mobile-alpha.png'),var(--rd-desk-mask);
+  mask-composite:add,intersect,intersect,add,add;-webkit-mask-composite:source-over,source-in,source-in,source-over,source-over;mask-mode:alpha
+ }
+ .integrated-home header.hero#top .hero-portrait figcaption{display:none}
+}
+@media(min-width:901px){
+ .integrated-home header.hero#top .hero-portrait>img{mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
+}
