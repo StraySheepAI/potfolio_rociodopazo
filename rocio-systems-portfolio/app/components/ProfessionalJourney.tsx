@@ -213,7 +213,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
       {integratedHome&&<a className="home-nav-cv" href="/cv">CV</a>}
       <div className="language"><a className={lang==="es"?"active":""} href="/?lang=es" onClick={()=>changeLanguage("es")} aria-current={lang==="es"?"true":undefined}>ES</a><a className={lang==="en"?"active":""} href="/?lang=en" onClick={()=>changeLanguage("en")} aria-current={lang==="en"?"true":undefined}>EN</a></div>
     </div></nav>
-    <header id="top" className="hero"><img className="hero-city" src="/mar-del-plata-night.png" alt="" aria-hidden="true"/><div className="container hero-layout">
+    <header id="top" className="hero"><img className="hero-city" src="/puerto-madero-noche-rd-original.png" alt="" aria-hidden="true"/><div className="container hero-layout">
       {integratedHome&&<>
         <div className="home-hero-identity">
           <h1>Rocío Dopazo</h1>
