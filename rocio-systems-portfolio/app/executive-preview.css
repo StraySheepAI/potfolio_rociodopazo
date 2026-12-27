@@ -420,3 +420,32 @@
 .experience-tabs button[aria-pressed=true]:hover,.experience-node[aria-pressed=true]:hover,
 .digital-evidence-filters button[aria-pressed=true]:hover,[class*="project-map_gtabs"] button[aria-pressed=true]:hover,
 [class*="journey_modes"] button[aria-pressed=true]:hover,[class*="journey_cosmicControls"] button[aria-pressed=true]:hover{filter:brightness(1.08)}
+
+/* Case hierarchy: reuse the exact text-gold treatments already approved on Home.
+   Numbers, section labels and gold subheads have a metallic surface; small support
+   labels retain the contrasting champagne and body copy remains pearl grey. */
+.executive-cases{
+ --oro:linear-gradient(172deg,#fbeab0 4%,#e3c57e 26%,#b38d47 50%,#f2d893 63%,#c9a45a 80%,#94712f 100%);
+ --oro-chico:linear-gradient(100deg,#c9a45a,#f2d893 28%,#c39d54 52%,#f6e2a4 74%,#c9a45a);
+}
+.executive-cases .executive-case-metric b{
+ background:var(--oro);background-size:100% 100%;
+ background-clip:text;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ width:fit-content;align-self:flex-end;
+}
+.executive-cases .section-kicker,
+.executive-cases .executive-case-steps h3,
+.executive-cases .executive-dashboard h3{
+ background:var(--oro-chico);background-size:100% 100%;
+ background-clip:text;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ width:fit-content;
+}
+@media(max-width:900px){.executive-cases .executive-case-metric b{align-self:flex-start}}
+@media(forced-colors:active){
+ .executive-cases .executive-case-metric b,.executive-cases .section-kicker,
+ .executive-cases .executive-case-steps h3,.executive-cases .executive-dashboard h3{
+ background:none;color:CanvasText!important;-webkit-text-fill-color:CanvasText
+ }
+}
