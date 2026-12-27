@@ -323,3 +323,6 @@
  .integrated-home header.hero#top .hero-layout{grid-template-areas:"identity identity" "phrase phrase" "value portrait" "experience experience" "metrics metrics" "note note" "profile profile" "actions actions";}
  .integrated-home header.hero#top .home-hero-phrase{grid-area:phrase;max-width:calc(100% - 9px);justify-self:start;font-size:clamp(20px,5.8vw,24px)!important;padding:10px 16px 11px;border-radius:24px;margin:0!important;line-height:1.2}
 }
+
+/* Frame the same waterfront landmark on narrow screens, without touching the portrait. */
+@media(max-width:900px){.integrated-home header.hero#top .hero-city{object-position:45% 72%}}
