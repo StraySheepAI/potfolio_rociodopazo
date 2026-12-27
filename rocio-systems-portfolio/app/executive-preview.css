@@ -303,3 +303,23 @@
 @media(max-width:560px){.digital-evidence-grid{grid-template-columns:1fr}.digital-evidence-filters{gap:7px}.digital-evidence-filters button{font-size:12px;padding:9px 12px}.digital-evidence-card{padding:16px}.digital-evidence-card h4{font-size:22px}}
 .digital-evidence-intro{scroll-margin-top:145px}
 @media(max-width:900px){.digital-evidence-intro{scroll-margin-top:105px}}
+
+/* Preview only: reposition the existing signature phrase above the executive value. */
+.integrated-home header.hero#top .home-hero-phrase{
+ position:relative;display:block;width:fit-content;max-width:min(100% - 9px,640px);
+ padding:11px 20px 12px;border-radius:28px;
+ border:1px solid #967b4565;
+ background:linear-gradient(120deg,rgba(51,22,66,.48),rgba(22,9,32,.33));
+ box-shadow:0 5px 24px #08021030;
+ font-size:clamp(24px,2.1vw,29px)!important;line-height:1.19;
+ margin:0 0 17px!important;opacity:1;
+}
+.integrated-home header.hero#top .home-hero-phrase::after{
+ content:"";position:absolute;right:-6px;top:50%;width:10px;height:10px;
+ border-top:1px solid #967b4565;border-right:1px solid #967b4565;
+ background:rgba(35,15,46,.9);transform:translateY(-50%) rotate(45deg);
+}
+@media(max-width:900px){
+ .integrated-home header.hero#top .hero-layout{grid-template-areas:"identity identity" "phrase phrase" "value portrait" "experience experience" "metrics metrics" "note note" "profile profile" "actions actions";}
+ .integrated-home header.hero#top .home-hero-phrase{grid-area:phrase;max-width:calc(100% - 9px);justify-self:start;font-size:clamp(20px,5.8vw,24px)!important;padding:10px 16px 11px;border-radius:24px;margin:0!important;line-height:1.2}
+}
