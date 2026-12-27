@@ -583,7 +583,6 @@ const cases = [
 ];
 
 const selectedProducts = [
-  { name:"Diego Suárez · Sistema comercial", image:"/proceso-operativo-v16.png", text:{es:"Flujo comercial e información centralizada: procesos, consultas, tareas por rol y onboarding para operar con mayor autonomía.",en:"Sales workflow and centralized information: processes, queries, role-based tasks and onboarding for greater operating autonomy."} },
   { name:"Portal de Experiencias", image:"/portal-experiencias-anonimo-v16.png", text:{es:"Un sistema digital para convertir contenidos, sesiones y herramientas en un recorrido de aprendizaje.",en:"A digital system turning content, sessions and tools into a learning journey."} },
   { name:"Atlas Sistémico", image:"/system-atlas-v16.png", text:{es:"Hacer navegables las relaciones entre personas, recursos, preguntas e iniciativas.",en:"Making relationships between people, resources, questions and initiatives navigable."} },
 ];

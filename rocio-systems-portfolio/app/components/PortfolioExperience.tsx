@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import usePortfolioAudio from "./usePortfolioAudio";
+import cv from "./executive-cv.json";
 
 type Lang = "es" | "en";
 type Experience = { lang: Lang; setLang: (lang: Lang) => void; sound: boolean; waiting: boolean; unavailable: boolean; toggleSound: () => Promise<void>; chime: (index: number) => void };
@@ -29,7 +30,7 @@ function PortfolioHeader() {
   useEffect(() => { if(!window.location.hash)window.requestAnimationFrame(() => window.scrollTo({top:0,behavior:"instant"})); setMenuOpen(false); }, [path]);
   useEffect(() => { const sync = () => { setHash(window.location.hash); setMenuOpen(false); }; sync(); window.addEventListener("hashchange", sync); return () => window.removeEventListener("hashchange", sync); }, [path]);
   useEffect(() => { const escape = (event: KeyboardEvent) => { if(event.key === "Escape" && menuOpen){ setMenuOpen(false); menuButton.current?.focus(); } }; document.addEventListener("keydown", escape); return () => document.removeEventListener("keydown", escape); }, [menuOpen]);
-  const items = [["/cambio", "Cambio organizacional", "Organizational change"], ["/tecnologia", "Tecnología e IA", "Technology & AI"], ["/comunicacion-capacitacion", "Comunicación y capacitación", "Communication & training"], ["/recorrido", "Recorrido", "Journey"]];
+  const items = [["/casos", "Casos y resultados", "Cases & outcomes"], ["/cambio", "Cambio organizacional", "Organizational change"], ["/tecnologia", "Tecnología e IA", "Technology & AI"], ["/comunicacion-capacitacion", "Comunicación y capacitación", "Communication & training"], ["/recorrido", "Recorrido", "Journey"]];
   const translated = true;
   const links = (mobile = false) => items.map(([href, es, en]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)} aria-current={(href === "/" ? path === "/" : href.includes("#") ? path === "/" && hash === href.slice(1) : path === href) ? "page" : undefined}>{lang === "es" ? es : en}{mobile && <span aria-hidden="true">↗</span>}</Link>);
   const soundLabel = unavailable ? (lang==="es"?"Sonido no disponible":"Sound unavailable") : sound ? (lang==="es"?"Desactivar sonido":"Mute sound") : (lang==="es"?"Activar sonido":"Enable sound");
@@ -46,7 +47,7 @@ export default function PortfolioExperience({children}: {children: ReactNode}) {
   const pathname=usePathname();
   const {audioRef, sound, playingNow, waiting, unavailable, toggleSound, chime} = usePortfolioAudio(pathname);
   useEffect(() => { const requested = new URLSearchParams(window.location.search).get("lang"), saved = window.localStorage.getItem("mpa-lang"); const initial = requested || saved; if(initial === "es" || initial === "en"){setLanguage(initial);window.localStorage.setItem("mpa-lang",initial);} }, []);
-  useEffect(() => { document.documentElement.lang = lang;const titles:Record<string,[string,string]>={"/":["Sistemas, tecnología y liderazgo","Systems, technology and leadership"],"/recorrido":["Mi recorrido","My journey"],"/proyectos":["Proyectos","Projects"],"/creativo":["Espacio creativo","Creative space"],"/capacitacion":["Capacitación y aprendizaje","Training and learning"],"/comunicacion":["Estrategia y comunicación","Strategy and communication"],"/cv":["Trayectoria · CV","Career · CV"]};const title=titles[pathname];if(title)document.title=`Rocío Dopazo · ${title[lang==="es"?0:1]}`; }, [lang,pathname]);
+  useEffect(() => { document.documentElement.lang = lang;const titles:Record<string,[string,string]>={"/":[cv.headline,cv.headline],"/recorrido":["Mi recorrido","My journey"],"/proyectos":["Proyectos","Projects"],"/creativo":["Espacio creativo","Creative space"],"/capacitacion":["Capacitación y aprendizaje","Training and learning"],"/comunicacion":["Estrategia y comunicación","Strategy and communication"],"/cv":["Trayectoria · CV","Career · CV"],"/casos":["Casos y resultados","Cases & outcomes"]};const title=titles[pathname];if(title)document.title=`Rocío Dopazo · ${title[lang==="es"?0:1]}`; }, [lang,pathname]);
   function setLang(next: Lang) { setLanguage(next); window.localStorage.setItem("mpa-lang", next); const url=new URL(window.location.href);url.searchParams.set("lang",next);window.history.replaceState(null,"",url); }
   return <ExperienceContext.Provider value={{lang, setLang, sound, waiting, unavailable, toggleSound, chime}}><audio ref={audioRef} id="portfolio-soundtrack" src="/audio/destello.m4a" loop preload="none" hidden aria-hidden="true" data-state={playingNow ? "playing" : waiting ? "waiting" : "off"}/><PortfolioHeader/>{children}</ExperienceContext.Provider>;
 }

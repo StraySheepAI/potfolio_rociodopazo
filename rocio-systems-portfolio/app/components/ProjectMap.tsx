@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePortfolioExperience } from "./PortfolioExperience";
 import { MAP_DATA } from "./project-map-data";
 import s from "./project-map.module.css";
@@ -18,7 +18,27 @@ export default function ProjectMap() {
   const p = D.P.find((x: any) => x.id === cur);
   const L = lang === "es" ? 1 : 2;
   const cols = p.v.map((k: string) => D.V[k][0]);
-  const pick = (id: string) => { setCur(id); setTab(0); };
+  const [retired,setRetired] = useState(false);
+  useEffect(()=>{
+    const select=()=>{
+      const query=new URLSearchParams(window.location.search).get("case");
+      const hash=window.location.hash.slice(1);
+      const aliases:Record<string,string>={"project-atlas-sistemico-organizacional":"atlas","project-skillpath-flow":"skill"};
+      if(query==="onb"||hash==="project-sistema-de-onboarding-operativo"){setRetired(true);}
+      const id=query||aliases[hash];
+      if(id&&D.P.some((x:any)=>x.id===id)){setCur(id);setTab(0);setRetired(false);}
+      else if(hash!=="project-gallery"&&query!=="onb"&&hash!=="project-sistema-de-onboarding-operativo")return;
+      setTimeout(()=>{
+        const panel=document.getElementById("project-case-panel");
+        const details=panel?.closest("details");
+        if(details)details.open=true;
+        (hash==="project-gallery"?details:panel)?.scrollIntoView({block:"start",behavior:"instant"});
+      },180);
+    };
+    select();window.addEventListener("hashchange",select);window.addEventListener("popstate",select);
+    return()=>{window.removeEventListener("hashchange",select);window.removeEventListener("popstate",select)}
+  },[]);
+  const pick = (id: string) => { setCur(id); setTab(0);setRetired(false);const url=new URL(window.location.href);url.searchParams.set("case",id);url.hash="";window.history.replaceState(null,"",url); };
   const media = Array.isArray(p.media) ? p.media : [];
   return (
     <main className={s.wrap}>
@@ -48,7 +68,7 @@ export default function ProjectMap() {
             <div className={s.vlabel} style={{ left: "50%", top: 0, color: "#c9ae78" }}>{t.vC}</div>
             <div className={s.vlabel} style={{ left: "10%", top: "93%", color: "#E3A7BC" }}>{t.vP}</div>
             <div className={s.vlabel} style={{ left: "90%", top: "93%", color: "#B98AE0" }}>{t.vT}</div>
-            {D.P.filter((x: any) => !x.noMap).map((x: any) => (
+            {D.P.filter((x: any) => !x.noMap && x.id!=="onb").map((x: any) => (
               <button key={x.id} className={`${s.proj} ${x.center ? s.center : ""}`} aria-pressed={cur === x.id}
                 style={{ left: x.x + "%", top: x.y + "%", ["--c" as any]: D.V[x.v[0]][0] }} onClick={() => pick(x.id)}>
                 <i className={s.orb}>{!x.center && <svg viewBox="0 0 24 24" fill="none" stroke="#1b0f22" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: D.ICON[x.id] }} />}</i>
@@ -58,8 +78,8 @@ export default function ProjectMap() {
           </div>
           <p className={s.hint}>{t.hint}</p>
         </div>
-        <article className={s.panel} style={{ ["--bar" as any]: `linear-gradient(90deg,${cols.join(",")})` }} aria-live="polite">
-          <div key={cur} className={s.fade}>
+        <article id="project-case-panel" className={s.panel} style={{ ["--bar" as any]: `linear-gradient(90deg,${cols.join(",")})` }} aria-live="polite">
+          {retired&&<p role="status">{lang==="es"?"Este caso ya no forma parte de la selección. Explorá los demás proyectos.":"This case is no longer featured. Explore the other projects."}</p>}<div key={cur} className={s.fade}>
             <div className={s.tags}>{p.v.map((k: string) => <span key={k} className={s.tag} style={{ color: D.V[k][0] }}>{D.V[k][L]}</span>)}</div>
             <h2>{p.title[lang]}</h2>
             <p className={s.org}>{p.org[lang]}</p>

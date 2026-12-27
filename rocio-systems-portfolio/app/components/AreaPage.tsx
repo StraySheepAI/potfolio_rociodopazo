@@ -17,9 +17,9 @@ const AREAS: Record<string, { kick: Copy; h1: Copy; lead: Copy; chips: Copy[]; i
   cambio: {
     kick: { es: "Cambio organizacional", en: "Organizational change" },
     h1: { es: "Diseño cómo trabaja una organización para que el cambio se sostenga.", en: "I design how an organization works so change can last." },
-    lead: { es: "Head of IT Delivery y Systems & Change Architect. Gobierno del delivery, transformación operativa, procesos, adopción y liderazgo de equipos y proveedores.", en: "Head of IT Delivery and Systems & Change Architect. Delivery governance, operational transformation, processes, adoption and leadership of teams and vendors." },
+    lead: { es: "Head of Technology & IT Delivery · Systems & Change Architect. Gobierno del delivery, transformación operativa, procesos, adopción y liderazgo de equipos y proveedores.", en: "Head of Technology & IT Delivery · Systems & Change Architect. Delivery governance, operational transformation, processes, adoption and leadership of teams and vendors." },
     chips: [{ es: "Gobierno del delivery", en: "Delivery governance" }, { es: "Reingeniería de procesos", en: "Process reengineering" }, { es: "Modelos operativos", en: "Operating models" }, { es: "Gestión del cambio y adopción", en: "Change management and adoption" }, { es: "Liderazgo de equipos y proveedores", en: "Team and vendor leadership" }],
-    ids: ["omint", "knowing", "onb", "dash"],
+    ids: ["omint", "knowing", "dash"],
   },
   tecnologia: {
     kick: { es: "Tecnología e IA", en: "Technology & AI" },

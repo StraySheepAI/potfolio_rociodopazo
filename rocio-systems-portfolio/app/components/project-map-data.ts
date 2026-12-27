@@ -51,7 +51,6 @@ export const MAP_DATA = {
   "omint": "<circle cx=\"6\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"M8 11l8-4M8 13l8 4\"/>",
   "ff": "<path d=\"M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 17a3 3 0 0 1 3-3h10\"/>",
   "taller": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M6 11a6 6 0 0 0 12 0M12 17v4\"/>",
-  "onb": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20a6 6 0 0 1 12 0\"/><path d=\"M16 11l2 2 4-4\"/>",
   "wa": "<rect x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"3\"/><path d=\"M12 4v4M9 13h.01M15 13h.01M9.5 16h5M3 12v3M21 12v3\"/><circle cx=\"12\" cy=\"3.5\" r=\"1\"/>",
   "atlas": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z\"/><path d=\"M9 4v14M15 6v14\"/>",
   "dash": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>",
@@ -64,17 +63,53 @@ export const MAP_DATA = {
    "noMap": true,
    "x": 0,
    "y": 0,
-   "v": ["t", "p"],
-   "title": {"es": "SkillPath Flow", "en": "SkillPath Flow"},
-   "org": {"es": "Producto propio · plataforma gamificada con IA", "en": "Own product · AI-powered gamified platform"},
-   "label": {"es": "SkillPath Flow", "en": "SkillPath Flow"},
-   "ctx": {"es": "Las habilidades blandas se declaran en un CV, pero casi nunca se pueden observar ni validar.", "en": "Soft skills are claimed on a CV, but they can rarely be observed or validated."},
-   "dec": {"es": "Co-creé y lideré el diseño conceptual y funcional de una plataforma gamificada con IA que entrena, observa y valida habilidades blandas en escenarios simulados, con un consejero de IA integrado vía la API de Claude.", "en": "I co-created and led the conceptual and functional design of an AI-powered gamified platform that trains, observes and validates soft skills in simulated scenarios, with an AI advisor integrated through the Claude API."},
-   "res": {"es": "2.º puesto en AI Weekend San Rafael 2026. El prototipo sigue en desarrollo.", "en": "2nd place at AI Weekend San Rafael 2026. The prototype is still in development."},
-   "status": {"es": "🏆 2.º puesto · AI Weekend San Rafael 2026", "en": "🏆 2nd place · AI Weekend San Rafael 2026"},
+   "v": [
+    "t",
+    "p"
+   ],
+   "title": {
+    "es": "SkillPath Flow",
+    "en": "SkillPath Flow"
+   },
+   "org": {
+    "es": "Producto propio · plataforma gamificada con IA",
+    "en": "Own product · AI-powered gamified platform"
+   },
+   "label": {
+    "es": "SkillPath Flow",
+    "en": "SkillPath Flow"
+   },
+   "ctx": {
+    "es": "Las habilidades blandas se declaran en un CV, pero casi nunca se pueden observar ni validar.",
+    "en": "Soft skills are claimed on a CV, but they can rarely be observed or validated."
+   },
+   "dec": {
+    "es": "Co-creé y lideré el diseño funcional de una plataforma gamificada con IA que entrena, observa y valida habilidades blandas en escenarios simulados, con un consejero de IA integrado vía la API de Claude.",
+    "en": "I co-created and led the functional design of an AI-powered gamified platform that trains, observes and validates soft skills in simulated scenarios, with an AI advisor integrated through the Claude API."
+   },
+   "res": {
+    "es": "2.º puesto en AI Weekend San Rafael 2026. El prototipo sigue en desarrollo.",
+    "en": "2nd place at AI Weekend San Rafael 2026. The prototype is still in development."
+   },
+   "status": {
+    "es": "🏆 2.º puesto · AI Weekend San Rafael 2026",
+    "en": "🏆 2nd place · AI Weekend San Rafael 2026"
+   },
    "link": "https://skillpathflow.com",
-   "media": ["/proyectos/skillpath.webp", "/skillpath-flow-journey-v11.png"],
-   "tabs": {"es": ["Prototipo", "Premio"], "en": ["Prototype", "Award"]}
+   "media": [
+    "/proyectos/skillpath.webp",
+    "/skillpath-flow-journey-v11.png"
+   ],
+   "tabs": {
+    "es": [
+     "Prototipo",
+     "Premio"
+    ],
+    "en": [
+     "Prototype",
+     "Award"
+    ]
+   }
   },
   {
    "id": "knowing",
@@ -125,42 +160,6 @@ export const MAP_DATA = {
     ]
    },
    "fit": 1
-  },
-  {
-   "id": "onb",
-   "x": 17,
-   "y": 75,
-   "v": [
-    "p",
-    "t"
-   ],
-   "title": {
-    "es": "Que cada productor sepa cómo operar",
-    "en": "Every agent knows how to operate"
-   },
-   "org": {
-    "es": "Inmobiliaria · sistema de onboarding operativo",
-    "en": "Real estate agency · operational onboarding system"
-   },
-   "label": {
-    "es": "Onboarding",
-    "en": "Onboarding"
-   },
-   "ctx": {
-    "es": "El flujo de captación, precomercialización y venta dependía del dueño para casi cualquier consulta.",
-    "en": "The acquisition, pre-market and sales flow depended on the owner for almost every question."
-   },
-   "dec": {
-    "es": "Centralicé el flujo completo con procesos documentados, preguntas frecuentes y tareas por rol.",
-    "en": "I centralized the whole flow with documented processes, FAQs and role-based tasks."
-   },
-   "res": {
-    "es": "Cada productor entiende cómo operar y avanza con autonomía.",
-    "en": "Each agent understands how to operate and moves forward autonomously."
-   },
-   "media": [
-    "/proyectos/onboarding.webp"
-   ]
   },
   {
    "id": "taller",
