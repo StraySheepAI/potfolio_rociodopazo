@@ -8,6 +8,7 @@ import { JourneySoundControl } from "./PortfolioExperience";
 import JourneyConstellation, { photographs } from "./JourneyConstellation";
 import sourceCases from "./journey-cases.json";
 import s from "./journey.module.css";
+import SunsetSky from "./SunsetSky";
 
 type Lang = "es" | "en";
 type Copy = { es: string; en: string };
@@ -96,6 +97,7 @@ export default function SystemsJourney({ lang, mode, onModeChange, onSound, defe
     setNodeDrag(null); nodeStart.current = moved ? {x:0,y:0,moved:true} : null;
   }
   return <section id="journey" className={s.journey} aria-labelledby="journey-title">
+    <SunsetSky/>
     <div className={s.heading}>
       <div><p className={s.kicker}>{lang === "es" ? "EL HILO DE MI TRAYECTORIA" : "THE THREAD THROUGH MY CAREER"}</p><h2 id="journey-title">{lang === "es" ? <>Conectar. Transformar.<br/><em>Dejar capacidad.</em></> : <>Connect. Transform.<br/><em>Build capability.</em></>}</h2></div>
       <div className={s.entry}><p>{lang === "es" ? "Distintos contextos. Una capacidad que crece: articular personas, conocimiento y tecnología para que algo nuevo pueda funcionar." : "Different contexts. One growing capability: connecting people, knowledge and technology so something new can work."}</p><div className={s.modes} aria-label={lang === "es" ? "Elegí cómo conocer mi trayectoria" : "Choose how to explore my career"}><button aria-pressed={mode === "read"} onClick={() => onModeChange("read")}>{lang === "es" ? "Leer lo esencial" : "Read the essentials"}</button><button aria-pressed={mode === "explore"} onClick={() => onModeChange("explore")}>{lang === "es" ? "Explorar el mapa" : "Explore the map"}</button></div></div>

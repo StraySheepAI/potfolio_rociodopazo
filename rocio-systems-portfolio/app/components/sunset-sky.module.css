@@ -1,0 +1,33 @@
+/* Luz de atardecer detrás de la trayectoria. Solo transform y opacity
+   en el scroll, para que no pese. */
+.host { position: relative; isolation: isolate; }
+.sky {
+  --sun: 0;
+  position: absolute; inset: -60px -40px -40px; z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 45%, transparent 100%);
+}
+.sun, .dusk, .horizon { position: absolute; display: block; will-change: transform, opacity; }
+/* El sol: dorado arriba, va bajando. */
+.sun {
+  right: 8%; top: 0; width: min(560px, 70vw); aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(246,214,150,.30), rgba(214,168,92,.14) 34%, transparent 66%);
+  transform: translate3d(0, calc(var(--sun) * 70vh), 0) scale(calc(1 + var(--sun) * .25));
+  opacity: calc(1 - var(--sun) * .55);
+}
+/* El cielo que se vuelve rosa a medida que cae. */
+.dusk {
+  left: 0; right: 0; bottom: 0; height: 75%;
+  background: radial-gradient(ellipse 80% 70% at 70% 100%, rgba(237,133,209,.20), rgba(140,82,162,.12) 45%, transparent 75%);
+  opacity: calc(var(--sun) * 1.4 - .15);
+}
+/* La línea del horizonte, cálida y después violeta. */
+.horizon {
+  left: 0; right: 0; bottom: 6%; height: 30%;
+  background: linear-gradient(to top, rgba(150,123,69,.0), rgba(246,190,140,.10) 40%, transparent);
+  opacity: calc(.8 - var(--sun) * .6);
+}
+@media (max-width: 760px) {
+  .sky { inset: -40px -16px -24px; }
+  .sun { right: -10%; width: 90vw; }
+}
