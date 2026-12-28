@@ -4,7 +4,8 @@
 // apareciendo fotos de talleres y capacitaciones siguiendo el recorrido, y se
 // desvanecen solas. En el celular, cada toque deja caer un par de fotos.
 // Las fotos son copias chicas (unos 90 KB en total) y se cargan recién
-// cuando la sección se acerca. Con "reducir movimiento" no aparece.
+// cuando la sección se acerca. Con "reducir movimiento" aparecen y se
+// esfuman en su lugar, sin desplazarse.
 
 import { useEffect, useRef } from "react";
 import styles from "./photo-trail.module.css";
@@ -20,7 +21,6 @@ export default function PhotoTrail() {
     const layer = ref.current;
     const host = layer?.parentElement;
     if (!layer || !host) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     host.classList.add(styles.host);
 
     let next = 0, lastX = 0, lastY = 0, started = false;
