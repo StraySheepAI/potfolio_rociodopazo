@@ -5,6 +5,7 @@ import LocalizedContent from "./LocalizedContent";
 import { usePortfolioExperience } from "./PortfolioExperience";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import EducationOverview from "./EducationOverview";
 import MobileNavigation from "./MobileNavigation";
 import { groups } from "./portfolio-projects";
@@ -91,6 +92,11 @@ function HeroPhraseCarousel({lang}:{lang:Lang}){
 }
 
 export default function Home({integratedHome=false}:{integratedHome?:boolean}){
+  if(integratedHome){
+    preload("/puerto-madero-noche-rd-web-v1.webp",{as:"image",type:"image/webp",fetchPriority:"high"});
+    preload("/rocio-portrait-rd-consulting-v2.jpeg",{as:"image",fetchPriority:"high"});
+    preload("/rd-portfolio-mobile-alpha.png",{as:"image",crossOrigin:"anonymous",fetchPriority:"high"});
+  }
   const {lang,setLang}=usePortfolioExperience();
   const [aboutExpanded,setAboutExpanded]=useState(false);
   const [openAboutSection,setOpenAboutSection]=useState<string | null>(null);
@@ -238,13 +244,13 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
       {integratedHome&&<a className="home-nav-cv" href="/cv">CV</a>}
       <div className="language"><a className={lang==="es"?"active":""} href="/?lang=es" onClick={()=>changeLanguage("es")} aria-current={lang==="es"?"true":undefined}>ES</a><a className={lang==="en"?"active":""} href="/?lang=en" onClick={()=>changeLanguage("en")} aria-current={lang==="en"?"true":undefined}>EN</a></div>
     </div></nav>
-    <header id="top" className="hero"><img className="hero-city" src="/puerto-madero-noche-rd-original.png" alt="" aria-hidden="true"/><div className="container hero-layout">
+    <header id="top" className="hero"><picture aria-hidden="true"><source type="image/webp" srcSet="/puerto-madero-noche-rd-web-v1.webp"/><img className="hero-city" src="/puerto-madero-noche-rd-original.png" alt="" aria-hidden="true" fetchPriority="high"/></picture><div className="container hero-layout">
       {integratedHome&&<>
         <div className="home-hero-identity">
           <h1>Rocío Dopazo</h1>
           <p className="rd-executive-title"><span className="rd-executive-title-discipline">{executivePrimary}</span> | {executiveOther.join(" | ")}</p>
         </div>
-        <figure className="hero-portrait"><img src="/rocio-portrait-rd-consulting-v2.jpeg" alt={lang==="es"?"Retrato profesional de Rocío Dopazo":"Professional portrait of Rocío Dopazo"}/><figcaption>Systems &amp; Change Architect</figcaption></figure>
+        <figure className="hero-portrait"><img src="/rocio-portrait-rd-consulting-v2.jpeg" fetchPriority="high" alt={lang==="es"?"Retrato profesional de Rocío Dopazo":"Professional portrait of Rocío Dopazo"}/><figcaption>Systems &amp; Change Architect</figcaption></figure>
       </>}
       <div className="hero-content">
         {!integratedHome&&<><p className="eyebrow">Systems &amp; Change Architect · {lang==="es"?"Automatización con IA":"AI Automation"}</p><h1>Rocío Dopazo</h1><p className="hero-role" style={{marginTop:8}}>{cv.headline}</p></>}
