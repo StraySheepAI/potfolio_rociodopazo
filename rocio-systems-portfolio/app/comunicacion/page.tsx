@@ -3,12 +3,6 @@ import LocalizedContent from "../components/LocalizedContent";
 import Link from "next/link";
 import ExperiencePath from "../components/ExperiencePath";
 import MobileNavigation from "../components/MobileNavigation";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Rocío Dopazo · Estrategia y comunicación",
-  description: "Estrategia, dirección creativa y contenidos para que cada mensaje llegue a quien tiene que llegar.",
-};
 
 const services = [
   ["01", "Estrategia de comunicación", "Qué decir, a quién y en qué forma, alineado al objetivo del negocio."],

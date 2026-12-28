@@ -3,12 +3,6 @@ import LocalizedContent from "../components/LocalizedContent";
 import Link from "next/link";
 import ExperiencePath from "../components/ExperiencePath";
 import MobileNavigation from "../components/MobileNavigation";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Rocío Dopazo · Capacitación en IA y aprendizaje aplicado",
-  description: "Capacitación en IA, facilitación y comunicación estratégica para convertir conocimiento en capacidades aplicables.",
-};
 
 const teachingAreas = [
   ["01", "IA aplicada al trabajo", "ChatGPT, Claude, Gemini y Copilot para investigar, redactar, analizar y automatizar con criterio.", "Prompt engineering · Uso responsable · Flujos de trabajo"],
