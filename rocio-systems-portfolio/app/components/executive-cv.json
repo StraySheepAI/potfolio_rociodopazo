@@ -9,8 +9,8 @@
     "en": "Buenos Aires, Argentina · Available for hybrid work in the Buenos Aires metropolitan area"
   },
   "summary": {
-    "es": "Lidero la transformación de negocios y tecnología: convierto oportunidades de mejora en estrategias, roadmaps y soluciones end-to-end, articulando equipos, procesos, productos, clientes e IA. 19 años de trayectoria profesional, más de 10 años en estrategia de implementación y adopción tecnológica (casi una década conduciendo delivery tecnológico end-to-end) y más de 3 años en estrategia e implementación de automatizaciones e IA generativa. Escalé el modelo de delivery de 5 a 25+ iniciativas simultáneas, con 5 proveedores y 40+ stakeholders, institucionalizando su gobernanza. Conduje una unidad multicliente de 30+ profesionales, 5 líderes y 7 células sobre 10+ cuentas enterprise, con responsabilidad sobre presupuesto, capacidad y relación con clientes: contribuí a recuperar dos cuentas en riesgo y formé cinco líderes. Reduje un flujo crítico de CRM un 50% (48 a 24 pasos) y contribuí a digitalizar 1.000 trámites públicos. Hoy materializo soluciones con IA y automatización, aprovechando recursos existentes e invirtiendo según impacto; dejo capacidad instalada: sistemas reutilizables y equipos autónomos.",
-    "en": "I lead business and technology transformation: I turn improvement opportunities into strategies, roadmaps and end-to-end solutions, aligning teams, processes, products, clients and AI. 19 years of professional experience, more than 10 years in technology implementation and adoption strategy (nearly a decade leading end-to-end technology delivery), and more than 3 years in automation and generative AI strategy and implementation. I scaled a delivery model from 5 to 25+ concurrent initiatives with 5 vendors and 40+ stakeholders, institutionalizing its governance. I led a multi-client unit of 30+ professionals, 5 leaders and 7 teams across 10+ enterprise accounts, accountable for budget, capacity and client relationships: I contributed to recovering two at-risk accounts and developed five leaders. I reduced the steps in a critical CRM workflow by 50% (48 to 24) and contributed to digitizing 1,000 public procedures. I now deliver AI and automation solutions, leveraging existing resources and investing based on impact; I leave behind reusable systems and autonomous teams."
+    "es": "Lidero la transformación de negocios y tecnología: convierto oportunidades de mejora en estrategias, roadmaps y soluciones end-to-end, articulando equipos, procesos, productos, clientes e IA. 19 años de trayectoria profesional, más de 10 años en estrategia de implementación y adopción tecnológica (casi una década conduciendo delivery tecnológico end-to-end) y más de 3 años en estrategia e implementación de automatizaciones e IA generativa. Escalé el modelo de delivery de 5 a 25+ iniciativas simultáneas, con 5 proveedores y 40+ stakeholders, institucionalizando su gobernanza. Conduje una unidad multicliente de 30+ profesionales, 5 líderes y 7 células sobre 10+ cuentas enterprise, con responsabilidad sobre presupuesto, capacidad y relación con clientes: contribuí a recuperar dos cuentas en riesgo y formé cinco líderes. Reduje un flujo crítico de CRM un 50% (48 a 24 pasos) y contribuí a digitalizar 1.000 trámites públicos. Hoy materializo soluciones con IA y automatización, aprovechando recursos existentes e invirtiendo según impacto. Construyo sistemas reutilizables y equipos autónomos.",
+    "en": "I lead business and technology transformation: I turn improvement opportunities into strategies, roadmaps and end-to-end solutions, aligning teams, processes, products, clients and AI. 19 years of professional experience, more than 10 years in technology implementation and adoption strategy (nearly a decade leading end-to-end technology delivery), and more than 3 years in automation and generative AI strategy and implementation. I scaled a delivery model from 5 to 25+ concurrent initiatives with 5 vendors and 40+ stakeholders, institutionalizing its governance. I led a multi-client unit of 30+ professionals, 5 leaders and 7 teams across 10+ enterprise accounts, accountable for budget, capacity and client relationships: I contributed to recovering two at-risk accounts and developed five leaders. I reduced the steps in a critical CRM workflow by 50% (48 to 24) and contributed to digitizing 1,000 public procedures. I now deliver AI and automation solutions, leveraging existing resources and investing based on impact. I build reusable systems and autonomous teams."
   },
   "skills": {
     "es": "Estrategia y roadmap tecnológico · Transformación de negocios · IT Delivery end-to-end · Product Ownership · Innovación · IA generativa, agentes y automatización · Reingeniería de procesos · KPIs · Gobernanza de portfolio · Gestión del cambio y adopción · MVPs · APIs e integraciones · Scrum/Kanban · Liderazgo de equipos y partners · Presupuesto y capacidad · Preventa consultiva",
@@ -43,23 +43,14 @@
         {
           "es": "SkillPath Flow. Co-creadora y líder funcional; concebí el producto de validación de habilidades blandas, lideré MVP con IA, UX y modelo de negocio. Co-creé y presenté el pitch: 2.º premio AI Weekend San Rafael 2026.",
           "en": "SkillPath Flow. Co-creator and functional lead; I conceived the soft-skills validation product and led its AI-powered MVP, UX and business model. I co-created and presented the pitch: 2nd prize, AI Weekend San Rafael 2026."
-        }
-      ]
-    },
-    {
-      "org": "Knowing LLC",
-      "title": {
-        "es": "Consultora | Transformación operativa e innovación",
-        "en": "Consultant | Operational Transformation and Innovation"
-      },
-      "period": {
-        "es": "Jul 2026 – Sep 2026 | Consultoría internacional · EE. UU.",
-        "en": "Jul 2026 – Sep 2026 | International consulting · USA"
-      },
-      "bullets": [
+        },
         {
-          "es": "Arquitectura operativa y comercial. Rediseñé su modelo durante una reorganización: CRM y gestión de proyectos en Attio, trazabilidad, documentación y adopción. Diseñé cuatro prototipos con IA.",
-          "en": "Commercial and operating architecture. I redesigned the model during a reorganization: CRM and project management in Attio, traceability, documentation and adoption. I designed four AI prototypes."
+          "es": "The Knowing (Washington, EE. UU.) · Vision Builder (jul–sep 2026). Diagnóstico socioorganizacional de agencia de marketing y comunicación, investigación de mercado, definición del stack tecnológico y diseño de arquitectura organizacional E2E mediante MPA Flow y ATS. Implementación del CRM y portfolio de proyectos en Attio, documentación y adopción. Desarrollo de cuatro prototipos con IA para soluciones a sus clientes.",
+          "en": "The Knowing (Washington, USA) · Vision Builder (Jul–Sep 2026). Socio-organizational assessment of a marketing and communications agency, market research, technology stack definition and E2E organizational architecture design using MPA Flow and ATS. Implementation of the CRM and project portfolio in Attio, documentation and adoption. Development of four AI prototypes for client solutions."
+        },
+        {
+          "es": "Diego Suárez Inmobiliaria. Ingeniería y reingeniería del sistema comercial E2E, desde el productor hasta la venta. Implementación de dos módulos de gestión e información, capacitación y facilitación de equipos para su autonomía operativa; documentación asistida por IA (ChatGPT y Claude).",
+          "en": "Diego Suárez Inmobiliaria. Engineering and reengineering of the E2E commercial system, from producer to sale. Implementation of two management and information modules, training and team facilitation for operational autonomy; AI-assisted documentation (ChatGPT and Claude)."
         }
       ]
     },
