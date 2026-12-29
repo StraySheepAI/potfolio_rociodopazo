@@ -126,8 +126,8 @@ export const MAP_DATA = {
     "en": "An operating system for an agency"
    },
    "org": {
-    "es": "Agencia de marketing y comunicación · arquitectura operativa en Attio",
-    "en": "Marketing and communication agency · operating architecture in Attio"
+    "es": "RD Consulting · The Knowing Agency (Washington, EE. UU.) · arquitectura operativa en Attio",
+    "en": "RD Consulting · The Knowing Agency (Washington, USA) · operating architecture in Attio"
    },
    "label": {
     "es": "Sistema de una agencia",
@@ -138,12 +138,12 @@ export const MAP_DATA = {
     "en": "A reorganization needed to become everyday work: stages, decisions and tracking that project managers could use."
    },
    "dec": {
-    "es": "Hice el discovery de punta a punta, diseñé el sistema operativo de la agencia en Attio, capacité al equipo en la herramienta y entregué cuatro herramientas digitales, con toda la documentación ordenada.",
-    "en": "I ran discovery end to end, designed the agency's operating system in Attio, trained the team on the tool and delivered four digital tools, with all documentation in order."
+    "es": "Hice el discovery de punta a punta, diseñé la arquitectura operativa e implementé el CRM y el portfolio de proyectos en Attio. Elaboré documentación y material de capacitación, capacité al equipo y diseñé cuatro prototipos con IA para sus clientes.",
+    "en": "I ran discovery end to end, designed the operating architecture and implemented the CRM and project portfolio in Attio. I developed documentation and training materials, trained the team and designed four AI prototypes for its clients."
    },
    "res": {
-    "es": "Pipelines, etapas y unidades de trabajo visibles: una base operativa para los PM.",
-    "en": "Visible pipelines, stages and work units: an operating foundation for PMs."
+    "es": "CRM en producción y portfolio de proyectos operable: pipelines, etapas y unidades de trabajo visibles. Documentación y material de capacitación entregados, capacitación realizada y cuatro prototipos con IA documentados.",
+    "en": "CRM in production and an operational project portfolio: visible pipelines, stages and work units. Documentation and training materials delivered, training conducted and four AI prototypes documented."
    },
    "media": [
     "/proyectos/discovery.webp",
