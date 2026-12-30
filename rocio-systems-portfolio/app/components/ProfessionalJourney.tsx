@@ -80,7 +80,10 @@ function HeroPhraseCarousel({lang}:{lang:Lang}){
   const [focused,setFocused]=useState(false);
   useEffect(()=>{const m=window.matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>setReduced(m.matches);sync();m.addEventListener("change",sync);return()=>m.removeEventListener("change",sync)},[]);
   useEffect(()=>{if(paused||reduced||hovered||focused)return;const id=window.setInterval(()=>{if(!document.hidden)setCurrent(i=>(i+1)%heroPhrases.length)},6500);return()=>window.clearInterval(id)},[paused,reduced,hovered,focused]);
-  // Frase que se arma: al cargar y cada vez que cambia la frase, la frase se forma con puntos (violeta sobre el globito dorado).
+  // Frase que se arma: al cargar y cada vez que cambia la frase, la frase se forma con puntos (los puntos toman el color de la letra).
+  // Solo para comparar en la vista previa: ?globo=marfil muestra el globito marfil; sin eso, transparente.
+  const [globo,setGlobo]=useState<string|undefined>(undefined);
+  useEffect(()=>{if(new URLSearchParams(window.location.search).get("globo")==="marfil")setGlobo("marfil")},[]);
   const stackRef=useRef<HTMLDivElement>(null);const canvasRef=useRef<HTMLCanvasElement>(null);const shownRef=useRef<number|null>(null);
   useLayoutEffect(()=>{const stack=stackRef.current,canvas=canvasRef.current,prev=shownRef.current;shownRef.current=current;
     if(!stack||!canvas)return;if(prev===current||prefersReducedMotion()){delete stack.dataset.assembling;return}
@@ -88,7 +91,7 @@ function HeroPhraseCarousel({lang}:{lang:Lang}){
     stack.dataset.constellation="on";stack.dataset.assembling="1";
     return playConstellation({target:item,host:stack,canvas,timing:QUICK,color:"#4d2a70",onReveal:()=>{delete stack.dataset.assembling}});
   },[current]);
-  return <div className="home-hero-phrase rd-hero-phrase-carousel" role="group" aria-label={lang==="es"?"Frases de posicionamiento":"Positioning statements"} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}>
+  return <div className="home-hero-phrase rd-hero-phrase-carousel" data-globo={globo} role="group" aria-label={lang==="es"?"Frases de posicionamiento":"Positioning statements"} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}>
     <div ref={stackRef} className="rd-hero-phrase-stack" data-constellation="on" data-assembling="1">
       <canvas ref={canvasRef} className="rd-phrase-constellation" aria-hidden="true"/>
       {heroPhrases.map((phrase,i)=><p key={i} className="rd-hero-phrase-item" data-active={i===current} aria-hidden={i!==current}>{phrase[lang]}</p>)}
