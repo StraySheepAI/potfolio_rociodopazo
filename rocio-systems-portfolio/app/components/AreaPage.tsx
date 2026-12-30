@@ -32,7 +32,7 @@ const areas: Record<"cambio" | "tecnologia" | "comcap", Area> = {
         id: "architecture", title: tr("Arquitectura y gobernanza", "Architecture and governance"),
         subtitle: tr("Hacer visible el trabajo para poder decidir.", "Make work visible so decisions can be made."),
         example: tr("Grupo OMINT", "Grupo OMINT"),
-        evidence: tr("Reconfiguré el gobierno del delivery con herramientas existentes, diferenciando evolución y soporte. El sistema permitió escalar de 5 a 25+ iniciativas simultáneas.", "I reconfigured delivery governance using existing tools, distinguishing product evolution from support. The system enabled scaling from 5 to 25+ concurrent initiatives."),
+        evidence: tr("Reconfiguré el gobierno del delivery con herramientas existentes, diferenciando evolución y soporte. El sistema permitió escalar de 5 a 25+ iniciativas simultáneas con un incremento mínimo de recursos. Redistribuí capacidad sin ampliar la dotación interna y sumamos algunas horas de análisis funcional en proveedores.", "I reconfigured delivery governance using existing tools, distinguishing product evolution from support. The system enabled scaling from 5 to 25+ concurrent initiatives with minimal additional resources. I redistributed capacity without increasing internal headcount; we added some functional analysis hours with vendors."),
         tone: "#B98AE0", links: [link("/casos#case-governance", "Ver caso de gobernanza →", "See governance case →")],
       },
       {
@@ -59,9 +59,9 @@ const areas: Record<"cambio" | "tecnologia" | "comcap", Area> = {
       {
         id: "working", title: tr("En uso", "In use"),
         subtitle: tr("Automatizaciones que ya cumplen una función.", "Automations that already serve a purpose."),
-        example: tr("Ignis · orquestación inteligente multinegocio", "Ignis · intelligent multi-business orchestration"),
-        evidence: tr("Diseñé flujos híbridos con n8n, Zernio, Groq y Notion: atención, clasificación, validación y devolución de reportes personalizados por WhatsApp, con supervisión humana.", "I designed hybrid workflows using n8n, Zernio, Groq and Notion: support, classification, validation and personalized report delivery via WhatsApp, with human oversight."),
-        tone: "#c9ae78", media:{src:"/proyectos/ignis/arquitectura-es.png",caption:tr("Ignis · arquitectura funcional verificada","Ignis · verified functional architecture")}, links: [link("/casos#case-ignis", "Ver caso y evidencia →", "See case and evidence →")],
+        example: tr("3 despliegues corporativos · Ignis", "3 corporate deployments · Ignis"),
+        evidence: tr("En OMINT lideré tres despliegues corporativos: asistente de emergencias y Benchmark 360 desde definición, y automatización documental de Finanzas retomada en testing. En Ignis diseñé flujos híbridos con n8n, Zernio, Groq y Notion: atención, clasificación, validación y devolución de reportes personalizados por WhatsApp, con supervisión humana.", "At OMINT I led three corporate deployments: the emergency assistant and Benchmark 360 from definition, and Finance document automation taken over in testing. In Ignis I designed hybrid workflows using n8n, Zernio, Groq and Notion: support, classification, validation and personalized report delivery via WhatsApp, with human oversight."),
+        tone: "#c9ae78", media:{src:"/proyectos/ignis/arquitectura-es.png",caption:tr("Ignis · arquitectura funcional verificada","Ignis · verified functional architecture")}, links: [link("/casos#soluciones-digitales", "Ver los despliegues corporativos →", "See corporate deployments →"), link("/casos#case-ignis", "Ver caso Ignis y evidencia →", "See Ignis case and evidence →")],
       },
       {
         id: "prototype", title: tr("Prototipos y validación", "Prototypes and validation"),

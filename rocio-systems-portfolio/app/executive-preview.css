@@ -1,5 +1,5 @@
 /* Local executive hierarchy revision. Existing RD identity, colors and components stay intact. */
-.integrated-home .rd-executive-title{color:#ecdeef;font:600 clamp(15px,1.7vw,19px)/1.55 Inter,Arial,sans-serif;margin:0!important;letter-spacing:.015em!important;text-transform:none!important;max-width:660px}
+.integrated-home .rd-executive-title{color:#ecdeef;font:600 clamp(15px,1.7vw,19px)/1.55 Inter,Arial,sans-serif;margin:0!important;letter-spacing:.015em!important;text-transform:none!important;max-width:660px;text-wrap:balance}
 .integrated-home .rd-executive-value{color:#e8ddec;font:400 clamp(16px,1.5vw,18px)/1.55 Inter,Arial,sans-serif;margin:0 0 14px!important;max-width:640px}
 .rd-hero-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;margin:0 0 18px;max-width:640px}
 .rd-hero-metrics div{display:flex;align-items:baseline;gap:8px;min-width:0;padding:5px 0}

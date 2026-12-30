@@ -1,5 +1,8 @@
 {
-  "headline": "Head of Technology & IT Delivery | Business Transformation | Product Leadership",
+  "headline": {
+    "es": "Head of IT Delivery | Senior IT Project Manager | Systems & Change Architect | Automatización con IA",
+    "en": "Head of IT Delivery | Senior IT Project Manager | Systems & Change Architect | AI Automation"
+  },
   "tag": {
     "es": "Estrategia tecnológica · Innovación · Arquitectura de sistemas · IA aplicada",
     "en": "Technology strategy · Innovation · Systems architecture · Applied AI"
@@ -74,8 +77,8 @@
           "en": "CRM evolution and integrations. I led the evolution of Dynamics 365 and core system integration: customer service and coordination, provider prioritization, agreements, dashboards and guarantee fund. I reduced a critical workflow from 48 to 24 steps (-50%, target -30%; 100% acceptance in validation)."
         },
         {
-          "es": "Soluciones de IA. Lideré asistencia conversacional de emergencias y automatización documental de Finanzas; validé, identifiqué brechas y contribuí a redirigir Benchmark 360 (inteligencia competitiva de e-commerce) hasta producción.",
-          "en": "AI solutions. I led conversational emergency assistance and finance document automation; I validated, identified gaps and helped redirect Benchmark 360 (e-commerce competitive intelligence) through to production."
+          "es": "Soluciones de IA y automatización. Lideré tres soluciones hasta producción: asistente conversacional de emergencias y Benchmark 360 desde su definición e implementación; retomé automatización documental de Finanzas desde testing, validé y coordiné correcciones hasta producción.",
+          "en": "AI and automation solutions. I led three solutions to production: the emergency conversational assistant and Benchmark 360 from definition and implementation; I took over Finance document automation from testing, validated it and coordinated corrections through launch."
         },
         {
           "es": "Productos digitales. Lideré diseño funcional y delivery de portal/app de clientes y triaje médico digital, articulando 3 equipos, negocio, usuarios clave y proveedores. Definí roadmaps, business cases, backlog, demos y UAT como Product Owner y Scrum Master.",
