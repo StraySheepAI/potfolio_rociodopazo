@@ -5,6 +5,7 @@ import "./portfolio-system.css";
 import "./home-cambios.css";
 import "./executive-preview.css";
 import "./reading-contrast.css";
+import "./efectos.css";
 import PortfolioExperience from "./components/PortfolioExperience";
 import { knownPath, portfolioMetadata, profileData, type Lang } from "./components/portfolio-seo";
 
