@@ -1,0 +1,23 @@
+/* ===== Efectos en prueba (rama efectos) ===== */
+
+/* Frase que se arma en la portada: lienzo de puntos y aparición suave de la frase nueva. */
+.rd-hero-phrase-stack{position:relative}
+.rd-phrase-constellation{position:absolute;pointer-events:none;z-index:3}
+.integrated-home header.hero#top .rd-hero-phrase-stack[data-constellation] .rd-hero-phrase-item[data-active=true]{transition:opacity .8s ease,filter .8s ease,visibility 0s}
+.integrated-home header.hero#top .rd-hero-phrase-stack[data-assembling] .rd-hero-phrase-item[data-active=true]{opacity:0;filter:blur(4px);transition:none}
+@media(prefers-reduced-motion:reduce){.rd-phrase-constellation{display:none}.integrated-home header.hero#top .rd-hero-phrase-stack[data-assembling] .rd-hero-phrase-item[data-active=true]{opacity:1;filter:none}}
+
+/* Trayectoria que se enciende: hilo dorado junto a los seis hitos y cada hito que se ilumina. */
+.system-map-choices[data-journey]{position:relative;--journey-fill:0}
+.system-map-choices[data-journey]::before,.system-map-choices[data-journey]::after{content:"";position:absolute;left:-14px;top:12px;bottom:12px;width:2px;border-radius:2px;pointer-events:none}
+.system-map-choices[data-journey]::before{background:rgba(217,191,138,.14)}
+.system-map-choices[data-journey]::after{background:linear-gradient(#f4e3b8,#D9BF8A 40%,#967b45);transform-origin:top;transform:scaleY(var(--journey-fill));box-shadow:0 0 10px rgba(217,191,138,.85),0 0 22px rgba(217,191,138,.4);transition:transform .15s linear}
+.system-map-choices[data-journey] > button{position:relative;overflow:hidden;transition:background .2s,border-color .6s,transform .2s,box-shadow .6s,color .6s}
+.system-map-choices[data-journey] > button::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(244,227,184,.32) 48%,rgba(255,250,235,.5) 50%,rgba(244,227,184,.32) 52%,transparent 70%);transform:translateX(-120%);opacity:0}
+.system-map-choices[data-journey] > button[data-lit]{border-color:rgba(217,191,138,.75);box-shadow:0 0 0 1px rgba(217,191,138,.25),0 0 26px -6px rgba(217,191,138,.55);color:#f6e7c8}
+.system-map-choices[data-journey] > button[data-lit]::after{animation:journeyShine 1.1s ease-out 1 forwards}
+.system-map-choices[data-journey] > button[data-lit] span{color:#f4d58f;text-shadow:0 0 8px rgba(217,191,138,.8)}
+.system-map-choices[data-journey] > button.active[data-lit]{border-color:#D9BF8A}
+@keyframes journeyShine{0%{transform:translateX(-120%);opacity:1}100%{transform:translateX(120%);opacity:1}}
+@media(max-width:760px){.system-map-choices[data-journey]::before,.system-map-choices[data-journey]::after{left:-9px}}
+@media(prefers-reduced-motion:reduce){.system-map-choices[data-journey] > button[data-lit]::after{animation:none}.system-map-choices[data-journey]::after{transition:none}}

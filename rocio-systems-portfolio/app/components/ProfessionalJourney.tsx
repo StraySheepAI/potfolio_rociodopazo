@@ -4,7 +4,9 @@ import { PortfolioWelcome, TypedText } from "./PortfolioWelcome";
 import LocalizedContent from "./LocalizedContent";
 import { usePortfolioExperience } from "./PortfolioExperience";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { playConstellation, prefersReducedMotion, QUICK } from "./constellation";
+import JourneyLight from "./JourneyLight";
 import { preload } from "react-dom";
 import EducationOverview from "./EducationOverview";
 import MobileNavigation from "./MobileNavigation";
@@ -79,8 +81,17 @@ function HeroPhraseCarousel({lang}:{lang:Lang}){
   const [focused,setFocused]=useState(false);
   useEffect(()=>{const m=window.matchMedia("(prefers-reduced-motion: reduce)");const sync=()=>setReduced(m.matches);sync();m.addEventListener("change",sync);return()=>m.removeEventListener("change",sync)},[]);
   useEffect(()=>{if(paused||reduced||hovered||focused)return;const id=window.setInterval(()=>{if(!document.hidden)setCurrent(i=>(i+1)%heroPhrases.length)},6500);return()=>window.clearInterval(id)},[paused,reduced,hovered,focused]);
+  // Frase que se arma: cada vez que cambia la frase, la nueva se forma con puntos dorados (la primera se ve quieta).
+  const stackRef=useRef<HTMLDivElement>(null);const canvasRef=useRef<HTMLCanvasElement>(null);const shownRef=useRef<number|null>(null);
+  useLayoutEffect(()=>{const stack=stackRef.current,canvas=canvasRef.current,prev=shownRef.current;shownRef.current=current;
+    if(!stack||!canvas||prev===null||prev===current||prefersReducedMotion())return;
+    const item=stack.querySelectorAll<HTMLElement>(".rd-hero-phrase-item")[current];if(!item)return;
+    stack.dataset.constellation="on";stack.dataset.assembling="1";
+    return playConstellation({target:item,host:stack,canvas,timing:QUICK,color:"#D9BF8A",onReveal:()=>{delete stack.dataset.assembling}});
+  },[current]);
   return <div className="home-hero-phrase rd-hero-phrase-carousel" role="group" aria-label={lang==="es"?"Frases de posicionamiento":"Positioning statements"} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}}>
-    <div className="rd-hero-phrase-stack">
+    <div ref={stackRef} className="rd-hero-phrase-stack">
+      <canvas ref={canvasRef} className="rd-phrase-constellation" aria-hidden="true"/>
       {heroPhrases.map((phrase,i)=><p key={i} className="rd-hero-phrase-item" data-active={i===current} aria-hidden={i!==current}>{phrase[lang]}</p>)}
     </div>
     <div className="rd-hero-phrase-controls" role="group" aria-label={lang==="es"?"Elegir frase o pausar la rotación":"Choose a statement or pause rotation"}>
@@ -283,7 +294,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
     <aside className="metrics-ticker" aria-label={lang==="es"?"Experiencia profesional":"Professional experience"}><div className="ticker-track">{[0,1,2,3].map(copy=><div className="ticker-set" aria-hidden={copy!==0} key={copy}>{[
       {n:"19+",es:"Trayectoria",en:"Track record"},{n:"25+",es:"Iniciativas tech",en:"Tech initiatives"},{n:"30+",es:"Profesionales liderados",en:"Professionals led"},{n:"3",es:"Soluciones AI en producción",en:"AI solutions in production"},{n:"2°",es:"Premio AI Weekend 2026",en:"AI Weekend 2026 award"},{n:"",es:"Universidad · Cámara de Diputados — docencia y capacitación",en:"University · Chamber of Deputies — teaching and training"}
     ].map(item=><span className="ticker-item" key={`${copy}-${item.es}`}><b>{item.n}</b> {lang==="es"?item.es:item.en}<i>·</i></span>)}</div>)}</div></aside>
-    <section id="story" className="section system-map-section narrative-home"><div className="container">
+    <section id="story" className="section system-map-section narrative-home"><JourneyLight/><div className="container">
       <p className="section-kicker">{lang==="es"?"Una historia profesional":"A professional journey"}</p>
       <div className="system-map-heading"><div><h2>{lang==="es"?"Seis hitos. Una capacidad en evolución.":"Six milestones. One evolving capability."}</h2><p>{lang==="es"?"De la intervención organizacional a la arquitectura de sistemas y el delivery tecnológico.":"From organizational intervention to systems architecture and technology delivery."}</p></div><a href="/recorrido#origin">{lang==="es"?"Explorar los casos":"Explore the cases"} ↗</a></div>
       <div className="system-map-layout"><div className="system-map-choices" role="group" aria-label={lang==="es"?"Capítulos":"Chapters"}>{chapters.map((item,index)=><button key={index} type="button" className={storyStep===index?"active":""} aria-pressed={storyStep===index} onClick={()=>setStoryStep(index)}><span>0{index+1}</span>{t(item.label,lang).slice(5)}<b aria-hidden="true">↗</b></button>)}</div>
