@@ -16,6 +16,8 @@ export default function JourneyLight(){
     const items=Array.from(list.querySelectorAll<HTMLElement>(":scope > section"));
     const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     list.dataset.journey="on";
+    // Chispa en la punta del hilo.
+    const head=document.createElement("span");head.className="journey-head";head.setAttribute("aria-hidden","true");list.appendChild(head);
     let raf=0;
     const update=()=>{
       raf=0;
@@ -24,13 +26,14 @@ export default function JourneyLight(){
       const tip=window.innerHeight*.68;
       const fill=reduce?1:Math.max(0,Math.min(1,(tip-box.top)/Math.max(1,box.height)));
       list.style.setProperty("--journey-fill",fill.toFixed(4));
+      head.style.opacity=fill>0.005&&fill<0.995?"1":"0";
       items.forEach(item=>{const r=item.getBoundingClientRect();const lit=reduce||r.top+40<tip;if(lit)item.dataset.lit="1";else delete item.dataset.lit;});
     };
     const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update)};
     update();
     window.addEventListener("scroll",onScroll,{passive:true});
     window.addEventListener("resize",onScroll);
-    return()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",onScroll);cancelAnimationFrame(raf);delete list.dataset.journey;};
+    return()=>{window.removeEventListener("scroll",onScroll);window.removeEventListener("resize",onScroll);cancelAnimationFrame(raf);head.remove();delete list.dataset.journey;};
   },[]);
   return <span ref={ref} hidden/>;
 }
