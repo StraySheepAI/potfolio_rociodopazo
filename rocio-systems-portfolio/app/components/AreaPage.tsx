@@ -122,7 +122,7 @@ export default function AreaPage({ area }: { area: "cambio" | "tecnologia" | "co
           <p className={s.lead}>{A.lead[lang]}</p>
         </ChapterHeading>
       </header>
-      <section className={a.area} aria-labelledby="area-capacity-title">
+      <section className={`${a.area} rd-reading-light rd-area-reading`} aria-labelledby="area-capacity-title">
         <h2 id="area-capacity-title" className={a.sectionTitle}>{area === "tecnologia" ? tr("Soluciones por etapa", "Solutions by stage")[lang] : tr("Capacidades en acción", "Capabilities in action")[lang]}</h2>
         <div className={`${s.stage} ${a.stage}`}>
           {area === "comcap" ? A.capacities.map(x => (

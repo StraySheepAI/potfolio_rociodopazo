@@ -79,7 +79,7 @@ export default function ProjectMap() {
           </div>
           <p className={s.hint}>{t.hint}</p>
         </div>
-        <article id="project-case-panel" className={s.panel} style={{ ["--bar" as any]: `linear-gradient(90deg,${cols.join(",")})` }} aria-live="polite">
+        <article id="project-case-panel" className={`${s.panel} rd-reading-panel`} style={{ ["--bar" as any]: `linear-gradient(90deg,${cols.join(",")})` }} aria-live="polite">
           {retired&&<p role="status">{lang==="es"?"Este caso ya no forma parte de la selección. Explorá los demás proyectos.":"This case is no longer featured. Explore the other projects."}</p>}<div key={cur} className={s.fade}>
             <div className={s.tags}>{p.v.map((k: string) => <span key={k} className={s.tag} style={{ color: D.V[k][0] }}>{D.V[k][L]}</span>)}</div>
             <h2>{p.title[lang]}</h2>

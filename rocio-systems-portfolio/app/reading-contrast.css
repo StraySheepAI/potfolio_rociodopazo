@@ -1,0 +1,84 @@
+/* Portfolio contrast: light reading surfaces, dark maps and atmosphere.
+   Scoped to selected reading sections; no content, structure or interaction changes. */
+.rd-reading-light,.rd-reading-panel {
+  --rd-reading-ink:#29143a;
+  --rd-reading-copy:#48384e;
+  --rd-champagne:#735024;
+  --rd-ink:#48384e;
+  --tx:#29143a;
+  --mu:#59445f;
+  --g:#735024;
+  --gold:#735024;
+  --gold-dim:#bfa9c2;
+  --border:#c7b8cc;
+  color:var(--rd-reading-ink);
+  background-image:radial-gradient(ellipse 43% 85% at 1% 0%,#edc4d626,transparent 85%),radial-gradient(ellipse 55% 90% at 96% 48%,#c8acd320,transparent 82%),linear-gradient(142deg,#f8f5f9,#ffffff 52%,#f4eff6);
+  border-color:#c6b1ca;
+}
+.rd-reading-light {
+  position:relative;isolation:isolate;
+  width:100vw;max-width:none;
+  margin-inline:calc(50% - 50vw);
+  padding-inline:max(32px,calc((100vw - 1116px)/2));
+  border-block:1px solid #bda2c480;
+  overflow:hidden;
+}
+.rd-reading-light::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='132' viewBox='0 0 76 132'%3E%3Cpath d='M0 0H76M0 66H76M0 0L38 66L0 132M76 0L38 66L76 132' fill='none' stroke='%237e548e' stroke-opacity='.11' stroke-width='.8'/%3E%3C/svg%3E");
+  background-size:76px 132px;
+  mask-image:radial-gradient(ellipse 68% 95% at 93% 20%,black,transparent 96%);
+}
+.rd-reading-light h2,.rd-reading-light h3,.rd-reading-panel h2,.rd-reading-panel h3 {
+  color:var(--rd-reading-ink)!important; text-shadow:none!important;
+}
+.rd-reading-light p,.rd-reading-light li,.rd-reading-light figcaption,.rd-reading-panel p,.rd-reading-panel figcaption{
+  color:var(--rd-reading-copy)!important;text-shadow:none!important;
+}
+.rd-reading-light .section-kicker,.rd-reading-panel [class*="project-map_org"],.rd-reading-panel [class*="project-map_status"]{
+  color:#735024!important;background:none!important;-webkit-text-fill-color:#735024!important;
+}
+.rd-reading-light :is(a,summary),.rd-reading-panel :is(a:not(.button.primary),summary){
+  color:#52315f!important;
+}
+.rd-reading-light a:focus-visible,.rd-reading-light button:focus-visible,.rd-reading-light summary:focus-visible,
+.rd-reading-panel a:focus-visible,.rd-reading-panel button:focus-visible,.rd-reading-panel summary:focus-visible{outline:2px solid #84538e!important;outline-offset:4px;}
+.rd-area-reading {padding-block:clamp(34px,5vw,64px);}
+.rd-area-reading [class*="project-map_card"] {
+ color:#29143a!important;background:rgba(255,255,255,.8);border-color:#cdbad2;box-shadow:0 3px 12px #3c164608;
+}
+.rd-area-reading [class*="project-map_card"][aria-pressed="true"]{
+ background:linear-gradient(125deg,#f5e5ef,#e8ddeb);border-color:#8c689a;box-shadow:inset 3px 0 #9c739d,0 4px 12px #2a173811;
+}
+.rd-area-reading [class*="project-map_card"] small {color:#56415e!important;}
+.rd-area-reading [class*="project-map_panel"],.rd-research-reading .foundation-panel,.rd-research-reading .foundation-award {
+ color:#29143a;background:linear-gradient(145deg,#fff,#fcf9fc);border:1px solid #d7c6db;box-shadow:0 9px 32px #3f184810;
+}
+.rd-area-reading [class*="project-map_tag"],.rd-reading-panel [class*="project-map_tag"] {
+ color:#653e73!important;border-color:#ba9cc4;background:#f8eff9;
+}
+.rd-research-reading .foundation-panel>span,.rd-research-reading .foundation-award>span{color:#735024!important;}
+.rd-research-reading .experience-tabs button:not([aria-pressed=true]) {color:#503858;background:#fff9;border-color:#bcabbe}
+.rd-research-reading .experience-tabs button[aria-pressed=true]{color:#29143a!important;}
+.rd-research-reading .research-gallery img {border-color:#baa6be;box-shadow:0 5px 18px #3d164414}
+.rd-research-reading .case-more>summary {color:#52315f!important}
+.rd-cv-reading {padding-block:48px;}
+.rd-cv-reading .executive-cv-role {border-color:#cdbed2;color:#48384e}
+.rd-cv-reading .executive-cv-role summary b {color:#29143a!important}
+.rd-cv-reading .executive-cv-role summary small {color:#59445f!important}
+.rd-cv-reading .executive-cv-role summary em,.rd-cv-reading .executive-cv-role summary::after {color:#735024!important}
+.rd-cv-reading .executive-cv-role[open] {background:#fff9;border-radius:8px}
+.rd-reading-panel {background-color:#fbf9fc!important;background-image:radial-gradient(ellipse at 90% 0,#e9d3e746,transparent 60%),linear-gradient(145deg,#fff,#f7f3f9)!important;border:1px solid #bea4c4!important;box-shadow:0 16px 44px #08020d44}
+.rd-reading-panel [class*="project-map_gtabs"] button:not([aria-pressed=true]) {color:#503858;background:#fff;border-color:#bcabbe;}
+.rd-reading-panel [class*="project-map_steps"] b{color:#735024!important;}
+.rd-reading-panel .button.secondary{background:#f0e4f2;color:#452454!important;border-color:#9574a2;}
+.rd-reading-panel details summary{cursor:pointer;margin-top:12px}
+.rd-proof-reading {padding-block:clamp(54px,8vw,106px);}
+.rd-proof-reading .training-section-heading h2,.rd-proof-reading h2{color:#29143a!important;}
+.rd-proof-reading strong {color:#735024!important;}
+.rd-proof-reading li span {color:#48384e!important;}
+.rd-proof-reading li {border-color:#cbb7d1;}
+@media(max-width:900px){
+ .rd-reading-light{padding-inline:18px;}
+ .rd-area-reading,.rd-cv-reading{padding-block:34px;}
+}
