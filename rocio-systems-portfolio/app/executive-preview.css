@@ -622,3 +622,17 @@
 .rd-cv-download-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
 .integrated-home .hero-actions .rd-cv-download-options .button{min-width:0;flex:1;padding-inline:16px;white-space:nowrap}
 @media(max-width:700px){.integrated-home .hero-actions .rd-cv-download-options,.executive-cv .rd-cv-download-options{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rd-cv-download-options .button{min-width:0;white-space:nowrap;padding-inline:6px!important;font-size:12px!important}.integrated-home .hero-actions .rd-cv-download-options .button{width:100%}}
+
+/* Desktop secondary navigation only: translucent white; original identity row retained. */
+@media(min-width:761px){
+ .portfolio-header{background:none;backdrop-filter:none;isolation:isolate}
+ .portfolio-header::before{content:"";position:absolute;inset:0 0 auto;height:87px;background:linear-gradient(105deg,#10021a,#1a0826);z-index:-1;pointer-events:none}
+ .portfolio-header .portfolio-primary{background:rgba(255,255,255,.88);border-top-color:#ad8d5e55;border-bottom-color:#ad8d5e66}
+ .portfolio-header .portfolio-primary a{color:#452454;-webkit-text-fill-color:#452454}
+ .portfolio-header .portfolio-primary a[aria-current],.portfolio-header .portfolio-primary a:hover{color:#69471b;-webkit-text-fill-color:#69471b}
+ .portfolio-header .portfolio-primary a:focus-visible{outline-color:#69471b}
+}
+@media(min-width:901px){
+ body main.integrated-home{margin-top:-45px}
+ body main.integrated-home header.hero#top{padding-top:71px!important}
+}
