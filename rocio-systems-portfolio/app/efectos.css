@@ -5,7 +5,26 @@
 .rd-phrase-constellation{position:absolute;pointer-events:none;z-index:3}
 .integrated-home header.hero#top .rd-hero-phrase-stack[data-constellation] .rd-hero-phrase-item[data-active=true]{transition:opacity .8s ease,filter .8s ease,visibility 0s}
 .integrated-home header.hero#top .rd-hero-phrase-stack[data-assembling] .rd-hero-phrase-item[data-active=true]{opacity:0;filter:blur(4px);transition:none}
+/* Respaldo: si el efecto no llega a correr, la frase aparece igual a los 4 segundos. */
+.integrated-home header.hero#top .rd-hero-phrase-stack[data-assembling] .rd-hero-phrase-item[data-active=true]{animation:rdPhraseFallback .6s ease 4s forwards}
+@keyframes rdPhraseFallback{to{opacity:1;filter:none}}
 @media(prefers-reduced-motion:reduce){.rd-phrase-constellation{display:none}.integrated-home header.hero#top .rd-hero-phrase-stack[data-assembling] .rd-hero-phrase-item[data-active=true]{opacity:1;filter:none}}
+
+/* Globito de la portada con el estilo del globo de la consultora: dorado, letra oscura y punta hacia la foto. */
+.integrated-home header.hero#top .home-hero-phrase.rd-hero-phrase-carousel{
+ color:#1c1029;text-shadow:none;
+ background:linear-gradient(118deg,#fff0 38%,#fff8e688 50%,#fff0 62%),linear-gradient(168deg,#f8e9c2,#e0c384 34%,#cfae68 66%,#ecd49c);
+ border:1px solid #fff0c9;border-radius:14px;box-shadow:0 26px 70px #0b0316b0;
+ padding:14px 22px 8px;font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500;font-style:normal;letter-spacing:-.01em}
+.integrated-home header.hero#top .home-hero-phrase.rd-hero-phrase-carousel::after{
+ right:-10px;width:20px;height:20px;background:#d6b571;border:solid #fff0c9;border-width:1px 1px 0 0;border-radius:0 4px 0 0}
+.integrated-home header.hero#top .rd-hero-phrase-item{color:#1c1029!important}
+.rd-hero-phrase-carousel .rd-hero-phrase-controls{border-top:1px solid #5f1c4840;margin-top:8px;padding-top:4px}
+.rd-hero-phrase-carousel .rd-hero-phrase-controls button,.rd-hero-phrase-carousel .rd-hero-phrase-controls span[aria-live]{color:#4d2a70!important}
+.rd-hero-phrase-carousel .rd-phrase-dot span{border-color:#4d2a70!important}
+.rd-hero-phrase-carousel .rd-phrase-dot[aria-pressed=true] span{background:#4d2a70!important}
+.rd-hero-phrase-carousel .rd-hero-phrase-controls button:focus-visible{outline-color:#3b1f57}
+@media(max-width:900px){.integrated-home header.hero#top .home-hero-phrase.rd-hero-phrase-carousel{padding:12px 16px 6px}}
 
 /* Trayectoria que se enciende (Mi recorrido, «02 · Hitos y decisiones»): hilo dorado a la izquierda de los
    seis hitos con una chispa en la punta, un nudo por hito, y cada hito que se enciende cuando el hilo llega.
