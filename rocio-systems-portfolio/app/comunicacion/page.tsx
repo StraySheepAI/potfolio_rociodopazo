@@ -1,21 +1,22 @@
+"use client";
 import { SectionOpening } from "../components/SectionOpening";
 import LocalizedContent from "../components/LocalizedContent";
 import Link from "next/link";
 import ExperiencePath from "../components/ExperiencePath";
-import MobileNavigation from "../components/MobileNavigation";
+import { usePortfolioExperience } from "../components/PortfolioExperience";
+import storyStyles from "./stories.module.css";
 
-const services = [
-  ["01", "Estrategia de comunicación", "Qué decir, a quién y en qué forma, alineado al objetivo del negocio."],
-  ["02", "Dirección creativa y de arte", "Defino lo que se ve, cómo se ve y por qué."],
-  ["03", "Dirección de contenidos y edición", "Guiones, videos, series y entrevistas."],
-  ["04", "Cobertura de eventos", "Entrevistas y contenido en vivo."],
-];
+const stories = [
+  {title:{es:"Quilmes Emplea · dos públicos, un mismo servicio",en:"Quilmes Emplea · two audiences, one service"}, audience:{es:"Personas que buscaban empleo y empresas que necesitaban personal.",en:"Job seekers and companies seeking staff."}, decision:{es:"Diseñé una comunicación diferenciada para cada lado del servicio, con información que orientara su participación.",en:"I designed distinct communication for each side of the service, with information to guide participation."}, evidence:{es:"Primeras piezas de comunicación para candidatos y empleadores, dentro del servicio que diseñé y puse en marcha.",en:"Initial communication pieces for candidates and employers within the service I designed and launched."},images:[{src:"/portfolio-quilmes-emplea-pieza-candidatos.webp",alt:{es:"Pieza de Quilmes Emplea para candidatos",en:"Quilmes Emplea piece for candidates"}},{src:"/portfolio-quilmes-emplea-pieza-empresas.webp",alt:{es:"Pieza de Quilmes Emplea para empresas",en:"Quilmes Emplea piece for employers"}}],href:"/recorrido#cases"},
+  {title:{es:"Vinoteca Espacio La Madrid · una experiencia en vivo",en:"Vinoteca Espacio La Madrid · a live experience"}, audience:{es:"Público interesado en una experiencia de guitarra clásica en vivo.",en:"People interested in a live classical guitar experience."},decision:{es:"Organicé la identidad de la marca, el artista, la propuesta y la información para reservar en una jerarquía visual clara.",en:"I organized the brand identity, artist, experience and reservation information into a clear visual hierarchy."},evidence:{es:"Pieza gráfica de comunicación del encuentro. Su objetivo fue presentar la experiencia y facilitar la reserva.",en:"Communication artwork for the event. Its purpose was to introduce the experience and support reservations."},images:[{src:"/archive/lamadrid-german-pradas-2026.png",alt:{es:"Pieza de comunicación del encuentro de guitarra clásica en La Madrid",en:"Communication piece for the classical guitar event at La Madrid"}}],href:"/creativo"},
+] as const;
 
 const experiences = [
   ["Formas de expresión y comunicación", "Exploro la voz, la escena, la escritura, la conversación y las herramientas digitales como distintas formas de hacer llegar una idea. Elijo y combino cada lenguaje según la audiencia, el contexto y lo que necesita suceder."],
 ];
 
 export default function ComunicacionPage() {
+  const {lang}=usePortfolioExperience(); const en=lang==="en";
   return <LocalizedContent><main className="training-page communication-page">
 
 
@@ -23,7 +24,7 @@ export default function ComunicacionPage() {
 
     <ExperiencePath kind="communication"/>
     <section className="training-intro"><p className="section-kicker">Qué hago</p><h2>Una estrategia clara encuentra su forma.</h2><p>Trabajo en la intersección entre pensamiento estratégico, sensibilidad creativa y lectura de audiencias. Cada pieza tiene un propósito: orientar, explicar, convocar o hacer que algo se mueva.</p></section>
-    <section className="training-pillars">{services.map(([code,title,text])=><article className="training-pillar" key={code}><span className="training-number">{code}</span><h3>{title}</h3><p>{text}</p></article>)}</section>
+    <section className="training-designed" aria-label={en?"Communication case studies":"Casos de comunicación"}><div className="training-section-heading"><div><p className="section-kicker">{en?"Real pieces, real choices":"Piezas reales, decisiones concretas"}</p><h2>{en?"From the audience to the piece.":"De la audiencia a la pieza."}</h2></div><p>{en?"These are examples of the communication decisions I made, not claims of unmeasured impact.":"Dos ejemplos de cómo traduje una intención en una forma concreta de comunicar."}</p></div><div className={`training-experience-grid ${storyStyles.communicationStories}`}>{stories.map(story=><article className="training-experience" key={story.title.es}><h3>{story.title[lang]}</h3><p><strong>{en?"Audience":"Audiencia"}: </strong>{story.audience[lang]}</p><p><strong>{en?"Decision":"Decisión"}: </strong>{story.decision[lang]}</p><p><strong>{en?"Evidence":"Evidencia"}: </strong>{story.evidence[lang]}</p><div className={`training-photo-strip ${storyStyles.storyImages}`}>{story.images.map(image=><figure key={image.src}><img src={image.src} loading="lazy" alt={image.alt[lang]}/><figcaption>{image.alt[lang]}</figcaption></figure>)}</div><Link href={story.href}>{en?"Explore context →":"Explorar contexto →"}</Link></article>)}</div><p className="communication-current-project"><a className="communication-project-link" href="https://consulting.rociodopazo.com/flow-potentia/" target="_blank" rel="noreferrer">{en?"Explore communication services in RD Consulting ↗":"Ver servicios de comunicación en RD Consulting ↗"}</a></p></section>
 
     <section className="training-method"><div className="training-section-heading"><div><p className="section-kicker">Cómo trabajo</p><h2>La misma estructura, otra forma para cada público.</h2></div><p>Parto de lo que hay que comunicar y lo traduzco al lenguaje de cada audiencia.</p></div><div className="training-method-grid"><article><span>01</span><h3>Traducir</h3><p>Ordeno la idea central, el contexto y la acción que el mensaje necesita habilitar.</p></article><article><span>02</span><h3>Probar, medir y ajustar</h3><p>Trabajo de forma incremental. Pruebo una variable por vez —formato, duración, gancho o colaboración—, miro los resultados y ajusto.</p></article><article><span>03</span><h3>Hacer llegar</h3><p>Diseño una experiencia coherente entre estrategia, contenido, canal y momento.</p></article></div></section>
 

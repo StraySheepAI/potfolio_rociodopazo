@@ -449,3 +449,133 @@
  background:none;color:CanvasText!important;-webkit-text-fill-color:CanvasText
  }
 }
+
+/* Existing RD deep-violet atmospheric language, locally restored behind the featured cases.
+   No image assets, layout changes or new animation. The glow fades into surrounding sections. */
+.integrated-home .rd-executive-featured{
+ position:relative;
+ isolation:isolate;
+}
+.integrated-home .rd-executive-featured::before,
+.integrated-home .rd-executive-featured::after{
+ content:"";
+ position:absolute;
+ pointer-events:none;
+ z-index:-1;
+ inset:0 -20px;
+}
+.integrated-home .rd-executive-featured::before{
+ background:
+  radial-gradient(ellipse 75% 38rem at 9% 10%,rgba(140,45,170,.26),transparent 70%),
+  radial-gradient(ellipse 55% 27rem at 90% 20%,rgba(150,123,69,.22),transparent 72%),
+  radial-gradient(ellipse 68% 46rem at 72% 58%,rgba(89,31,128,.31),transparent 78%),
+  linear-gradient(180deg,transparent,#1d0b2c 13%,#14071f 57%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent),linear-gradient(180deg,transparent,black 8%,black 88%,transparent);
+ mask-composite:intersect;
+}
+.integrated-home .rd-executive-featured::after{
+ /* A continuous triangular lattice echoes the RD/MPA geometry, without adding assets. */
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='132' viewBox='0 0 76 132'%3E%3Cpath d='M0 0H76M0 66H76M0 0L38 66L0 132M76 0L38 66L76 132' fill='none' stroke='%23cf78ff' stroke-opacity='.055' stroke-width='.8'/%3E%3C/svg%3E");
+ background-size:76px 132px;
+ mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent),radial-gradient(ellipse 82% 34rem at 84% 16%,black,transparent 86%);
+ mask-composite:intersect;
+}
+@media(max-width:700px){
+ .integrated-home .rd-executive-featured::before{
+  background:
+   radial-gradient(ellipse 100% 25rem at 9% 7%,rgba(140,45,170,.30),transparent 78%),
+   radial-gradient(ellipse 76% 22rem at 100% 15%,rgba(150,123,69,.23),transparent 76%),
+   radial-gradient(ellipse 100% 39rem at 72% 47%,rgba(89,31,128,.29),transparent 80%),
+   linear-gradient(180deg,transparent,#1d0b2c 12%,#14071f 58%,transparent);
+  mask-image:linear-gradient(180deg,transparent,black 3%,black 90%,transparent);
+  mask-composite:add;
+ }
+ .integrated-home .rd-executive-featured::after{
+  background-size:62px 107.7px;
+  mask-image:radial-gradient(ellipse 95% 33rem at 85% 11%,black,transparent 85%);
+  mask-composite:add;
+ }
+}
+
+/* The featured-results link gets ivory contrast; its existing gold underline stays. */
+.integrated-home .rd-executive-featured .home-section-heading a{
+ color:#eaddef;
+}
+
+/* Approved near-white contrast for the home case showcase. The adjoining catalogue remains dark. */
+.integrated-home .rd-executive-featured{
+ width:100%;box-sizing:border-box;padding-inline:max(32px,calc((100% - 1180px)/2));
+ background:#f6f4f1;color:#24102f;border-top-color:#98744180;
+}
+.integrated-home .rd-executive-featured::before{
+ inset:0;
+ background:
+ radial-gradient(ellipse 34% 18rem at 2% 3%,rgba(227,151,184,.12),transparent 84%),
+ radial-gradient(ellipse 60% 36rem at 7% 10%,#fffdfb 0%,transparent 74%),
+ radial-gradient(ellipse 45% 36rem at 95% 23%,#e5ded2 0%,transparent 80%),
+ radial-gradient(ellipse 65% 43rem at 55% 85%,#eee7e0 0%,transparent 82%),
+ linear-gradient(145deg,#f4f1ed,#fffdf9 54%,#ece7df);
+ mask-image:none;mask-composite:add;
+}
+.integrated-home .rd-executive-featured::after{
+ inset:0;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='132' viewBox='0 0 76 132'%3E%3Cpath d='M0 0H76M0 66H76M0 0L38 66L0 132M76 0L38 66L76 132' fill='none' stroke='%237e548e' stroke-opacity='.09' stroke-width='.8'/%3E%3C/svg%3E");
+ background-size:76px 132px;
+ mask-image:radial-gradient(ellipse 82% 43rem at 84% 20%,black,transparent 95%);
+ mask-composite:add;
+}
+.integrated-home .rd-executive-featured .home-section-heading h2{
+ color:#281337!important;
+}
+.integrated-home .rd-executive-featured .home-section-heading h2 em,
+.integrated-home .rd-executive-featured .home-section-heading>div:first-child>p:first-child{
+ background:linear-gradient(115deg,#633e13,#78521f 40%,#5e3a13 62%,#7b541d)!important;
+ background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;
+}
+.integrated-home .rd-executive-featured .home-section-heading>div:last-child>p{
+ color:#46304d!important;
+}
+.integrated-home .rd-executive-featured .home-section-heading a,
+.integrated-home .rd-executive-featured .executive-more a{
+ color:#452454!important;border-bottom-color:#92682a!important;
+}
+.integrated-home .rd-executive-featured nav .button{
+ color:#452454!important;border-color:#98703d!important;background:#fffdf9c2;
+}
+.integrated-home .rd-executive-featured nav .button:disabled{
+ color:#66536c!important;background:#f1ece6;
+}
+.integrated-home .rd-executive-featured nav .button:focus-visible,
+.integrated-home .rd-executive-featured a:focus-visible{
+ outline:2px solid #6b477c;outline-offset:3px;
+}
+.integrated-home .rd-executive-featured .executive-card{
+ background:linear-gradient(145deg,#fffefa,#f6f2ec);
+ border-color:#a985508c;
+ box-shadow:0 8px 24px #3b21430c;
+}
+.integrated-home .rd-executive-featured .executive-card:hover{
+ border-color:#805c2f;box-shadow:0 8px 24px #3b214326;
+}
+.integrated-home .rd-executive-featured .executive-card h3{
+ color:#281337!important;
+}
+.integrated-home .rd-executive-featured .executive-card p{
+ color:#46304d!important;
+}
+.integrated-home .rd-executive-featured .executive-card :is(small,.executive-card-number,.executive-card-unit){
+ color:#69471b!important;
+}
+.integrated-home .rd-executive-featured .executive-card>div>span{
+ color:#452454!important;border-bottom-color:#92682a!important;
+}
+@media(max-width:700px){
+ .integrated-home .rd-executive-featured{padding-inline:20px}
+ .integrated-home .rd-executive-featured::after{background-size:62px 107.7px}
+}
+
+.integrated-home .rd-executive-featured nav .button{box-shadow:0 5px 14px #60452b18!important}
+.integrated-home .digital-evidence-intro .digital-evidence-banner{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='132' viewBox='0 0 76 132'%3E%3Cpath d='M0 0H76M0 66H76M0 0L38 66L0 132M76 0L38 66L76 132' fill='none' stroke='%23D9BF8A' stroke-opacity='.065' stroke-width='.8'/%3E%3C/svg%3E"),radial-gradient(ellipse at 90% 20%,rgba(208,96,217,.14),transparent 48%),linear-gradient(135deg,#28132c,#170d22);
+ background-size:76px 132px,100% 100%,100% 100%;
+}

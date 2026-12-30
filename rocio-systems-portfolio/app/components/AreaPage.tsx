@@ -2,87 +2,165 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePortfolioExperience } from "./PortfolioExperience";
-import { MAP_DATA } from "./project-map-data";
+import { ChapterHeading } from "./PortfolioWelcome";
 import s from "./project-map.module.css";
+import a from "./area-evidence.module.css";
 
-import { ChapterHeading, ExploreCases, PortfolioWelcome } from "./PortfolioWelcome";
-const welcomes = {
- cambio: {es:"Primero miro cómo se trabaja hoy. Después diseño el cambio para que el equipo pueda sostenerlo en el día a día.",en:"I look at how work happens today, then design a change the team can sustain day to day."},
- tecnologia: {es:"Antes de elegir una herramienta, miro qué trabajo puede ahorrar. Después, lo llevo a un prototipo que se pueda probar.",en:"Before choosing a tool, I look at the work it could save. Then I build a prototype we can actually test."},
- comcap: {es:"Si un cambio no se entiende, es difícil llevarlo a la práctica. Por eso diseño formas de explicarlo, probarlo y aprender en equipo.",en:"If people cannot understand a change, it is hard to put into practice. I design ways for teams to explain it, test it and learn together."},
-} as const;
-const D: any = MAP_DATA;
+type Lang = "es" | "en";
 type Copy = { es: string; en: string };
-const AREAS: Record<string, { kick: Copy; h1: Copy; lead: Copy; chips: Copy[]; ids: string[]; links?: { href: string; label: Copy }[] }> = {
+type EvidenceLink = { href: string; label: Copy };
+type Capacity = {
+  id: string;
+  title: Copy;
+  subtitle: Copy;
+  example: Copy;
+  evidence: Copy;
+  tone: string;
+  links: EvidenceLink[];
+  media?: {src:string;caption:Copy};
+};
+type Area = { kick: Copy; h1: Copy; lead: Copy; capacities: Capacity[] };
+const tr = (es: string, en: string): Copy => ({ es, en });
+const link = (href: string, es: string, en: string): EvidenceLink => ({ href, label: tr(es, en) });
+const areas: Record<"cambio" | "tecnologia" | "comcap", Area> = {
   cambio: {
-    kick: { es: "Cambio organizacional", en: "Organizational change" },
-    h1: { es: "Diseño cómo trabaja una organización para que el cambio se sostenga.", en: "I design how an organization works so change can last." },
-    lead: { es: "Head of Technology & IT Delivery · Systems & Change Architect. Gobierno del delivery, transformación operativa, procesos, adopción y liderazgo de equipos y proveedores.", en: "Head of Technology & IT Delivery · Systems & Change Architect. Delivery governance, operational transformation, processes, adoption and leadership of teams and vendors." },
-    chips: [{ es: "Gobierno del delivery", en: "Delivery governance" }, { es: "Reingeniería de procesos", en: "Process reengineering" }, { es: "Modelos operativos", en: "Operating models" }, { es: "Gestión del cambio y adopción", en: "Change management and adoption" }, { es: "Liderazgo de equipos y proveedores", en: "Team and vendor leadership" }],
-    ids: ["omint", "knowing", "dash"],
+    kick: tr("Cambio organizacional", "Organizational change"),
+    h1: tr("De la forma de trabajar al cambio que se sostiene", "From how work happens to change that lasts"),
+    lead: tr("Primero miro cómo se trabaja hoy. Después diseño la transformación con los recursos, las herramientas y las capacidades de cada organización.", "I look at how work happens today, then design transformation around each organization's resources, tools and capabilities."),
+    capacities: [
+      {
+        id: "architecture", title: tr("Arquitectura y gobernanza", "Architecture and governance"),
+        subtitle: tr("Hacer visible el trabajo para poder decidir.", "Make work visible so decisions can be made."),
+        example: tr("Grupo OMINT", "Grupo OMINT"),
+        evidence: tr("Reconfiguré el gobierno del delivery con herramientas existentes, diferenciando evolución y soporte. El sistema permitió escalar de 5 a 25+ iniciativas simultáneas.", "I reconfigured delivery governance using existing tools, distinguishing product evolution from support. The system enabled scaling from 5 to 25+ concurrent initiatives."),
+        tone: "#B98AE0", links: [link("/casos#case-governance", "Ver caso de gobernanza →", "See governance case →")],
+      },
+      {
+        id: "process", title: tr("Reingeniería de procesos", "Process reengineering"),
+        subtitle: tr("Rediseñar el sistema antes de automatizar.", "Redesign the system before automating."),
+        example: tr("Grupo OMINT · CRM", "Grupo OMINT · CRM"),
+        evidence: tr("Conduje el rediseño incremental de un flujo crítico de CRM e integración con el core: pasó de 48 a 24 pasos, con validación de usuarios.", "I led incremental redesign of a critical CRM workflow and integration with the core system: it went from 48 to 24 steps, with user validation."),
+        tone: "#c9ae78", links: [link("/casos#case-crm", "Ver caso de reingeniería →", "See reengineering case →"), link("/proyectos?case=dash", "Ver transformación operativa (caso anonimizado) →", "See operational transformation (anonymized case) →")],
+      },
+      {
+        id: "adoption", title: tr("Liderazgo, cambio y adopción", "Leadership, change and adoption"),
+        subtitle: tr("Dejar capacidad para que el cambio continúe.", "Build capability so change can continue."),
+        example: tr("Arbusta · RD Consulting / The Knowing Agency", "Arbusta · RD Consulting / The Knowing Agency"),
+        evidence: tr("En Arbusta, desarrollé cinco líderes desde roles técnicos. Para The Knowing Agency diseñé e implementé el sistema operativo en Attio y capacité al equipo para usarlo.", "At Arbusta I developed five leaders from technical roles. For The Knowing Agency I designed and implemented the operating system in Attio and trained the team to use it."),
+        tone: "#E3A7BC", links: [link("/casos#case-arbusta", "Ver caso de liderazgo →", "See leadership case →"), link("/casos#case-knowing", "Ver caso de adopción →", "See adoption case →")],
+      },
+    ],
   },
   tecnologia: {
-    kick: { es: "Tecnología e IA", en: "Technology & AI" },
-    h1: { es: "Automatización con IA y prototipado de soluciones.", en: "AI automation and solution prototyping." },
-    lead: { es: "Diseño sistemas que automatizan el trabajo repetitivo y prototipo soluciones con IA, siempre con evaluación y revisión humana. La tecnología es un medio, nunca un fin.", en: "I design systems that automate repetitive work and prototype AI solutions, always with evaluation and human review. Technology is a means, never an end." },
-    chips: [{ es: "n8n · Make · Zapier", en: "n8n · Make · Zapier" }, { es: "Agentes de IA", en: "AI agents" }, { es: "API de WhatsApp Business", en: "WhatsApp Business API" }, { es: "MCP (Model Context Protocol)", en: "MCP (Model Context Protocol)" }, { es: "RAG con información propia", en: "RAG with your own data" }, { es: "Prototipado con Lovable, Claude y Cursor", en: "Prototyping with Lovable, Claude and Cursor" }, { es: "Evaluación y revisión humana", en: "Evaluation and human review" }, { es: "AI Fluency · Anthropic", en: "AI Fluency · Anthropic" }],
-    ids: ["wa", "skill", "atlas", "juegos"],
+    kick: tr("Tecnología e IA", "Technology & AI"),
+    h1: tr("De trabajo repetitivo a sistemas operables", "From repetitive work to operational systems"),
+    lead: tr("La tecnología es un medio, nunca un fin. Distingo qué ya funciona, qué estoy probando y qué corresponde a una arquitectura en desarrollo.", "Technology is a means, never an end. I distinguish what already works, what I am testing and what is part of an architecture in development."),
+    capacities: [
+      {
+        id: "working", title: tr("En uso", "In use"),
+        subtitle: tr("Automatizaciones que ya cumplen una función.", "Automations that already serve a purpose."),
+        example: tr("Ignis · IA conversacional multinegocio", "Ignis · Multi-business conversational AI"),
+        evidence: tr("Diseñé flujos híbridos de atención por WhatsApp con reglas, IA y supervisión humana. La intervención manual disminuyó sin delegar la decisión comercial.", "I designed hybrid WhatsApp support workflows using rules, AI and human oversight. Manual intervention decreased without delegating commercial decisions."),
+        tone: "#c9ae78", media:{src:"/proyectos/flujo.webp",caption:tr("Representación del flujo de WhatsApp · material de referencia","WhatsApp workflow representation · reference material")}, links: [link("/casos#case-ignis", "Ver caso y evidencia →", "See case and evidence →")],
+      },
+      {
+        id: "prototype", title: tr("Prototipos y validación", "Prototypes and validation"),
+        subtitle: tr("Explorar, probar y validar antes de consolidar.", "Explore, test and validate before consolidating."),
+        example: tr("SkillPath Flow", "SkillPath Flow"),
+        evidence: tr("Co-creé y lideré el diseño funcional de un prototipo gamificado con IA para observar habilidades blandas. Obtuvo el segundo puesto en AI Weekend San Rafael 2026; continúa en desarrollo.", "I co-created and led functional design of a gamified AI prototype for observing soft skills. It placed second at AI Weekend San Rafael 2026 and remains in development."),
+        tone: "#E3A7BC", media:{src:"/proyectos/skillpath.webp",caption:tr("SkillPath Flow · material del prototipo","SkillPath Flow · prototype material")}, links: [link("/proyectos?case=skill", "Ver prototipo y premio →", "See prototype and award →")],
+      },
+      {
+        id: "design", title: tr("Arquitectura en desarrollo", "Architecture in development"),
+        subtitle: tr("Orquestar herramientas, decisiones y tareas.", "Orchestrate tools, decisions and tasks."),
+        example: tr("MPA Flow · Visión System", "MPA Flow · Vision System"),
+        evidence: tr("Primeras automatizaciones en uso y tablero de coordinación en vista previa validada. La integración de datos vivos y la arquitectura completa siguen en desarrollo.", "Initial automations in use and a validated coordination dashboard preview. Live data integration and the complete architecture remain in development."),
+        tone: "#B98AE0", links: [link("/casos#case-system", "Ver arquitectura y etapa real →", "See architecture and current stage →")],
+      },
+    ],
   },
   comcap: {
-    kick: { es: "Comunicación y capacitación", en: "Communication & training" },
-    h1: { es: "Hacer comprensible. Hacer participar.", en: "Make it understandable. Make people take part." },
-    lead: { es: "Estrategia, comunicación y capacitación atraviesan todo lo que hago: para que un cambio se entienda, se adopte y deje capacidad instalada.", en: "Strategy, communication and training run through everything I do: so change is understood, adopted and leaves lasting capability." },
-    chips: [{ es: "Estrategia de lanzamiento", en: "Launch strategy" }, { es: "Comunicación institucional y comercial", en: "Institutional and commercial communication" }, { es: "Diseño de capacitaciones", en: "Training design" }, { es: "Juegos para capacitar", en: "Games for training" }, { es: "Facilitación", en: "Facilitation" }],
-    ids: ["ff", "taller", "leo", "juegos"],
-    links: [{ href: "/comunicacion", label: { es: "Estrategia y comunicación →", en: "Strategy & communication →" } }, { href: "/capacitacion", label: { es: "Capacitación y formación →", en: "Training and education →" } }, { href: "/capacitacion#fotos-capacitacion", label: { es: "Fotos de capacitación →", en: "Training photos →" } }],
+    kick: tr("Comunicación y capacitación", "Communication & training"),
+    h1: tr("Hacer comprensible. Hacer participar.", "Make it understandable. Make people take part."),
+    lead: tr("Estrategia, comunicación y capacitación atraviesan todo lo que hago: para que un cambio se entienda, se adopte y deje capacidad instalada.", "Strategy, communication and training run through everything I do: so change is understood, adopted and leaves lasting capability."),
+    capacities: [
+      {
+        id: "communication", title: tr("Estrategia y comunicación", "Strategy and communication"),
+        subtitle: tr("Traducir ideas en experiencias claras.", "Translate ideas into clear experiences."),
+        example: tr("Comunicación aplicada y Flow Potentia", "Applied communication and Flow Potentia"),
+        evidence: tr("Diseño estrategias, contenidos y formas de expresión según la audiencia, el contexto y lo que necesita suceder.", "I design strategies, content and forms of expression around the audience, context and intended outcome."),
+        tone: "#c9ae78", links: [link("/comunicacion", "Ver comunicación y experiencias →", "See communication and experiences →")],
+      },
+      {
+        id: "training", title: tr("Capacitación y adopción", "Training and adoption"),
+        subtitle: tr("Convertir aprendizaje en capacidad de actuar.", "Turn learning into the ability to act."),
+        example: tr("Formación institucional y empresarial", "Institutional and corporate learning"),
+        evidence: tr("Diseñé programas de capacitación, materiales y experiencias de aprendizaje. En organizaciones facilité la adopción de Attio, Scrum y Jira con práctica situada.", "I designed training programs, materials and learning experiences. In organizations I facilitated adoption of Attio, Scrum and Jira through situated practice."),
+        tone: "#E3A7BC", links: [link("/capacitacion", "Ver capacitación y evidencia →", "See training and evidence →")],
+      },
+    ],
   },
 };
 
+function localizedHref(href: string, lang: Lang) {
+  const [path, fragment] = href.split("#");
+  return path + (path.includes("?") ? "&" : "?") + "lang=" + lang + (fragment ? "#" + fragment : "");
+}
+
 export default function AreaPage({ area }: { area: "cambio" | "tecnologia" | "comcap" }) {
   const { lang: l } = usePortfolioExperience();
-  const lang = (l === "en" ? "en" : "es") as "es" | "en";
-  const A = AREAS[area];
-  const projects = A.ids.map((id) => D.P.find((x: any) => x.id === id)).filter(Boolean);
-  const [cur, setCur] = useState<string>(A.ids[0]);
-  const [tab, setTab] = useState(0);
-  const t = D.T[lang];
-  const p = projects.find((x: any) => x.id === cur) || projects[0];
-  const L = lang === "es" ? 1 : 2;
-  const media = Array.isArray(p.media) ? p.media : [];
+  const lang: Lang = l === "en" ? "en" : "es";
+  const A = areas[area];
+  const [current, setCurrent] = useState(A.capacities[0].id);
+  const p = A.capacities.find(x => x.id === current) || A.capacities[0];
   return (
     <main className={s.wrap}>
-      <header><ChapterHeading lang={lang}>
-        <p className={s.kick}>{A.kick[lang]}</p>
-        <h1 className={s.h1}><PortfolioWelcome lines={[A.h1[lang],welcomes[area][lang]]}/></h1>
-        <p className={s.lead}>{A.lead[lang]}</p>
-        <div className={s.chips}>{A.chips.map((c) => <span key={c.es}>{c[lang]}</span>)}</div>
-        {A.links && <div className={s.links}>{A.links.map((x) => <Link key={x.href} href={x.href}>{x.label[lang]}</Link>)}</div>}
-      </ChapterHeading></header>
-      <ExploreCases label={lang === "es" ? "Explorar " + A.kick.es.toLowerCase() : "Explore " + A.kick.en.toLowerCase()}>
-      <div className={s.stage}>
-        <div className={s.cards}>
-          {projects.map((x: any) => (
-            <button key={x.id} className={s.card} aria-pressed={cur === x.id} onClick={() => { setCur(x.id); setTab(0); }}>
-              <i style={{ background: D.V[x.v[0]][0] }}>{x.center ? "RD" : <svg viewBox="0 0 24 24" fill="none" stroke="#1b0f22" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: D.ICON[x.id] }} />}</i>
-              <span><b>{x.title[lang]}</b><small>{x.org[lang]}</small></span>
-            </button>
-          ))}
-          <Link className={s.maplink} href="/proyectos">{lang === "es" ? "Ver todos los proyectos en el mapa →" : "See all projects on the map →"}</Link>
-        </div>
-        <article className={s.panel} style={{ ["--bar" as any]: `linear-gradient(90deg,${p.v.map((k: string) => D.V[k][0]).join(",")})` }} aria-live="polite">
-          <div key={p.id} className={s.fade}>
-            <div className={s.tags}>{p.v.map((k: string) => <span key={k} className={s.tag} style={{ color: D.V[k][0] }}>{D.V[k][L]}</span>)}</div>
-            <h2>{p.title[lang]}</h2>
-            <p className={s.org}>{p.org[lang]}</p>
-            {p.tabs && <div className={s.gtabs}>{p.tabs[lang].map((x: string, i: number) => <button key={x} aria-pressed={tab === i} onClick={() => setTab(i)}>{x}</button>)}</div>}
-            {media.length > 0 && <div className={s.media}><a href={media[p.tabs ? tab : 0]} target="_blank" rel="noreferrer"><img src={media[p.tabs ? tab : 0]} alt="" style={p.fit || p.tabs ? { objectFit: "contain", maxHeight: "none" } : undefined} /></a></div>}
-            <div className={s.steps}><p><b>{t.ctx}</b>{p.ctx[lang]}</p><p><b>{t.dec}</b>{p.dec[lang]}</p><p><b>{t.res}</b>{p.res[lang]}</p></div>
-            {p.status && <div className={s.status}>{p.status[lang]}</div>}
-            {p.link && <a href={p.link} target="_blank" rel="noreferrer" style={{display:"inline-block",marginTop:14,color:"#967B45",fontWeight:700}}>{lang === "es" ? "Abrir el prototipo ↗" : "Open the prototype ↗"}</a>}
+      <header>
+        <ChapterHeading lang={lang}>
+          <p className={s.kick}>{A.kick[lang]}</p>
+          <h1 className={s.h1}>{A.h1[lang]}</h1>
+          <p className={s.lead}>{A.lead[lang]}</p>
+        </ChapterHeading>
+      </header>
+      <section className={a.area} aria-labelledby="area-capacity-title">
+        <h2 id="area-capacity-title" className={a.sectionTitle}>{area === "tecnologia" ? tr("Soluciones por etapa", "Solutions by stage")[lang] : tr("Capacidades en acción", "Capabilities in action")[lang]}</h2>
+        <div className={`${s.stage} ${a.stage}`}>
+          {area === "comcap" ? A.capacities.map(x => (
+            <article key={x.id} className={`${s.panel} ${a.panel}`} style={{ ["--bar" as any]: x.tone }}>
+              <div className={s.tags}><span className={s.tag} style={{ color: x.tone }}>{x.title[lang]}</span></div>
+              <h3 className={a.example}>{x.example[lang]}</h3>
+              <div className={s.steps}><p>{x.evidence[lang]}</p></div>
+              <div className={a.evidenceLinks}>
+                {x.links.map(k => <Link key={k.href} href={localizedHref(k.href, lang)}>{k.label[lang]}</Link>)}
+              </div>
+            </article>
+          )) : <>
+          <div className={s.cards}>
+            {A.capacities.map((x, i) => (
+              <button key={x.id} type="button" className={s.card} aria-pressed={current === x.id} onClick={() => setCurrent(x.id)}>
+                <i aria-hidden="true" style={{ background: x.tone }}>{String(i+1).padStart(2,"0")}</i>
+                <span><b>{x.title[lang]}</b><small>{x.subtitle[lang]}</small></span>
+              </button>
+            ))}
           </div>
-        </article>
-      </div>
-      </ExploreCases>
+          <article className={`${s.panel} ${a.panel}`} style={{ ["--bar" as any]: p.tone }} aria-live="polite">
+            <div key={p.id} className={s.fade}>
+              <div className={s.tags}><span className={s.tag} style={{ color: p.tone }}>{p.title[lang]}</span></div>
+              <h3 className={a.example}>{p.example[lang]}</h3>
+              <div className={s.steps}><p>{p.evidence[lang]}</p></div>{p.media&&<figure className={a.demo}><img src={p.media.src} alt={p.media.caption[lang]} loading="lazy"/><figcaption>{p.media.caption[lang]}</figcaption></figure>}
+              <div className={a.evidenceLinks}>
+                {p.links.map(x => <Link key={x.href} href={localizedHref(x.href, lang)}>{x.label[lang]}</Link>)}
+              </div>
+            </div>
+          </article>
+          </>}
+        </div>
+        <nav className={a.more} aria-label={tr("Otras vías de exploración", "Other ways to explore")[lang]}>
+          <Link className={s.maplink} href={localizedHref("/casos",lang)}>{tr("Casos y evidencias →", "Cases and evidence →")[lang]}</Link>
+          {area === "tecnologia" && <Link className={s.maplink} href={localizedHref("/casos#soluciones-digitales",lang)}>{tr("Catálogo de soluciones digitales →", "Digital solutions catalogue →")[lang]}</Link>}
+          <Link className={s.maplink} href={localizedHref("/proyectos",lang)}>{tr("Explorar el mapa de proyectos →", "Explore the project map →")[lang]}</Link>
+        </nav>
+      </section>
     </main>
   );
 }

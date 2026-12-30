@@ -8,6 +8,7 @@ import { ChapterHeading, PortfolioWelcome, ExploreCases } from "./PortfolioWelco
 
 type Lang = "es" | "en";
 const D: any = MAP_DATA;
+const featuredRoute:Record<string,string>={omint:"governance",knowing:"knowing"};
 
 export default function ProjectMap() {
   const { lang: l } = usePortfolioExperience();
@@ -45,7 +46,7 @@ export default function ProjectMap() {
       <header><ChapterHeading lang={lang}>
         <p className={s.kick}>{t.kick}</p>
         <h1 className={s.h1}>{lang === "es" ? "Proyectos." : "Projects."}<br /><em>{lang === "es" ? "Una misma forma de mirar." : "One way of seeing."}</em></h1>
-        <PortfolioWelcome className={s.lead} lines={lang === "es" ? ["Distintos proyectos, una misma forma de mirar.",t.lead] : ["Different projects, one way of seeing.",t.lead]}/>
+        <PortfolioWelcome className={s.lead} lines={lang === "es" ? ["Explorá el mapa por proyecto y su contexto; para los resultados comprobados, seguí el enlace al caso correspondiente.",t.lead] : ["Explore the map by project and context; for verified outcomes, follow the corresponding case link.",t.lead]}/>
       </ChapterHeading></header>
       <ExploreCases label={lang === "es" ? "Explorar proyectos" : "Explore projects"}>
       <div className={s.stage}>
@@ -85,12 +86,8 @@ export default function ProjectMap() {
             <p className={s.org}>{p.org[lang]}</p>
             {p.tabs && <div className={s.gtabs}>{p.tabs[lang].map((x: string, i: number) => <button key={x} aria-pressed={tab === i} onClick={() => setTab(i)}>{x}</button>)}</div>}
             {media.length > 0 && <div className={s.media}><a href={media[p.tabs ? tab : 0]} target="_blank" rel="noreferrer"><img src={media[p.tabs ? tab : 0]} alt="" style={p.fit || p.tabs ? { objectFit: "contain", maxHeight: "none" } : undefined} /></a></div>}
-            <div className={s.steps}>
-              <p><b>{t.ctx}</b>{p.ctx[lang]}</p>
-              <p><b>{t.dec}</b>{p.dec[lang]}</p>
-              <p><b>{t.res}</b>{p.res[lang]}</p>
-            </div>
-            {p.status && <div className={s.status}>{p.status[lang]}</div>}
+            {featuredRoute[cur]?<><a className="button primary" href={"/casos?lang="+lang+"#case-"+featuredRoute[cur]}>{lang==="es"?"Ver caso, resultados y evidencia →":"View case, outcomes and evidence →"}</a><details><summary>{lang==="es"?"Contexto del proyecto en el mapa":"Project context in the map"}</summary><div className={s.steps}><p><b>{t.ctx}</b>{p.ctx[lang]}</p><p><b>{t.dec}</b>{p.dec[lang]}</p><p><b>{t.res}</b>{p.res[lang]}</p></div></details></>:<div className={s.steps}><p><b>{t.ctx}</b>{p.ctx[lang]}</p><p><b>{t.dec}</b>{p.dec[lang]}</p><p><b>{t.res}</b>{p.res[lang]}</p></div>}
+            {p.status && <div className={s.status}>{p.status[lang]}</div>}{cur==="wa"&&<a className="button secondary" href={"/casos?lang="+lang+"#case-ignis"}>{lang==="es"?"Ver caso relacionado: Ignis →":"See related case: Ignis →"}</a>}
           </div>
         </article>
       </div>

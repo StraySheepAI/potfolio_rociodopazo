@@ -1,0 +1,10 @@
+.communicationStories:global(.training-experience-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.storyImages:global(.training-photo-strip) { grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); gap: 10px; margin: 20px 0 16px; }
+.storyImages:global(.training-photo-strip) figure:first-child { grid-column: auto; }
+.storyImages:global(.training-photo-strip) img { max-height: 280px; object-fit: contain; }
+.storyImages:global(.training-photo-strip) figcaption { font-size: .78rem; padding: 10px 12px; overflow-wrap: anywhere; }
+.storyImages:global(.training-photo-strip) + a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.communicationStories article,.trainingStories article { min-width: 0; }
+.communicationStories article p,.trainingStories article p { margin: .6rem 0; }
+@media(max-width:900px) { .communicationStories:global(.training-experience-grid) { grid-template-columns: 1fr; } }
+@media(max-width:560px) { .storyImages:global(.training-photo-strip) { grid-template-columns: 1fr; } }
