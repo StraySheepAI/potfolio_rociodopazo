@@ -60,5 +60,5 @@ export default function PortfolioExperience({children, initialLang}: {children: 
   }, [pathname,router]);
   useEffect(() => { document.documentElement.lang = lang;document.title=pageTitle(pathname,lang); }, [lang,pathname]);
   function setLang(next: Lang) { setLanguage(next); window.localStorage.setItem("mpa-lang", next); const url=new URL(window.location.href);if(url.searchParams.get("lang")===next)return;url.searchParams.set("lang",next);router.replace(url.pathname+url.search+url.hash,{scroll:false}); }
-  return <ExperienceContext.Provider value={{lang, setLang, sound, waiting, unavailable, toggleSound, chime}}><audio ref={audioRef} id="portfolio-soundtrack" src="/audio/destello.m4a" loop preload="none" hidden aria-hidden="true" data-state={playingNow ? "playing" : waiting ? "waiting" : "off"}/><PortfolioHeader/>{children}</ExperienceContext.Provider>;
+  return <ExperienceContext.Provider value={{lang, setLang, sound, waiting, unavailable, toggleSound, chime}}><audio ref={audioRef} id="portfolio-soundtrack" src="/audio/mpa-techno-organo.mp3" loop preload="none" hidden aria-hidden="true" data-state={playingNow ? "playing" : waiting ? "waiting" : "off"}/><PortfolioHeader/>{children}</ExperienceContext.Provider>;
 }
