@@ -6,7 +6,6 @@ import { usePortfolioExperience } from "./PortfolioExperience";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { playConstellation, prefersReducedMotion, QUICK } from "./constellation";
-import JourneyLight from "./JourneyLight";
 import { preload } from "react-dom";
 import EducationOverview from "./EducationOverview";
 import MobileNavigation from "./MobileNavigation";
@@ -294,7 +293,7 @@ export default function Home({integratedHome=false}:{integratedHome?:boolean}){
     <aside className="metrics-ticker" aria-label={lang==="es"?"Experiencia profesional":"Professional experience"}><div className="ticker-track">{[0,1,2,3].map(copy=><div className="ticker-set" aria-hidden={copy!==0} key={copy}>{[
       {n:"19+",es:"Trayectoria",en:"Track record"},{n:"25+",es:"Iniciativas tech",en:"Tech initiatives"},{n:"30+",es:"Profesionales liderados",en:"Professionals led"},{n:"3",es:"Soluciones AI en producción",en:"AI solutions in production"},{n:"2°",es:"Premio AI Weekend 2026",en:"AI Weekend 2026 award"},{n:"",es:"Universidad · Cámara de Diputados — docencia y capacitación",en:"University · Chamber of Deputies — teaching and training"}
     ].map(item=><span className="ticker-item" key={`${copy}-${item.es}`}><b>{item.n}</b> {lang==="es"?item.es:item.en}<i>·</i></span>)}</div>)}</div></aside>
-    <section id="story" className="section system-map-section narrative-home"><JourneyLight/><div className="container">
+    <section id="story" className="section system-map-section narrative-home"><div className="container">
       <p className="section-kicker">{lang==="es"?"Una historia profesional":"A professional journey"}</p>
       <div className="system-map-heading"><div><h2>{lang==="es"?"Seis hitos. Una capacidad en evolución.":"Six milestones. One evolving capability."}</h2><p>{lang==="es"?"De la intervención organizacional a la arquitectura de sistemas y el delivery tecnológico.":"From organizational intervention to systems architecture and technology delivery."}</p></div><a href="/recorrido#origin">{lang==="es"?"Explorar los casos":"Explore the cases"} ↗</a></div>
       <div className="system-map-layout"><div className="system-map-choices" role="group" aria-label={lang==="es"?"Capítulos":"Chapters"}>{chapters.map((item,index)=><button key={index} type="button" className={storyStep===index?"active":""} aria-pressed={storyStep===index} onClick={()=>setStoryStep(index)}><span>0{index+1}</span>{t(item.label,lang).slice(5)}<b aria-hidden="true">↗</b></button>)}</div>
