@@ -48,6 +48,8 @@ const catalog: Record<string, Group> = {
       t("n8n", "n8n.svg", "Orquestación de flujos", "Workflow orchestration"),
       t("Groq", "groq-mark.png", "IA conversacional", "Conversational AI"),
       t("WhatsApp Business", "whatsapp.svg", "Canal de atención", "Support channel"),
+      t("Zernio", undefined, "Recepción y devolución de mensajes y medios", "Message and media intake and delivery"),
+      t("Notion", "notion.svg", "Validación de partida y documentación", "Session validation and documentation"),
     ],
   },
   public: {

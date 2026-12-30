@@ -59,9 +59,9 @@ const areas: Record<"cambio" | "tecnologia" | "comcap", Area> = {
       {
         id: "working", title: tr("En uso", "In use"),
         subtitle: tr("Automatizaciones que ya cumplen una función.", "Automations that already serve a purpose."),
-        example: tr("Ignis · IA conversacional multinegocio", "Ignis · Multi-business conversational AI"),
-        evidence: tr("Diseñé flujos híbridos de atención por WhatsApp con reglas, IA y supervisión humana. La intervención manual disminuyó sin delegar la decisión comercial.", "I designed hybrid WhatsApp support workflows using rules, AI and human oversight. Manual intervention decreased without delegating commercial decisions."),
-        tone: "#c9ae78", media:{src:"/proyectos/flujo.webp",caption:tr("Representación del flujo de WhatsApp · material de referencia","WhatsApp workflow representation · reference material")}, links: [link("/casos#case-ignis", "Ver caso y evidencia →", "See case and evidence →")],
+        example: tr("Ignis · orquestación inteligente multinegocio", "Ignis · intelligent multi-business orchestration"),
+        evidence: tr("Diseñé flujos híbridos con n8n, Zernio, Groq y Notion: atención, clasificación, validación y devolución de reportes personalizados por WhatsApp, con supervisión humana.", "I designed hybrid workflows using n8n, Zernio, Groq and Notion: support, classification, validation and personalized report delivery via WhatsApp, with human oversight."),
+        tone: "#c9ae78", media:{src:"/proyectos/ignis/arquitectura-es.png",caption:tr("Ignis · arquitectura funcional verificada","Ignis · verified functional architecture")}, links: [link("/casos#case-ignis", "Ver caso y evidencia →", "See case and evidence →")],
       },
       {
         id: "prototype", title: tr("Prototipos y validación", "Prototypes and validation"),
@@ -147,7 +147,7 @@ export default function AreaPage({ area }: { area: "cambio" | "tecnologia" | "co
             <div key={p.id} className={s.fade}>
               <div className={s.tags}><span className={s.tag} style={{ color: p.tone }}>{p.title[lang]}</span></div>
               <h3 className={a.example}>{p.example[lang]}</h3>
-              <div className={s.steps}><p>{p.evidence[lang]}</p></div>{p.media&&<figure className={a.demo}><img src={p.media.src} alt={p.media.caption[lang]} loading="lazy"/><figcaption>{p.media.caption[lang]}</figcaption></figure>}
+              <div className={s.steps}><p>{p.evidence[lang]}</p></div>{p.media&&<figure className={a.demo}><img src={p.id==="working"?`/proyectos/ignis/arquitectura-${lang}.png`:p.media.src} alt={p.media.caption[lang]} loading="lazy"/><figcaption>{p.media.caption[lang]}</figcaption></figure>}
               <div className={a.evidenceLinks}>
                 {p.links.map(x => <Link key={x.href} href={localizedHref(x.href, lang)}>{x.label[lang]}</Link>)}
               </div>

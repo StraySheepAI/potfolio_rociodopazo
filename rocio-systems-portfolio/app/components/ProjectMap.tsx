@@ -40,7 +40,7 @@ export default function ProjectMap() {
     return()=>{window.removeEventListener("hashchange",select);window.removeEventListener("popstate",select)}
   },[]);
   const pick = (id: string) => { setCur(id); setTab(0);setRetired(false);const url=new URL(window.location.href);url.searchParams.set("case",id);url.hash="";window.history.replaceState(null,"",url); };
-  const media = Array.isArray(p.media) ? p.media : [];
+  const media = cur==="wa"?[`/proyectos/ignis/arquitectura-${lang}.png`]:Array.isArray(p.media) ? p.media : [];
   return (
     <main className={s.wrap}>
       <header><ChapterHeading lang={lang}>

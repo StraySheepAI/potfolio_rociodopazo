@@ -208,35 +208,35 @@ export const MAP_DATA = {
     "p"
    ],
    "title": {
-    "es": "Una oficina que se automatiza por módulos",
-    "en": "An office automated module by module"
+    "es": "Ignis · de la conversación a la devolución documental",
+    "en": "Ignis · from conversation to document delivery"
    },
    "org": {
-    "es": "OFFICINA Lab · automatización de oficina con n8n · módulo 1: WhatsApp",
-    "en": "OFFICINA Lab · office automation with n8n · module 1: WhatsApp"
+    "es": "OFFICINA Lab · evolución del módulo WhatsApp / Ignis",
+    "en": "OFFICINA Lab · evolution of the WhatsApp module / Ignis"
    },
    "label": {
-    "es": "OFFICINA Lab",
-    "en": "OFFICINA Lab"
+    "es": "Ignis · WhatsApp",
+    "en": "Ignis · WhatsApp"
    },
    "ctx": {
-    "es": "Una oficina tiene tareas que se repiten todos los días. La primera puerta es WhatsApp: casi todas las consultas piden lo mismo, cómo funciona, precios, horarios, cómo inscribirse.",
-    "en": "An office has tasks that repeat every day. The first door is WhatsApp: most inquiries ask the same things, how it works, prices, schedules, how to sign up."
+    "es": "Una oficina multinegocio necesita gestionar consultas repetitivas y tramitar información sin perder el control humano.",
+    "en": "A multi-business office needs to manage recurring inquiries and process information while retaining human oversight."
    },
    "dec": {
-    "es": "Diseño la oficina como un sistema de módulos. En el primero conecté la API oficial de WhatsApp Business con n8n y una asistente con IA que detecta qué busca cada persona. Lo construyo nodo por nodo.",
-    "en": "I design the office as a system of modules. In the first one I connected the official WhatsApp Business API with n8n and an AI assistant that detects what each person is looking for. I build it node by node."
+    "es": "Diseñé flujos híbridos con n8n, Zernio, Groq, Google Sheets y Notion para clasificar, validar y devolver documentación.",
+    "en": "I designed hybrid workflows with n8n, Zernio, Groq, Google Sheets and Notion to classify, validate and deliver documentation."
    },
    "res": {
-    "es": "El primer nodo del módulo de WhatsApp ya funciona; ahora estoy probando alternativas para los siguientes.",
-    "en": "The first node of the WhatsApp module already works; I'm now testing alternatives for the next ones."
+    "es": "Un agente en uso, 70 nodos y 73 conexiones en el flujo. Devolución del reporte personalizado del Radar validada de punta a punta por WhatsApp.",
+    "en": "One agent in use, 70 nodes and 73 workflow connections. End-to-end personalized Radar report delivery validated via WhatsApp."
    },
    "status": {
-    "es": "En construcción · módulo 1 de la oficina",
-    "en": "In progress · office module 1"
+    "es": "En uso · devolución documental validada; cupón visual en prueba técnica",
+    "en": "In use · document delivery validated; visual coupon in technical testing"
    },
    "media": [
-    "/proyectos/flujo.webp"
+    "/proyectos/ignis/arquitectura-es.png"
    ],
    "fit": 1
   },
