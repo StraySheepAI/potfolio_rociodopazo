@@ -7,21 +7,22 @@
 .integrated-home header.hero#top .rd-hero-phrase-stack[data-assembling] .rd-hero-phrase-item[data-active=true]{opacity:0;filter:blur(4px);transition:none}
 @media(prefers-reduced-motion:reduce){.rd-phrase-constellation{display:none}.integrated-home header.hero#top .rd-hero-phrase-stack[data-assembling] .rd-hero-phrase-item[data-active=true]{opacity:1;filter:none}}
 
-/* Trayectoria que se enciende (Mi recorrido, «Seis hitos»): hilo dorado a la izquierda de los hitos con una
-   chispa en la punta, un nudo por hito, y cada hito que se enciende cuando el hilo llega. */
-.journey-milestones[data-journey]{position:relative;--journey-fill:0}
-.journey-milestones[data-journey]::before,.journey-milestones[data-journey]::after{content:"";position:absolute;left:-24px;top:14px;bottom:24px;width:3px;border-radius:3px;pointer-events:none}
-.journey-milestones[data-journey]::before{background:rgba(217,191,138,.22)}
-.journey-milestones[data-journey]::after{background:linear-gradient(#fff3cf,#D9BF8A 35%,#b8954f);transform-origin:top;transform:scaleY(var(--journey-fill));box-shadow:0 0 12px rgba(217,191,138,.95),0 0 30px rgba(217,191,138,.5);transition:transform .15s linear}
-.journey-head{position:absolute;left:-30.5px;top:calc(14px + (100% - 38px) * var(--journey-fill));width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fffaf0;box-shadow:0 0 10px 3px rgba(255,243,207,.95),0 0 28px 8px rgba(217,191,138,.7);pointer-events:none;z-index:2;transition:top .15s linear,opacity .3s}
-.journey-milestones[data-journey] > section{position:relative}
-.journey-milestones[data-journey] > section::before{content:"";position:absolute;left:-33px;top:12px;width:20px;height:20px;border-radius:50%;background:#1d0b28;border:2px solid rgba(217,191,138,.45);z-index:1;transition:background .5s,border-color .5s,box-shadow .5s,transform .5s}
-.journey-milestones[data-journey] > section > h3{position:relative;display:inline-block;transition:color .6s ease,text-shadow .6s ease,transform .6s ease}
-.journey-milestones[data-journey] > section > h3::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:linear-gradient(90deg,#D9BF8A,#fff3cf 50%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1s ease .15s;box-shadow:0 0 8px rgba(217,191,138,.8)}
-.journey-milestones[data-journey] > section[data-lit]::before{background:#D9BF8A;border-color:#fff3cf;box-shadow:0 0 12px rgba(217,191,138,1),0 0 30px rgba(217,191,138,.6);animation:journeyPulse 1s ease-out 1}
-.journey-milestones[data-journey] > section[data-lit] > h3{color:#f6e3b4!important;text-shadow:0 0 22px rgba(217,191,138,.7);transform:translateX(6px)}
-.journey-milestones[data-journey] > section[data-lit] > h3::after{transform:scaleX(1)}
-.journey-milestones[data-journey] > section[data-lit] article:has(button[aria-expanded="false"]){border-color:rgba(217,191,138,.55)!important;box-shadow:0 0 22px -10px rgba(217,191,138,.7)!important;transition:border-color .8s,box-shadow .8s!important}
+/* Trayectoria que se enciende (Mi recorrido, «02 · Hitos y decisiones»): hilo dorado a la izquierda de los
+   seis hitos con una chispa en la punta, un nudo por hito, y cada hito que se enciende cuando el hilo llega.
+   El hilo va DENTRO de la lista (con sangría a la izquierda) para que ningún borde de la página lo recorte. */
+.journey-milestones{position:relative;--journey-fill:0;padding-left:46px}
+.journey-milestones::before,.journey-milestones::after{content:"";position:absolute;left:15px;top:14px;bottom:24px;width:3px;border-radius:3px;pointer-events:none}
+.journey-milestones::before{background:rgba(217,191,138,.28)}
+.journey-milestones::after{background:linear-gradient(#fff3cf,#D9BF8A 35%,#b8954f);transform-origin:top;transform:scaleY(var(--journey-fill));box-shadow:0 0 12px rgba(217,191,138,.95),0 0 30px rgba(217,191,138,.5);transition:transform .15s linear}
+.journey-head{position:absolute;left:8.5px;top:calc(14px + (100% - 38px) * var(--journey-fill));width:17px;height:17px;margin-top:-8.5px;border-radius:50%;background:#fffaf0;box-shadow:0 0 10px 3px rgba(255,243,207,.95),0 0 28px 8px rgba(217,191,138,.7);pointer-events:none;z-index:2;transition:top .15s linear,opacity .3s}
+.journey-milestones > section{position:relative}
+.journey-milestones > section::before{content:"";position:absolute;left:-41px;top:12px;width:20px;height:20px;border-radius:50%;background:#1d0b28;border:2px solid rgba(217,191,138,.5);z-index:1;transition:background .5s,border-color .5s,box-shadow .5s,transform .5s}
+.journey-milestones > section > h3{position:relative;display:inline-block;transition:color .6s ease,text-shadow .6s ease,transform .6s ease}
+.journey-milestones > section > h3::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:linear-gradient(90deg,#D9BF8A,#fff3cf 50%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1s ease .15s;box-shadow:0 0 8px rgba(217,191,138,.8)}
+.journey-milestones > section[data-lit]::before{background:#D9BF8A;border-color:#fff3cf;box-shadow:0 0 12px rgba(217,191,138,1),0 0 30px rgba(217,191,138,.6);animation:journeyPulse 1s ease-out 1}
+.journey-milestones > section[data-lit] > h3{color:#f6e3b4!important;text-shadow:0 0 22px rgba(217,191,138,.7);transform:translateX(6px)}
+.journey-milestones > section[data-lit] > h3::after{transform:scaleX(1)}
+.journey-milestones > section[data-lit] article:has(button[aria-expanded="false"]){border-color:rgba(217,191,138,.55)!important;box-shadow:0 0 22px -10px rgba(217,191,138,.7)!important;transition:border-color .8s,box-shadow .8s!important}
 @keyframes journeyPulse{0%{transform:scale(1)}35%{transform:scale(1.8)}100%{transform:scale(1)}}
-@media(max-width:760px){.journey-milestones[data-journey]::before,.journey-milestones[data-journey]::after{left:-13px;width:2px}.journey-head{left:-19px;width:14px;height:14px;margin-top:-7px}.journey-milestones[data-journey] > section::before{left:-20px;width:16px;height:16px}}
-@media(prefers-reduced-motion:reduce){.journey-milestones[data-journey] > section[data-lit]::before{animation:none}.journey-milestones[data-journey]::after,.journey-head{transition:none}.journey-head{display:none}}
+@media(max-width:760px){.journey-milestones{padding-left:30px}.journey-milestones::before,.journey-milestones::after{left:8px;width:2px}.journey-head{left:2px;width:14px;height:14px;margin-top:-7px}.journey-milestones > section::before{left:-29px;width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.journey-milestones > section[data-lit]::before{animation:none}.journey-milestones::after,.journey-head{transition:none}.journey-head{display:none}}
