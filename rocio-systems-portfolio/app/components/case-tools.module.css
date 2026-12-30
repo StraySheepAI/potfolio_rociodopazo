@@ -104,3 +104,8 @@
 }
 
 .tools[data-static="true"] .logo { animation: none !important; }
+
+:global(.executive-case-light) .title{color:#69471b}
+:global(.executive-case-light) .label strong{color:#281337}
+:global(.executive-case-light) .label>span,:global(.executive-case-light) .note{color:#46304d}
+:global(.executive-case-light) .item{background:#f2e9de;border-color:#ad8d5e66}

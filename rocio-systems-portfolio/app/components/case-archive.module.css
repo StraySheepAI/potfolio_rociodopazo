@@ -83,3 +83,15 @@
 @media(max-width:560px){.hubToolMark{font-size:.83em;gap:3px}.hubToolMark img{width:17px;height:17px;padding:2px}}
 
 .boardEvidence{border-top:1px solid #987b4666;margin-top:18px;padding-top:14px}.boardEvidence>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.boardEvidence figure{margin:0;min-width:0}.boardEvidence img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;border-radius:10px;background:#190c25}.boardEvidence figcaption{font-size:.78rem;color:#d4c2d9;margin-top:8px;line-height:1.4}.boardEvidence figcaption small{font-size:.72rem;color:#bba8c4}@media(max-width:560px){.boardEvidence>div{grid-template-columns:1fr}.boardEvidence img{max-height:400px}}
+
+/* Same circular structure in the light reading area; dark gold is intentional for contrast. */
+:global(.executive-case-light) .radialNodes{background:radial-gradient(ellipse at center,#d8bd9c30,#b895c317 48%,transparent 74%)}
+:global(.executive-case-light) .radialTabs>button,:global(.executive-case-light) .radialTabs>button[aria-selected=true]{color:#392044}
+:global(.executive-case-light) .radialCenter,:global(.executive-case-light) .hubPhoto figcaption,:global(.executive-case-light) .radialChart>small,:global(.executive-case-light) .hubMain>small,:global(.executive-case-light) .radialMetrics small,:global(.executive-case-light) .compareRow span,:global(.executive-case-light) .flowControls span,:global(.executive-case-light) .hubPhotoControls span,:global(.executive-case-light) .flowMetrics span,:global(.executive-case-light) .boardEvidence figcaption{color:#46304d}
+:global(.executive-case-light) .radialChart>b,:global(.executive-case-light) .hubMain>b,:global(.executive-case-light) .radialMetrics b{background:linear-gradient(110deg,#69471b,#8a6028,#69471b);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:none}
+:global(.executive-case-light) .hubToolMark{color:#69471b;-webkit-text-fill-color:#69471b}
+:global(.executive-case-light) .flowControls button,:global(.executive-case-light) .hubPhotoControls button{color:#69471b;border-color:#98703d}
+:global(.executive-case-light) .radialTabs>button:focus-visible,:global(.executive-case-light) .flowControls button:focus-visible,:global(.executive-case-light) .hubPhotoControls button:focus-visible{outline-color:#69471b}
+:global(.executive-case-light) .figure{background:#f5eee3;border-color:#b79b6f}
+:global(.executive-case-light) .figure figcaption{color:#46304d}
+:global(.executive-case-light) .controls button,:global(.executive-case-light) .controls span{color:#69471b}
