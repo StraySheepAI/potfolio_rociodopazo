@@ -189,16 +189,16 @@
     "en": "Additional experience: financial process consulting and modeling (2013); academic coordination at UTN (2010–2013); Municipality of Quilmes (2007–2010), appointment standardization and digitization of case tracking."
   },
   "education": {
-    "es": "Lic. en Ciencias Sociales y Humanidades, orientación Políticas Públicas — UNQ (2007–2013). Especialización en Gestión de Tecnología e Innovación (cursada), UNSAM (2019–2020). Maestría en Gobierno Local (cursada), UVQ (2013–2016).",
-    "en": "Bachelor’s degree in Social Sciences and Humanities, Public Policy specialization — UNQ (2007–2013). Specialization studies in Technology and Innovation Management (coursework), UNSAM (2019–2020). Master’s studies in Local Government (coursework), UVQ (2013–2016)."
+    "es": "Lic. en Ciencias Sociales y Humanidades, orientación Políticas Públicas — UNQ (2007–2013). Estudios de posgrado en Gestión de Tecnología e Innovación, UNSAM (2019–2020). Estudios de maestría en Gobierno Local, UVQ (2013–2016).",
+    "en": "Bachelor’s degree in Social Sciences and Humanities, Public Policy specialization — UNQ (2007–2013). Postgraduate studies in Technology and Innovation Management, UNSAM (2019–2020). Master’s studies in Local Government, UVQ (2013–2016)."
   },
   "training": {
     "es": "Anthropic: Claude 101, Claude Code 101, AI Fluency (2026). OpenAI Academy: Agents and Workflows, Scope AI Solutions (2026). Coderhouse: AI Fundamentals, Generación de Prompts (Top 10), Python (2024). EducaciónIT: Transformación Digital, Design Thinking y UX; Introducción a Bases de Datos y SQL (2026). Coaching Ontológico Profesional y PNL.",
     "en": "Anthropic: Claude 101, Claude Code 101, AI Fluency (2026). OpenAI Academy: Agents and Workflows, Scope AI Solutions (2026). Coderhouse: AI Fundamentals, Prompt Engineering (Top 10), Python (2024). EducaciónIT: Digital Transformation, Design Thinking and UX; Introduction to Databases and SQL (2026). Professional Ontological Coaching and NLP."
   },
   "tools": {
-    "es": "IA y automatización: ChatGPT, Claude, Codex, Groq, n8n, APIs, Notion, Zapier, Buffer, Zernio; Make y MCP (exploración). Sistemas y datos: Jira, Confluence, Dynamics 365, Attio, Azure DevOps, Bizagi, Visio, SoapUI, GitHub, Vercel; Python; SQL básico.",
-    "en": "AI and automation: ChatGPT, Claude, Codex, Groq, n8n, APIs, Notion, Zapier, Buffer, Zernio; Make and MCP (exploration). Systems and data: Jira, Confluence, Dynamics 365, Attio, Azure DevOps, Bizagi, Visio, SoapUI, GitHub, Vercel; Python; basic SQL."
+    "es": "IA y automatización: ChatGPT, Claude, Codex, Groq, n8n, APIs, Notion, Zapier, Buffer, Zernio; Make y MCP. Sistemas y datos: Jira, Confluence, Dynamics 365, Attio, Azure DevOps, Bizagi, Visio, SoapUI, GitHub, Vercel; Python; SQL.",
+    "en": "AI and automation: ChatGPT, Claude, Codex, Groq, n8n, APIs, Notion, Zapier, Buffer, Zernio; Make and MCP. Systems and data: Jira, Confluence, Dynamics 365, Attio, Azure DevOps, Bizagi, Visio, SoapUI, GitHub, Vercel; Python; SQL."
   },
   "languages": {
     "es": "Español nativo · Inglés B2 (Upper Intermediate).",

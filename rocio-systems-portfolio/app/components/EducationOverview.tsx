@@ -14,8 +14,8 @@ const education = [
     id: "innovation",
     title: { es: "Tecnología e innovación", en: "Technology and innovation" },
     body: {
-      es: "Especialización en Gestión de la Tecnología y la Innovación · UNSAM (cursada).",
-      en: "Specialization studies in Technology and Innovation Management · UNSAM.",
+      es: "Estudios de posgrado en Gestión de la Tecnología y la Innovación · UNSAM.",
+      en: "Postgraduate studies in Technology and Innovation Management · UNSAM.",
     },
     detail: { es: "Estudios de posgrado.", en: "Postgraduate studies." },
   },
@@ -23,7 +23,7 @@ const education = [
     id: "government",
     title: { es: "Gobierno y gestión", en: "Government and management" },
     body: {
-      es: "Maestría en Gobierno Local · UVQ (cursada).",
+      es: "Estudios de maestría en Gobierno Local · UVQ.",
       en: "Master’s studies in Local Government · UVQ.",
     },
     detail: { es: "Estudios de posgrado.", en: "Postgraduate studies." },
